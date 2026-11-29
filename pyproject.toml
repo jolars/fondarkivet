@@ -11,6 +11,7 @@ dependencies = [
 
 [project.scripts]
 fondarkivet = "fondarkivet.cli:main"
+fondarkivet-fund-data = "fondarkivet.fund_data_cli:main"
 fondarkivet-r2 = "fondarkivet.r2:main"
 
 [project.urls]

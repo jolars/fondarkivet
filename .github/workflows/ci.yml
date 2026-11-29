@@ -27,6 +27,7 @@ jobs:
           for distribution in dist/*.whl dist/*.tar.gz; do
             uv tool run --isolated --from "$distribution" fondarkivet --help
             uv tool run --isolated --from "$distribution" fondarkivet-r2 --help
+            uv tool run --isolated --from "$distribution" fondarkivet-fund-data --help
           done
       - uses: actions/upload-artifact@v7
         with:

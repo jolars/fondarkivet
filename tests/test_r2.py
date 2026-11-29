@@ -7,6 +7,7 @@ from pathlib import Path
 import boto3
 from botocore.stub import Stubber
 
+from fondarkivet.fund_data import observation
 from fondarkivet.r2 import (
     ACTIVE,
     Conflict,
@@ -17,6 +18,7 @@ from fondarkivet.r2 import (
     json_bytes,
     prune,
     publish,
+    publish_fund_data,
     read_rows,
     verify,
 )
@@ -189,6 +191,56 @@ class R2ArchiveTest(unittest.TestCase):
         self.assertIsNone(self.store.read(first))
         for key in (active, previous, shared, "objects/recent-orphan"):
             self.assertIsNotNone(self.store.read(key))
+
+    def test_fund_data_retries_and_preserves_both_releases(self):
+        def metadata(value, day):
+            fee = observation("management_fee", value, SOURCE, day)
+            return {ISIN: {"fields": {"management_fee": [fee]}, "events": []}}
+
+        self.store.now -= timedelta(days=10)
+        self.publish((ISIN, row(ISIN, "2026-01-01")))
+        self.store.before_commit = lambda: self.publish(
+            (OTHER, row(OTHER, "2026-01-02"))
+        )
+        publish_fund_data(self.store, metadata("0.4", "2026-01-02"), "2026-01-02")
+        first = self.release().manifest
+        self.assertEqual(self.entry(OTHER)["latest"]["date"], "2026-01-02")
+        before = self.store.data.copy()
+        publish_fund_data(self.store, metadata("0.40", "2026-01-03"), "2026-01-03")
+        self.assertEqual(self.store.data, before)
+
+        self.publish((ISIN, row(ISIN, "2026-01-04")))
+        self.assertEqual(self.release().manifest["fund_data"], first["fund_data"])
+        publish_fund_data(self.store, metadata("0.3", "2026-01-04"), "2026-01-04")
+        latest = self.release().manifest["fund_data"]
+        self.store.now += timedelta(days=10)
+        prune(self.store, self.store.now)
+        for manifest in (latest, first["fund_data"]):
+            self.assertIsNotNone(self.store.read(manifest["latest"]))
+            self.assertIsNotNone(self.store.read(manifest["histories"][ISIN]))
+
+    def test_future_fee_promotes_even_without_new_observations(self):
+        self.publish((ISIN, row(ISIN, "2026-01-01")))
+        fee = observation(
+            "management_fee", "0.3", SOURCE, "2026-01-01", effective_on="2026-02-01"
+        )
+        incoming = {ISIN: {"fields": {"management_fee": [fee]}, "events": []}}
+        publish_fund_data(self.store, incoming, "2026-01-01")
+        before = self.release().manifest["fund_data"]
+        self.assertIsNone(
+            json.loads(self.store.require(before["latest"]))[0]["fields"][
+                "management_fee"
+            ]
+        )
+        publish_fund_data(self.store, {}, "2026-02-01")
+        after = self.release().manifest["fund_data"]
+        self.assertEqual(before["histories"], after["histories"])
+        self.assertEqual(
+            json.loads(self.store.require(after["latest"]))[0]["fields"][
+                "management_fee"
+            ],
+            fee,
+        )
 
     def test_s3_adapter_uses_create_only_and_compare_and_swap(self):
         client = boto3.client(

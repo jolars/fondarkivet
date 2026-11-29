@@ -20,6 +20,8 @@ from botocore.config import Config
 from botocore.exceptions import ClientError
 
 from .collector import fetch_quotes
+from .fund_data import merge_history, snapshot, today
+from .fund_sources import collect as collect_fund_data
 from .output import FIELDS
 from .quotes import ISIN
 
@@ -128,12 +130,13 @@ class Release:
     etag: str | None
     shards: dict[str, dict]
     index: dict[str, str]
+    manifest: dict
 
     @classmethod
     def load(cls, store: Store):
         item = store.read(ACTIVE)
         if item is None:
-            return cls(store, None, None, None, {}, {})
+            return cls(store, None, None, None, {}, {}, {})
         body, etag = item
         pointer = json.loads(body)
         key = pointer["current"]
@@ -142,7 +145,7 @@ class Release:
         shards = {
             suffix: json.loads(store.require(shard)) for suffix, shard in index.items()
         }
-        return cls(store, key, pointer["previous"], etag, shards, index)
+        return cls(store, key, pointer["previous"], etag, shards, index, release)
 
     def write(self, suffix: str, content: bytes) -> str:
         key = f"{OBJECTS}{uuid4().hex}/{suffix}"
@@ -207,12 +210,17 @@ class Release:
                     "source_url": entry["fund"]["source_url"],
                 }
             )
-        release = {
-            "shards": self.index,
-            "catalog": self.write("funds.json", json_bytes(catalog)),
-            "latest": self.write("latest.csv", csv_bytes(latest)),
-        }
-        key = self.write("release.json", json_bytes(release))
+        self.commit_manifest(
+            self.manifest
+            | {
+                "shards": self.index,
+                "catalog": self.write("funds.json", json_bytes(catalog)),
+                "latest": self.write("latest.csv", csv_bytes(latest)),
+            }
+        )
+
+    def commit_manifest(self, manifest: dict) -> None:
+        key = self.write("release.json", json_bytes(manifest))
         self.store.put(
             ACTIVE, json_bytes({"current": key, "previous": self.key}), self.etag
         )
@@ -243,6 +251,47 @@ def publish(store: Store, batches: Callable[[], Iterable[Batch]]) -> None:
             elif release.key is None:
                 raise ValueError("Cannot initialize an empty NAV archive")
             LOG.info("Published %d changed share classes", changed_funds)
+            return
+        except Conflict:
+            if attempt == 2:
+                raise
+            LOG.info("Release changed during publication, retrying")
+
+
+def publish_fund_data(store: Store, incoming: dict[str, dict], as_of: str) -> None:
+    for attempt in range(3):
+        release = Release.load(store)
+        if release.key is None:
+            raise ValueError("Initialize the NAV archive before publishing fund data")
+
+        existing = release.manifest.get("fund_data", {})
+        keys = existing.get("histories", {}).copy()
+        histories = {}
+        for isin in sorted(keys.keys() | incoming.keys()):
+            old = json.loads(store.require(keys[isin])) if isin in keys else None
+            current = (
+                merge_history(isin, old, incoming[isin]) if isin in incoming else old
+            )
+            histories[isin] = current
+            if current != old:
+                keys[isin] = release.write(
+                    f"fund-data/{isin}.json", json_bytes(current)
+                )
+
+        latest_key = existing.get("latest")
+        previous = json.loads(store.require(latest_key)) if latest_key else []
+        current = snapshot(histories, as_of)
+        if current != previous:
+            latest_key = release.write("fund-data/latest.json", json_bytes(current))
+        if not keys:
+            return
+        fund_data = {"histories": keys, "latest": latest_key}
+        if fund_data == existing:
+            LOG.info("Fund data unchanged for %d share classes", len(keys))
+            return
+        try:
+            release.commit_manifest(release.manifest | {"fund_data": fund_data})
+            LOG.info("Published fund data for %d share classes", len(keys))
             return
         except Conflict:
             if attempt == 2:
@@ -299,6 +348,9 @@ def prune(store: Store, now: datetime) -> int:
             continue
         root = json.loads(store.require(key))
         reachable.update((key, root["catalog"], root["latest"]))
+        if fund_data := root.get("fund_data"):
+            reachable.add(fund_data["latest"])
+            reachable.update(fund_data["histories"].values())
         for shard_key in root["shards"].values():
             if shard_key in reachable:
                 continue
@@ -325,6 +377,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser = ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("collect")
+    commands.add_parser("collect-fund-data")
     commands.add_parser("prune")
     commands.add_parser("status")
     for name in ("import", "verify"):
@@ -351,6 +404,9 @@ def main(argv: Sequence[str] | None = None) -> None:
             publish(store, lambda: import_batches(args.archive))
         case "prune":
             LOG.info("Removed %d unreachable objects", prune(store, datetime.now(UTC)))
+        case "collect-fund-data":
+            day = today()
+            publish_fund_data(store, collect_fund_data(day), day)
         case "collect":
             quotes = fetch_quotes()
             publish(

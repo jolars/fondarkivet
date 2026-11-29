@@ -21,6 +21,29 @@ without an API key.
 CSV columns are `isin,date,nav,currency,source_url`. Dates use ISO 8601 and NAVs
 use a decimal point. Each row links to its source.
 
+## Fund data API
+
+  | Path                        | Contents                                        |
+  | --------------------------- | ----------------------------------------------- |
+  | `/v1/fund-data/latest.json` | Latest fee and profile observations by ISIN     |
+  | `/v1/fund-data/{isin}.json` | Fee and profile history and events for one ISIN |
+
+In the latest snapshot, `fields` maps each field name to an observation or to
+`null` when the value is unknown. In the share-class history, each field maps to
+an array of observations. Each observation has a `value`, a `scope` of `fund` or
+`share_class`, an `observed_on` date, and a `source_url`. The archive also
+records `effective_on`, `period_start`, and `period_end` when disclosed. Fees
+are decimal strings in percentage points, so `"0.4"` means 0.4%.
+
+Histories also include an `events` array for distributions, mergers, and
+closures. Distribution records contain the amount per unit, currency, and the
+dates reported by the issuer. Merger records link to the successor ISIN when
+known. An ISIN without collected fund data returns HTTP 404.
+
+The initial sources are AMF and Spiltan for fees and profiles, with additional
+facts and events recorded in
+[`fund_data_sources.json`](src/fondarkivet/fund_data_sources.json).
+
 ## NAV sources
 
 - [AMF Fonder](https://www.amf.se/spara-hos-amf/fonder/fondutbud/)
@@ -56,6 +79,12 @@ With [uv](https://docs.astral.sh/uv/) installed, run:
 
 ```sh
 uv run --locked fondarkivet archive site
+```
+
+To collect fund data and generate the JSON endpoints locally, run:
+
+```sh
+uv run --locked fondarkivet-fund-data archive site
 ```
 
 The collector keeps observations in `archive` and generates the website in
@@ -99,6 +128,7 @@ Production keeps the archive in a private Cloudflare R2 bucket. Set up
    public catalog, latest snapshot, and sample histories with the seed and
    current observations.
 
-**Refresh NAVs** runs at 03:17 UTC each night. It updates the affected share
-classes and years in R2. It also prunes unreferenced objects weekly. **Deploy
-Worker** runs when the Worker or its deployment configuration changes.
+**Refresh NAVs** runs at 03:17 UTC each night. It updates the affected NAV
+histories and refreshes fund data in a separate step. It also prunes
+unreferenced objects weekly. **Deploy Worker** runs when the Worker or its
+deployment configuration changes.

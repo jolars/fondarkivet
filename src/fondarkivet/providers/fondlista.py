@@ -11,7 +11,7 @@ from ..quotes import Quote, make_quote
 from .http import open_url
 
 
-def fetch_quote(fund: Fund, url: str) -> Quote:
+def fetch_details(fund: Fund, url: str) -> dict:
     isin = fund.isin
     with open_url(url, timeout=30) as response:
         data = BeautifulSoup(response.read(), "html.parser").select_one(
@@ -27,9 +27,13 @@ def fetch_quote(fund: Fund, url: str) -> Quote:
         raise ValueError(
             f"Expected one Fondlista fund for {isin}, found {len(matches)}"
         )
-    price = matches[0]["LastPrice"]
+    return matches[0]
+
+
+def fetch_quote(fund: Fund, url: str) -> Quote:
+    price = fetch_details(fund, url)["LastPrice"]
     return make_quote(
-        isin,
+        fund.isin,
         fund.name,
         datetime.fromisoformat(price["Date"]).date(),
         Decimal(price["Value"]),

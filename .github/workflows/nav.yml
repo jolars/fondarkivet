@@ -34,6 +34,16 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      - name: Check fund data without publishing
+        if: ${{ !cancelled() && env.PUBLISH_NAV != 'true' && github.event.schedule != '47 4 * * 0' }}
+        run: uv run --locked --no-dev fondarkivet-fund-data archive site
+      - name: Update fund data in R2
+        if: ${{ !cancelled() && env.PUBLISH_NAV == 'true' && github.event.schedule != '47 4 * * 0' }}
+        run: uv run --locked --no-dev fondarkivet-r2 collect-fund-data
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
       - name: Prune retired archive objects
         if: env.PUBLISH_NAV == 'true' && github.event.schedule == '47 4 * * 0'
         run: uv run --locked --no-dev fondarkivet-r2 prune

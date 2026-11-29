@@ -1,0 +1,69 @@
+{
+  "SE0000886699": {
+    "events": [
+      {
+        "id": "handelsbanken-stiftelsefond-2026-03-distribution",
+        "type": "distribution",
+        "amount_per_unit": "6.64",
+        "currency": "SEK",
+        "record_on": "2026-03-11",
+        "paid_on": "2026-03-13",
+        "source_url": "https://www.handelsbanken.se/tron/public/info/contents/v1/document/32-108717"
+      }
+    ]
+  },
+  "SE0000862278": {
+    "fields": {
+      "strategy": [
+        {
+          "value": "active",
+          "scope": "fund",
+          "observed_on": "2026-11-29",
+          "source_url": "https://www.amf.se/globalassets/pdf/rapporter/fonder/informationsbroschyr/information-om-sparande-i-amf-aktiefond-global.pdf"
+        }
+      ]
+    }
+  },
+  "SE0004297927": {
+    "fields": {
+      "category": [
+        {
+          "value": "Swedish equity",
+          "scope": "fund",
+          "observed_on": "2026-11-29",
+          "source_url": "https://www.spiltanfonder.se/upl/files/260037/faktablad.pdf?t=836302740"
+        }
+      ],
+      "strategy": [
+        {
+          "value": "active",
+          "scope": "fund",
+          "observed_on": "2026-11-29",
+          "source_url": "https://www.spiltanfonder.se/upl/files/260037/faktablad.pdf?t=836302740"
+        }
+      ],
+      "benchmark": [
+        {
+          "value": "SIXPRX",
+          "scope": "fund",
+          "observed_on": "2026-11-29",
+          "source_url": "https://www.spiltanfonder.se/upl/files/260037/faktablad.pdf?t=836302740"
+        }
+      ],
+      "distribution_policy": [
+        {
+          "value": "accumulating",
+          "observed_on": "2026-11-29",
+          "source_url": "https://www.spiltanfonder.se/upl/files/260037/faktablad.pdf?t=836302740"
+        }
+      ],
+      "performance_fee": [
+        {
+          "value": "0",
+          "observed_on": "2026-11-29",
+          "source_url": "https://www.spiltanfonder.se/upl/files/260037/faktablad.pdf?t=836302740"
+        }
+      ]
+    }
+  }
+}

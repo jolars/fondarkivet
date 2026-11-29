@@ -1,6 +1,8 @@
 const HEADER = new TextEncoder().encode("isin,date,nav,currency,source_url\n");
 const HISTORY = /^\/v1\/nav\/([A-Z]{2}[A-Z0-9]{9}[0-9])\.csv$/;
 
+const FUND_DATA = /^\/v1\/fund-data\/(latest|[A-Z]{2}[A-Z0-9]{9}[0-9])\.json$/;
+
 async function requireObject(bucket, key) {
   const object = await bucket.get(key);
   if (!object) throw new Error(`Missing archive object: ${key}`);
@@ -78,9 +80,10 @@ export default {
     if (!pathname.startsWith("/v1/")) return env.ASSETS.fetch(request);
 
     const history = HISTORY.exec(pathname);
+    const fundData = FUND_DATA.exec(pathname);
     const isCatalog = pathname === "/v1/funds.json";
     const isLatest = pathname === "/v1/nav/latest.csv";
-    if (!history && !isCatalog && !isLatest) return errorResponse("Not found", 404);
+    if (!history && !fundData && !isCatalog && !isLatest) return errorResponse("Not found", 404);
     if (request.method !== "GET" && request.method !== "HEAD") {
       return errorResponse("Method not allowed", 405, { Allow: "GET, HEAD" });
     }
@@ -109,8 +112,13 @@ export default {
         return new Response(streamHistory(bucket, chunks), { headers });
       }
 
-      const key = isCatalog ? release.catalog : release.latest;
-      const headers = headersFor(isCatalog ? "application/json" : "text/csv", key);
+      const key = fundData
+        ? (fundData[1] === "latest"
+          ? release.fund_data?.latest
+          : release.fund_data?.histories[fundData[1]])
+        : (isCatalog ? release.catalog : release.latest);
+      if (!key) return errorResponse("Not found", 404);
+      const headers = headersFor(fundData || isCatalog ? "application/json" : "text/csv", key);
       if (notModified(request, headers)) return new Response(null, { status: 304, headers });
       if (request.method === "HEAD") return new Response(null, { headers });
       return new Response((await requireObject(bucket, key)).body, { headers });

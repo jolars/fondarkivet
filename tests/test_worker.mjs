@@ -91,3 +91,52 @@ test("the Worker streams a 50-year history and serves the matching snapshots", a
   assert.equal(unknown.status, 404);
   await unknown.text();
 });
+
+test("the Worker serves the current fund data and individual histories", async (t) => {
+  const runtime = new Miniflare(convertV4MiniflareOptions({
+    name: "fondarkivet",
+    modules: true,
+    scriptPath: fileURLToPath(new URL("../src/fondarkivet/web/worker.js", import.meta.url)),
+    compatibilityDate: "2026-11-23",
+    r2Buckets: ["NAV_ARCHIVE"],
+  }));
+  t.after(() => runtime.dispose());
+  const bucket = await runtime.getR2Bucket("NAV_ARCHIVE");
+  const active = "objects/release-id/release.json";
+  const release = {};
+  await bucket.put("active.json", JSON.stringify({ current: active }));
+  await bucket.put(active, JSON.stringify(release));
+
+  const latestUrl = `${base}/v1/fund-data/latest.json`;
+  const historyUrl = `${base}/v1/fund-data/${isin}.json`;
+  const unpublished = await runtime.dispatchFetch(latestUrl);
+  assert.equal(unpublished.status, 404);
+  await unpublished.text();
+
+  release.fund_data = {
+    latest: "objects/latest-id/latest.json",
+    histories: { [isin]: "objects/history-id/history.json" },
+  };
+  const fields = { management_fee: { value: "0.4" } };
+  const latest = [{ isin, fields }];
+  const history = { isin, fields: { management_fee: [fields.management_fee] }, events: [] };
+  await bucket.put(release.fund_data.latest, JSON.stringify(latest));
+  await bucket.put(release.fund_data.histories[isin], JSON.stringify(history));
+  await bucket.put(active, JSON.stringify(release));
+
+  const snapshot = await runtime.dispatchFetch(latestUrl);
+  assert.equal(snapshot.headers.get("content-type"), "application/json; charset=utf-8");
+  assert.deepEqual(await snapshot.json(), latest);
+  assert.deepEqual(await (await runtime.dispatchFetch(historyUrl)).json(), history);
+  const head = await runtime.dispatchFetch(historyUrl, { method: "HEAD" });
+  assert.equal(head.status, 200);
+  assert.equal(head.headers.get("etag"), '"history-id"');
+  assert.equal(await head.text(), "");
+  const cached = await runtime.dispatchFetch(historyUrl, {
+    headers: { "If-None-Match": head.headers.get("etag") },
+  });
+  assert.equal(cached.status, 304);
+  const unknown = await runtime.dispatchFetch(`${base}/v1/fund-data/SE0001184061.json`);
+  assert.equal(unknown.status, 404);
+  await unknown.text();
+});
