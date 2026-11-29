@@ -11,9 +11,12 @@ from ..quotes import Quote, make_quote
 from .http import open_url
 
 
-def _fetch_quote(fund: Fund) -> Quote:
+def source_url(fund: Fund) -> str:
+    return f"https://www.nordnet.se/fonder/lista/{fund.slug}"
+
+
+def fetch_details(fund: Fund, url: str) -> dict:
     isin = fund.isin
-    url = f"https://www.nordnet.se/fonder/lista/{fund.slug}"
     with open_url(url, timeout=30) as response:
         soup = BeautifulSoup(response.read(), "html.parser")
     for script in soup.select("script:not([src])"):
@@ -27,16 +30,21 @@ def _fetch_quote(fund: Fund) -> Quote:
     details = json.loads(encoded, parse_float=Decimal)["initialProps"][
         "orderBookBffData"
     ]
-    instrument = details["instrument"]
-    if instrument["isin"] != isin:
+    if details["instrument"]["isin"] != isin:
         raise ValueError(f"Unexpected Nordnet share class for {isin}")
+    return details
+
+
+def _fetch_quote(fund: Fund) -> Quote:
+    url = source_url(fund)
+    details = fetch_details(fund, url)
     nav = details["navInfo"]["latestNav"]
     return make_quote(
-        isin,
+        fund.isin,
         fund.name,
         date.fromisoformat(nav["date"]),
         Decimal(nav["value"]),
-        instrument["orderBook"]["currency"],
+        details["instrument"]["orderBook"]["currency"],
         url,
     )
 

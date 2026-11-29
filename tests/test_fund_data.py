@@ -1,8 +1,11 @@
 import json
 import tempfile
 import unittest
+from io import BytesIO
 from pathlib import Path
+from unittest.mock import patch
 
+from fondarkivet import fund_sources
 from fondarkivet.fund_data import event_record, merge_history, observation, snapshot
 from fondarkivet.fund_data_cli import build
 from fondarkivet.fund_sources import _amf_values, _load_curated, _spiltan_values
@@ -18,6 +21,85 @@ def fee(value, observed_on, **dates):
 
 
 class FundDataTest(unittest.TestCase):
+    def test_handelsbanken_unbenchmarked_class_still_collects_fees(self):
+        fund = Fund(ISIN, "Example", share_class="A1 SEK")
+        sections = {
+            "fund_facts": {
+                "isin": ISIN,
+                "shareClass": "A1 SEK",
+                "fundCompany": "Handelsbanken Fonder AB",
+                "universeCurrency": "SEK",
+                "benchmarkIndex": "Not Benchmarked",
+                "perfStartDateOfFund": "2018-12-14T00:00:00",
+            },
+            "fees": {
+                "annualCostImpact": 1.07,
+                "managementFee": 0.8,
+                "otherCosts": 0,
+                "transactionCosts": 0.27,
+            },
+        }
+        with patch.object(fund_sources, "fetch_sections", return_value=sections):
+            _, values = fund_sources._handelsbanken_fetch(fund)
+        fields = {field: value for field, value, _ in values}
+        self.assertEqual(fields["ongoing_charges"], 0.8)
+        self.assertEqual(fields["transaction_costs"], 0.27)
+        self.assertEqual(fields["inception_date"], "2018-12-14")
+        self.assertIsNone(fields["benchmark"])
+
+    def test_nordnet_reads_zero_ongoing_cost_and_skips_category_benchmark(self):
+        fund = Fund(ISIN, "Example", slug="example")
+        payload = {
+            "instrument": {"isin": ISIN, "orderBook": {"currency": "SEK"}},
+            "fees": {"ongoingCost": 0, "totalFee": 0.2, "maximumPerformanceFee": 10},
+            "details": {
+                "morningstarValues": {
+                    "globalCategoryName": "Swedish Equity",
+                    "benchmark": {"type": "Category", "name": "Equity"},
+                    "risk": {"value": 4, "maxValue": 7},
+                }
+            },
+            "dividend": {"distributionType": "ACCUMULATED"},
+        }
+        with patch.object(fund_sources.nordnet, "fetch_details", return_value=payload):
+            _, values = fund_sources._nordnet_fetch(fund)
+        fields = {field: value for field, value, _ in values if value is not None}
+        self.assertEqual(
+            fields,
+            {
+                "ongoing_charges": 0,
+                "category": "Swedish Equity",
+                "risk_indicator": 4,
+                "distribution_policy": "accumulating",
+            },
+        )
+
+    def test_plus_reads_annual_fee_and_benchmark_from_the_requested_page(self):
+        fund = Fund(ISIN, "Example", slug="example", page_id=123)
+        html = """
+        <section>
+          <div class="js-pageid">123</div>
+          <div class="ingress">Denna indexfond följer ett index som heter SIXPRX.</div>
+        </section>
+        <div class="bottom-right"><p>Årlig avgift om 0,20%</p></div>
+        """.encode()
+        with patch.object(
+            fund_sources, "open_url", side_effect=lambda *a, **kw: BytesIO(html)
+        ):
+            _, values = fund_sources._plus_fetch(fund)
+            with self.assertRaisesRegex(ValueError, "Unexpected PLUSfonder page"):
+                fund_sources._plus_fetch(
+                    Fund(ISIN, "Example", slug="example", page_id=456)
+                )
+        self.assertEqual(
+            [(field, str(value), scope) for field, value, scope in values],
+            [
+                ("ongoing_charges", "0.20", "share_class"),
+                ("strategy", "index", "fund"),
+                ("benchmark", "SIXPRX", "fund"),
+            ],
+        )
+
     def test_unchanged_missing_and_reverting_values(self):
         def check(data):
             nonlocal history

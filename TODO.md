@@ -1,6 +1,6 @@
 # Fund data follow-ups
 
-- [ ] Add fee and profile collectors for Handelsbanken, Länsförsäkringar,
+- [x] Add fee and profile collectors for Handelsbanken, Länsförsäkringar,
   Nordnet, PLUSfonder, Storebrand, and Swedbank Robur.
 - [ ] Expand fee and event history from dated issuer disclosures. Collect funds
   that closed or merged before the archive started when the source

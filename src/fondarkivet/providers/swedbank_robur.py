@@ -11,9 +11,12 @@ from ..quotes import Quote, make_quote
 from .http import open_url
 
 
-def _fetch_quote(fund: Fund) -> Quote:
+def source_url(fund: Fund) -> str:
+    return f"https://swedbankrobur.fondlista.se/sv/details/{fund.isin}"
+
+
+def fetch_details(fund: Fund, url: str) -> tuple[dict, BeautifulSoup]:
     isin = fund.isin
-    url = f"https://swedbankrobur.fondlista.se/sv/details/{isin}"
     with open_url(url, timeout=30) as response:
         soup = BeautifulSoup(response.read(), "html.parser")
     for script in soup.select('script[type="application/ld+json"]'):
@@ -27,9 +30,15 @@ def _fetch_quote(fund: Fund) -> Quote:
         or details["identifier"]["value"] != isin
     ):
         raise ValueError(f"Unexpected Swedbank Robur share class for {isin}")
+    return details, soup
+
+
+def _fetch_quote(fund: Fund) -> Quote:
+    url = source_url(fund)
+    details, _ = fetch_details(fund, url)
     # Robur puts the NAV valuation date in the structured priceValidUntil field.
     return make_quote(
-        isin,
+        fund.isin,
         fund.name,
         datetime.fromisoformat(details["priceValidUntil"]).date(),
         Decimal(details["price"]),

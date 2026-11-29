@@ -1,33 +1,21 @@
 """Read Handelsbanken NAVs from fund quick views."""
 
-import json
 import re
 from datetime import date
-from urllib.request import Request
 
 from ..funds import Fund
 from ..quotes import SWEDISH_PRICE, Quote, make_quote, swedish_decimal
-from .http import open_url
+from .fondlista import fetch_sections
 
 SOURCE = "https://handelsbanken.fondlista.se"
+UNIVERSE_API = "https://shb-be.fondlista.se/api/universe"
 
 
 def _fetch_quote(fund: Fund) -> Quote:
     isin = fund.isin
     # The issuer's quick view uses a security ID. Its response confirms the ISIN.
-    url = (
-        "https://shb-be.fondlista.se/api/universe/quick-view-details"
-        f"?secId={fund.security_id}&webId=2"
-    )
-    request = Request(url, headers={"X-Domain": SOURCE, "Accept-Language": "sv"})
-    with open_url(request, timeout=30) as response:
-        sections = json.load(response)
-    fields = {
-        field["id"]: field["value"]
-        for section in sections
-        if section["id"] == "fund_information"
-        for field in section["data"]
-    }
+    url = f"{UNIVERSE_API}/quick-view-details?secId={fund.security_id}&webId=2"
+    fields = fetch_sections(url, SOURCE).get("fund_information", {})
     if (
         fields.get("isin") != isin
         or fields.get("fundCompany") != "Handelsbanken Fonder AB"

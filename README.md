@@ -40,8 +40,8 @@ closures. Distribution records contain the amount per unit, currency, and the
 dates reported by the issuer. Merger records link to the successor ISIN when
 known. An ISIN without collected fund data returns HTTP 404.
 
-The initial sources are AMF and Spiltan for fees and profiles, with additional
-facts and events recorded in
+Fees and profiles come from the fund providers listed below. Available fields
+vary by share class and source. Additional facts and events are recorded in
 [`fund_data_sources.json`](src/fondarkivet/fund_data_sources.json).
 
 ## NAV sources

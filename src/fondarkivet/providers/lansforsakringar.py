@@ -9,10 +9,12 @@ from ..funds import Fund
 from ..quotes import SWEDISH_PRICE, Quote, make_quote, swedish_decimal
 from .http import open_url
 
+SOURCE = "https://lf.fondlista.se"
+
 
 def _fetch_quote(fund: Fund) -> Quote:
     isin = fund.isin
-    url = f"https://lf.fondlista.se/sv/1/details/{isin}"
+    url = f"{SOURCE}/sv/1/details/{isin}"
     with open_url(url, timeout=30) as response:
         soup = BeautifulSoup(response.read(), "html.parser")
     fields = {
