@@ -10,6 +10,7 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
+from . import ppm
 from .collector import PROVIDERS, REGISTRY
 from .fund_data import event_record, observation
 from .funds import Fund, load_funds
@@ -393,10 +394,18 @@ def collect(observed_on: str) -> dict[str, dict]:
                     fields.setdefault(field, []).append(record)
                 except (InvalidOperation, ValueError, TypeError) as error:
                     LOG.warning("Skipping %s for %s: %s", field, fund.isin, error)
+    try:
+        pension_data = ppm.collect(tracked)
+    except (OSError, HTTPException, ValueError, KeyError) as error:
+        LOG.warning("Could not collect PPM fund data: %s", error)
+    else:
+        for isin, pension in pension_data.items():
+            curated.setdefault(isin, {"fields": {}, "events": []})["ppm"] = pension
+
     curated = {
         isin: history
         for isin, history in curated.items()
-        if history["fields"] or history["events"]
+        if history["fields"] or history["events"] or history.get("ppm")
     }
     LOG.info(
         "Fund data collected for %d of %d tracked share classes (%d additional historical classes, %d source failures)",

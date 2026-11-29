@@ -3,9 +3,9 @@
 Fondarkivet serves investors in Sweden and tracks selected fund share classes
 whose NAVs are published in Swedish kronor (SEK). ETFs are outside the archive's
 scope. Each nightly run records one quote per configured share class, using the
-fund's valuation date. The archive starts with the first successful collection.
-A missed refresh can leave a gap if a fund manager replaces a quote before the
-next successful run.
+fund's valuation date. Historical NAVs from Pensionsmyndigheten can extend
+coverage for some share classes. A missed refresh can leave a gap if a fund
+manager replaces a quote before the next successful run.
 
 ## API
 
@@ -43,6 +43,15 @@ known. An ISIN without collected fund data returns HTTP 404.
 Fees and profiles come from the fund providers listed below. Available fields
 vary by share class and source. Additional facts and events are recorded in
 [`fund_data_sources.json`](src/fondarkivet/fund_data_sources.json).
+
+For share classes that appear in Sweden's premium pension fund list, `ppm`
+contains listings by pension fund number and fee observations before and after
+the pension rebate. The latest snapshot contains the latest fee observation per
+fund number. A listing can include its start and end dates.
+
+Historical NAVs and PPM records from the agency are processed data from
+[Pensionsmyndigheten's
+website](https://www.pensionsmyndigheten.se/statistik-och-rapporter/statistik/statistik-for-premiepension).
 
 ## NAV sources
 
@@ -90,6 +99,12 @@ uv run --locked fondarkivet-fund-data archive site
 The collector keeps observations in `archive` and generates the website in
 `site`. Run `uv build` to create a wheel and source distribution in `dist/`.
 
+To fill missing dates using Pensionsmyndigheten's annual price files, run
+`uv run --locked fondarkivet-ppm-backfill archive site 2024 2025`. The command
+uses SEK-listed share classes that match by ISIN. It compares overlapping quotes
+with issuer NAVs and imports dates where the reported buy and sell prices agree.
+Existing archive rows take precedence. The agency's annual files begin in 2000.
+
 Serve the CSV-backed site locally with
 `uv run python -m http.server --directory site`. To preview the Cloudflare
 Worker with Node.js 24, run `npm ci` and `npm run preview`. The Worker uses a
@@ -132,3 +147,7 @@ Production keeps the archive in a private Cloudflare R2 bucket. Set up
 histories and refreshes fund data in a separate step. It also prunes
 unreferenced objects weekly. **Deploy Worker** runs when the Worker or its
 deployment configuration changes.
+
+To publish a prepared backfill, run
+`uv run --locked fondarkivet-r2 import archive --fill-missing`. Existing R2
+observations take precedence for dates already in the archive.

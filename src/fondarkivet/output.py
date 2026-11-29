@@ -13,13 +13,28 @@ WEB = Path(__file__).with_name("web")
 
 
 def _write_csv(path: Path, rows: list[dict[str, str]]) -> None:
-    with path.open("w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, FIELDS, lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
+    with NamedTemporaryFile(
+        mode="w", encoding="utf-8", newline="", dir=path.parent, delete=False
+    ) as file:
+        temporary = Path(file.name)
+        try:
+            writer = csv.DictWriter(file, FIELDS, lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
+            file.close()
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
 
 
-def build(quotes: dict[str, Quote], archive: Path, site: Path) -> None:
+def build(
+    quotes: dict[str, Quote],
+    archive: Path,
+    site: Path,
+    *,
+    backfill: dict[str, dict[str, dict[str, str]]] | None = None,
+) -> None:
+    backfill = backfill or {}
     archive.mkdir(parents=True, exist_ok=True)
     metadata = archive / "funds.json"
     funds = (
@@ -44,12 +59,15 @@ def build(quotes: dict[str, Quote], archive: Path, site: Path) -> None:
     latest = []
     catalog = []
     archived_isins = {path.stem for path in archive.glob("*.csv") if path.is_file()}
-    for isin in sorted(archived_isins | quotes.keys()):
+    for isin in sorted(archived_isins | quotes.keys() | backfill.keys()):
         path = archive / f"{isin}.csv"
         observations = {}
         if path.exists():
             with path.open(encoding="utf-8", newline="") as file:
                 observations = {row["date"]: row for row in csv.DictReader(file)}
+        additions = backfill.get(isin, {}).keys() - observations.keys()
+        if additions:
+            observations.update({day: backfill[isin][day] for day in additions})
         current = quotes.get(isin)
         if current is not None:
             _, quote = current
@@ -58,7 +76,7 @@ def build(quotes: dict[str, Quote], archive: Path, site: Path) -> None:
             continue
 
         rows = [observations[day] for day in sorted(observations)]
-        if current is not None:
+        if current is not None or additions:
             _write_csv(path, rows)
         _write_csv(output / path.name, rows)
         latest_row = rows[-1]

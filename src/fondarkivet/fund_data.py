@@ -211,7 +211,34 @@ def merge_history(isin: str, existing: dict | None, incoming: dict) -> dict:
             event["id"],
         ),
     )
+    if pension := incoming.get("ppm"):
+        saved = history.setdefault("ppm", {"listings": [], "fees": []})
+        listings = {record["fund_number"]: record for record in saved["listings"]}
+        for record in pension["listings"]:
+            previous = listings.get(record["fund_number"])
+            if previous is None or record["observed_on"] >= previous["observed_on"]:
+                listings[record["fund_number"]] = record
+        saved["listings"] = [listings[number] for number in sorted(listings)]
+
+        fees = {
+            (record["fund_number"], record["observed_on"]): record
+            for record in saved["fees"] + pension["fees"]
+        }
+        saved["fees"] = [fees[key] for key in sorted(fees)]
     return history
+
+
+def _ppm_snapshot(pension: dict, as_of: str) -> dict:
+    fees = {}
+    for record in pension["fees"]:
+        if record["observed_on"] <= as_of:
+            fees[record["fund_number"]] = record
+    return {
+        "listings": [
+            record for record in pension["listings"] if record["observed_on"] <= as_of
+        ],
+        "fees": list(fees.values()),
+    }
 
 
 def snapshot(histories: dict[str, dict], as_of: str) -> list[dict]:
@@ -229,7 +256,12 @@ def snapshot(histories: dict[str, dict], as_of: str) -> list[dict]:
                 )
                 for field in FIELDS
             },
+            **(
+                {"ppm": _ppm_snapshot(history["ppm"], as_of)}
+                if "ppm" in history
+                else {}
+            ),
         }
         for isin, history in sorted(histories.items())
-        if (fields := history["fields"]) or history["events"]
+        if (fields := history["fields"]) or history["events"] or history.get("ppm")
     ]

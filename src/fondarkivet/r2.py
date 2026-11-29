@@ -10,6 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
+from functools import partial
 from io import StringIO
 from itertools import batched
 from pathlib import Path
@@ -152,11 +153,15 @@ class Release:
         self.store.put(key, content)
         return key
 
-    def update(self, batch: Batch) -> tuple[str, dict | None]:
+    def update(
+        self, batch: Batch, *, fill_missing: bool = False
+    ) -> tuple[str, dict | None]:
         isin, fund, rows = batch
         validate(isin, rows)
         existing = self.shards.get(isin[-2:], {}).get(isin)
-        if existing and fund["name"] == isin:
+        if existing and fill_missing:
+            fund = existing["fund"]
+        elif existing and fund["name"] == isin:
             fund = fund | {"name": existing["fund"]["name"]}
         chunks = json.loads(self.store.require(existing["history"])) if existing else {}
         latest = existing["latest"] if existing else rows[min(rows)]
@@ -164,13 +169,18 @@ class Release:
         years: dict[str, Rows] = {}
         for day, row in rows.items():
             years.setdefault(day[:4], {})[day] = row
-            if day >= latest["date"]:
-                latest = row
 
         for year, incoming in years.items():
             archived = (
                 read_rows(self.store.require(chunks[year])) if year in chunks else {}
             )
+            if fill_missing:
+                incoming = {
+                    day: row for day, row in incoming.items() if day not in archived
+                }
+            for day, row in incoming.items():
+                if day >= latest["date"]:
+                    latest = row
             if any(archived.get(day) != row for day, row in incoming.items()):
                 archived.update(incoming)
                 content = csv_bytes(archived[day] for day in sorted(archived))
@@ -226,18 +236,21 @@ class Release:
         )
 
 
-def publish(store: Store, batches: Callable[[], Iterable[Batch]]) -> None:
+def publish(
+    store: Store, batches: Callable[[], Iterable[Batch]], *, fill_missing: bool = False
+) -> None:
     for attempt in range(3):
         release = Release.load(store)
         changed_shards = set()
         changed_funds = 0
         seen = set()
         try:
+            update = partial(release.update, fill_missing=fill_missing)
             with ThreadPoolExecutor(max_workers=PARALLELISM) as executor:
                 for group in batched(
                     (batch for batch in batches() if batch[2]), PARALLELISM
                 ):
-                    for isin, entry in executor.map(release.update, group):
+                    for isin, entry in executor.map(update, group):
                         if isin in seen:
                             raise ValueError(f"Multiple batches for {isin}")
                         seen.add(isin)
@@ -380,8 +393,12 @@ def main(argv: Sequence[str] | None = None) -> None:
     commands.add_parser("collect-fund-data")
     commands.add_parser("prune")
     commands.add_parser("status")
-    for name in ("import", "verify"):
-        commands.add_parser(name).add_argument("archive", type=Path)
+    import_parser = commands.add_parser("import")
+    import_parser.add_argument("archive", type=Path)
+    import_parser.add_argument(
+        "--fill-missing", action="store_true", help="preserve any existing NAV by date"
+    )
+    commands.add_parser("verify").add_argument("archive", type=Path)
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     account = os.environ["CLOUDFLARE_ACCOUNT_ID"]
@@ -401,7 +418,11 @@ def main(argv: Sequence[str] | None = None) -> None:
         case "verify":
             verify(store, args.archive)
         case "import":
-            publish(store, lambda: import_batches(args.archive))
+            publish(
+                store,
+                lambda: import_batches(args.archive),
+                fill_missing=args.fill_missing,
+            )
         case "prune":
             LOG.info("Removed %d unreachable objects", prune(store, datetime.now(UTC)))
         case "collect-fund-data":

@@ -134,6 +134,26 @@ class R2ArchiveTest(unittest.TestCase):
         self.assertEqual(self.release().key, before)
         self.assertEqual(self.entry()["latest"], original)
 
+    def test_fill_missing_preserves_existing_quotes_after_concurrent_collection(self):
+        recent = row(ISIN, "2025-01-03")
+        collected = row(ISIN, "2025-01-02")
+        historical = row(ISIN, "2025-01-01", "100")
+        self.publish((ISIN, recent))
+        self.store.before_commit = lambda: self.publish((ISIN, collected))
+        incoming = {
+            historical["date"]: historical,
+            collected["date"]: collected | {"nav": "90"},
+            recent["date"]: recent | {"nav": "90"},
+        }
+        publish(self.store, lambda: [(ISIN, FUND, incoming)], fill_missing=True)
+        entry = self.entry()
+        chunks = json.loads(self.store.require(entry["history"]))
+        self.assertEqual(entry["latest"], recent)
+        self.assertEqual(
+            read_rows(self.store.require(chunks["2025"])),
+            {record["date"]: record for record in (historical, collected, recent)},
+        )
+
     def test_conflicting_publish_rebases_the_batch(self):
         self.publish((ISIN, row(ISIN, "2025-01-01")))
         other = row(OTHER, "2025-01-02")

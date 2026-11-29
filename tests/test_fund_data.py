@@ -1,11 +1,12 @@
 import json
 import tempfile
 import unittest
+from decimal import Decimal
 from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
 
-from fondarkivet import fund_sources
+from fondarkivet import fund_sources, ppm
 from fondarkivet.fund_data import event_record, merge_history, observation, snapshot
 from fondarkivet.fund_data_cli import build
 from fondarkivet.fund_sources import _amf_values, _load_curated, _spiltan_values
@@ -21,6 +22,49 @@ def fee(value, observed_on, **dates):
 
 
 class FundDataTest(unittest.TestCase):
+    def test_ppm_historical_prices_require_native_sek_and_equal_buy_and_sell(self):
+        source = (
+            "FONDNUMMER\tDATUM\tVALUTAKURS_KÖP\tVALUTAKURS_SÄLJ\t"
+            "FONDKURS_KÖP\tFONDKURS_SÄLJ\n"
+            "123679\t2005-01-03\t1\t1\t100,5\t100,5\n"
+            "123679\t2005-01-04\t1\t1\t100,5\t100,6\n"
+            "123679\t2005-01-05\t1,1\t1,1\t100,5\t100,5\n"
+            "123679\t2005-01-06\t1\t1\t100,5\t100,5\n"
+            "123679\t2005-01-06\t1\t1\t100,6\t100,6\n"
+        )
+        with patch.object(ppm, "download", return_value=source.encode("latin-1")):
+            prices = ppm.historical_prices(f"{SOURCE}/prices.txt", {"123679"})
+        self.assertEqual(prices, {("123679", "2005-01-03"): Decimal("100.5")})
+
+    def test_ppm_only_history_preserves_listings_and_fee_observations(self):
+        listing = {
+            "fund_number": "123679",
+            "status": "active",
+            "observed_on": "2025-01-01",
+        }
+        fee = listing | {"before_rebate": "1.4", "after_rebate": "0.26"}
+        del fee["status"]
+        first = {
+            "fields": {},
+            "events": [],
+            "ppm": {"listings": [listing], "fees": [fee]},
+        }
+        history = merge_history(ISIN, None, first)
+        self.assertEqual(merge_history(ISIN, history, first), history)
+        ended = listing | {
+            "status": "ended",
+            "observed_on": "2025-02-02",
+            "ended_on": "2025-02-01",
+        }
+        updated = fee | {"after_rebate": "0.25", "observed_on": "2025-01-15"}
+        incoming = first | {"ppm": {"listings": [ended], "fees": [updated]}}
+        history = merge_history(ISIN, history, incoming)
+        self.assertEqual(history["ppm"], {"listings": [ended], "fees": [fee, updated]})
+        self.assertEqual(
+            snapshot({ISIN: history}, "2025-02-02")[0]["ppm"],
+            {"listings": [ended], "fees": [updated]},
+        )
+
     def test_handelsbanken_unbenchmarked_class_still_collects_fees(self):
         fund = Fund(ISIN, "Example", share_class="A1 SEK")
         sections = {
