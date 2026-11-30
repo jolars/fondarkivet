@@ -1901,6 +1901,114 @@
     "name": "SEB Östeuropafond A",
     "provider": "seb"
   },
+  "SE0000810756": {
+    "name": "Skandia Asien",
+    "provider": "skandia"
+  },
+  "SE0000810905": {
+    "name": "Skandia Balanserad",
+    "provider": "skandia"
+  },
+  "SE0000432759": {
+    "name": "Skandia Cancerfonden",
+    "provider": "skandia"
+  },
+  "SE0000810772": {
+    "name": "Skandia Europa Exponering",
+    "provider": "skandia"
+  },
+  "SE0020975738": {
+    "name": "Skandia Företagsobligation A",
+    "provider": "skandia"
+  },
+  "SE0027999079": {
+    "name": "Skandia Företagsobligation B",
+    "provider": "skandia"
+  },
+  "SE0000810731": {
+    "name": "Skandia Försiktig",
+    "provider": "skandia"
+  },
+  "SE0005281847": {
+    "name": "Skandia Global Exponering A",
+    "provider": "skandia"
+  },
+  "SE0007439369": {
+    "name": "Skandia Global Exponering B",
+    "provider": "skandia"
+  },
+  "SE0000810855": {
+    "name": "Skandia Idéer För Livet",
+    "provider": "skandia"
+  },
+  "SE0000810764": {
+    "name": "Skandia Japan Exponering",
+    "provider": "skandia"
+  },
+  "SE0000810897": {
+    "name": "Skandia Korträntefond",
+    "provider": "skandia"
+  },
+  "SE0015811591": {
+    "name": "Skandia Mix 30 Exponering",
+    "provider": "skandia"
+  },
+  "SE0015811609": {
+    "name": "Skandia Mix 60 Exponering",
+    "provider": "skandia"
+  },
+  "SE0015811617": {
+    "name": "Skandia Mix 100 Exponering",
+    "provider": "skandia"
+  },
+  "SE0005065505": {
+    "name": "Skandia Nordamerika Exponering",
+    "provider": "skandia"
+  },
+  "SE0004518744": {
+    "name": "Skandia Norden",
+    "provider": "skandia"
+  },
+  "SE0000810863": {
+    "name": "Skandia Obligationsfond",
+    "provider": "skandia"
+  },
+  "SE0014554838": {
+    "name": "Skandia Offensiv",
+    "provider": "skandia"
+  },
+  "SE0000810871": {
+    "name": "Skandia Realräntefond",
+    "provider": "skandia"
+  },
+  "SE0000810814": {
+    "name": "Skandia Småbolag Sverige",
+    "provider": "skandia"
+  },
+  "SE0027301813": {
+    "name": "Skandia Småbolag Sverige Exponering A",
+    "provider": "skandia"
+  },
+  "SE0005065521": {
+    "name": "Skandia Sverige Exponering",
+    "provider": "skandia"
+  },
+  "SE0001112715": {
+    "name": "Skandia Time Global",
+    "provider": "skandia"
+  },
+  "SE0000810798": {
+    "name": "Skandia USA",
+    "provider": "skandia"
+  },
+  "SE0001112723": {
+    "name": "Skandia Världen",
+    "provider": "skandia"
+  },
+  "SE0000432742": {
+    "name": "Skandia Världsnaturfonden",
+    "provider": "skandia"
+  },
   "SE0001015348": {
     "name": "Spiltan Aktiefond Stabil",
     "provider": "spiltan",

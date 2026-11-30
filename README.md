@@ -49,8 +49,8 @@ closures. Distribution records contain the amount per unit, currency, and the
 dates reported by the issuer. Merger records link to the successor ISIN when
 known. An ISIN without collected fund data returns HTTP 404.
 
-Fees and profiles come from the fund providers listed below. Available fields
-vary by share class and source. Additional facts and events are recorded in
+Fees and profiles come from fund providers. Available fields vary by share class
+and source. Additional facts and events are recorded in
 [`fund_data_sources.json`](src/fondarkivet/fund_data_sources.json).
 
 For share classes that appear in Sweden's premium pension fund list, `ppm`
@@ -71,6 +71,9 @@ website](https://www.pensionsmyndigheten.se/statistik-och-rapporter/statistik/st
 - [Länsförsäkringar](https://lf.fondlista.se/sv/1)
 - [PLUSfonder](https://www.plusfonder.se/)
 - [SEB Funds](https://seb.se/marknaden-och-kurslistor/fondlista)
+- [Financial Times
+  Markets](https://markets.ft.com/data/funds/tearsheet/summary?s=SE0000810905:SEK)
+  publishes NAVs for [Skandia Fonder](https://www.skandia.se/fonder).
 - [Spiltan Fonder](https://www.spiltanfonder.se/fonder)
 - [Storebrand](https://storebrand.fondlista.se/)
 - [Swedbank Robur](https://swedbankrobur.fondlista.se/sv)

@@ -18,6 +18,7 @@ from fondarkivet.providers import (
     nordnet,
     plus,
     seb,
+    skandia,
     spiltan,
     swedbank_robur,
 )
@@ -191,6 +192,44 @@ class ProviderTest(unittest.TestCase):
             del payload["price"]["lastUpdated"]
             with self.assertRaises(KeyError):
                 seb.fetch_quotes([fund])
+
+    def test_skandia_requires_a_dated_sek_nav_for_the_registered_class(self):
+        fund = Fund("SE0000810855", "Skandia Idéer För Livet")
+        html = b"""
+        <div class="mod-tearsheet-overview__header__symbol">SE0000810855:SEK</div>
+        <div class="mod-tearsheet-overview__quote">
+          <ul class="mod-tearsheet-overview__quote__bar"><li>
+            <span class="mod-ui-data-list__label">Price (SEK)</span>
+            <span class="mod-ui-data-list__value">1,668.63</span>
+          </li></ul>
+          <div class="mod-disclaimer">Data delayed, as of Jan 2 2026.</div>
+        </div>
+        <footer><div class="mod-disclaimer">As of Sep 30 2025.</div></footer>
+        """
+        with patch.object(skandia, "open_url", return_value=BytesIO(html)) as fetch:
+            name, quote = skandia.fetch_quotes([fund])[fund.isin]
+        self.assertEqual(name, fund.name)
+        self.assertEqual(quote["date"], "2026-01-02")
+        self.assertEqual(quote["nav"], "1668.63")
+        self.assertEqual(quote["currency"], "SEK")
+        self.assertEqual(quote["source_url"], fetch.call_args.args[0].full_url)
+
+        for original, replacement in (
+            (b"SE0000810855:SEK", b"SE0000810848:SEK"),
+            (b"Price (SEK)", b"Price (EUR)"),
+            (b"1,668.63", b"--"),
+            (b"as of Jan 2 2026.", b""),
+        ):
+            with (
+                self.subTest(original=original),
+                patch.object(
+                    skandia,
+                    "open_url",
+                    return_value=BytesIO(html.replace(original, replacement)),
+                ),
+                self.assertRaises(ValueError),
+            ):
+                skandia.fetch_quotes([fund])
 
     def test_fondlista_selects_the_requested_share_class(self):
         isin = "SE0004807097"
