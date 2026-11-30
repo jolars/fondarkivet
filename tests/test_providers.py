@@ -12,6 +12,7 @@ from fondarkivet import collector
 from fondarkivet.fund_sources import _dnb_fetch
 from fondarkivet.funds import Fund
 from fondarkivet.providers import (
+    danske_invest,
     dnb,
     fondlista,
     lansforsakringar,
@@ -26,6 +27,79 @@ from fondarkivet.providers import (
 
 
 class ProviderTest(unittest.TestCase):
+    def test_danske_invest_collects_dated_sek_navs_from_swedish_lists(self):
+        funds = [
+            Fund("LU1349997640", "Danske Invest SICAV Aktiv Förmögenhetsförvaltning"),
+            Fund("GG00BM7S1D05", "Danske Invest PCC Limited Hedge"),
+            Fund("LU0087139933", "Other currency"),
+            Fund("LU1678982460", "Missing NAV"),
+            Fund("LU2282194526", "Zero NAV"),
+        ]
+        retail, alternative, other_currency, missing, zero = funds
+
+        def row(fund, currency, nav, day="27.11.2026"):
+            return f"""
+            <tr class="product-element">
+                <td><span data-searchfilter-text>{fund.name}
+                    <span class="hide">{fund.isin}</span></span></td>
+                <td></td><td>{currency}</td>
+                <td><span class="hide">20261127000000</span>{day}</td>
+                <td><span class="hide">9000000004701770</span>{nav}</td>
+            </tr>
+            """
+
+        def page(*rows):
+            return BytesIO(
+                f"""<table id="contentTable">
+                <thead><tr><th>Namn på fond</th><th></th><th>Valuta</th>
+                    <th>NAV-kurs<br>datum</th><th>NAV-<br>kurs</th></tr></thead>
+                <tbody>{"".join(rows)}</tbody>
+                </table>""".encode()
+            )
+
+        with (
+            patch.object(collector, "registry", return_value={"danske_invest": funds}),
+            patch.object(
+                danske_invest,
+                "open_url",
+                side_effect=[
+                    page(
+                        row(retail, "SEK", "4.701,77"),
+                        row(other_currency, "EUR", "9,2"),
+                    ),
+                    page(row(missing, "SEK", "-", "-")),
+                    page(row(zero, "SEK", "0,00")),
+                    page(row(alternative, "SEK", "2.363,98")),
+                ],
+            ) as fetch,
+            self.assertLogs("fondarkivet.collector", level="WARNING"),
+        ):
+            result = collector.fetch_quotes()
+
+        urls = [danske_invest.LIST_URL.format(group) for group in (74, 33, 77, 116)]
+        self.assertEqual([call.args[0] for call in fetch.call_args_list], urls)
+        self.assertEqual(result.quotes.keys(), {retail.isin, alternative.isin})
+        self.assertEqual(
+            result.quotes[retail.isin],
+            (
+                retail.name,
+                {
+                    "isin": retail.isin,
+                    "date": "2026-11-27",
+                    "nav": "4701.77",
+                    "currency": "SEK",
+                    "source_url": urls[0],
+                },
+            ),
+        )
+        self.assertEqual(result.quotes[alternative.isin][1]["source_url"], urls[-1])
+        self.assertEqual(
+            result.failures,
+            dict.fromkeys(
+                (other_currency.isin, missing.isin, zero.isin), "danske_invest"
+            ),
+        )
+
     def test_nordea_uses_the_matching_share_class_nav_in_sek(self):
         fund = Fund("FI0008813399", "Nordea Nordic Fund A Acc SEK", slug="nordic")
         details = {

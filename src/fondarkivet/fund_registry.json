@@ -55,6 +55,624 @@
     "name": "AMF Strategifond Global",
     "provider": "amf"
   },
+  "LU1349997640": {
+    "name": "Danske Invest SICAV Aktiv Förmögenhetsförvaltning Class SA",
+    "provider": "danske_invest"
+  },
+  "LU1349491636": {
+    "name": "Danske Invest SICAV Aktiv Förmögenhetsförvaltning Class SA d",
+    "provider": "danske_invest"
+  },
+  "LU0332084994": {
+    "name": "Danske Invest SICAV Danish Mortgage Bond Class A-sek h",
+    "provider": "danske_invest"
+  },
+  "DK0064195267": {
+    "name": "Danske Invest Defence & Security - Accumulating, SEK",
+    "provider": "danske_invest"
+  },
+  "DK0060486256": {
+    "name": "Danske Invest Euro High Yield-Obligationer, klass SEK h",
+    "provider": "danske_invest"
+  },
+  "LU2607347338": {
+    "name": "Danske Invest SICAV Euro Investment Grade Corporate Bond Class A-sek",
+    "provider": "danske_invest"
+  },
+  "LU0178670161": {
+    "name": "Danske Invest SICAV Euro Investment Grade Corporate Bond Class A-sek h",
+    "provider": "danske_invest"
+  },
+  "LU2403523546": {
+    "name": "Danske Invest SICAV Europa Grön Företagsobligation Class A-sek h",
+    "provider": "danske_invest"
+  },
+  "LU2607347254": {
+    "name": "Danske Invest SICAV Europe Class A-sek",
+    "provider": "danske_invest"
+  },
+  "LU1891308568": {
+    "name": "Danske Invest SICAV Europe Class SA-sek",
+    "provider": "danske_invest"
+  },
+  "LU2607347171": {
+    "name": "Danske Invest SICAV Europe High Dividend Class A-sek",
+    "provider": "danske_invest"
+  },
+  "DK0061270295": {
+    "name": "Danske Invest Index Europe Restricted, klass SEK",
+    "provider": "danske_invest"
+  },
+  "LU1916064857": {
+    "name": "Danske Invest SICAV Europe Small Cap Class A-sek",
+    "provider": "danske_invest"
+  },
+  "LU1399304879": {
+    "name": "Danske Invest SICAV European Corporate Sustainable Bond Class A-sek h",
+    "provider": "danske_invest"
+  },
+  "LU1399305090": {
+    "name": "Danske Invest SICAV European Corporate Sustainable Bond Class A-sek h d",
+    "provider": "danske_invest"
+  },
+  "DK0063519053": {
+    "name": "Danske Invest Global Ansvarsfull Portfölj 100, SEK",
+    "provider": "danske_invest"
+  },
+  "DK0061810587": {
+    "name": "Danske Invest Global Ansvarsfull Portfölj 20, SEK",
+    "provider": "danske_invest"
+  },
+  "DK0061810900": {
+    "name": "Danske Invest Global Ansvarsfull Portfölj 35, SEK",
+    "provider": "danske_invest"
+  },
+  "DK0061811395": {
+    "name": "Danske Invest Global Ansvarsfull Portfölj 50, SEK",
+    "provider": "danske_invest"
+  },
+  "DK0061811718": {
+    "name": "Danske Invest Global Ansvarsfull Portfölj 65, SEK",
+    "provider": "danske_invest"
+  },
+  "DK0061812369": {
+    "name": "Danske Invest Global Ansvarsfull Portfölj 80, SEK",
+    "provider": "danske_invest"
+  },
+  "LU2607346793": {
+    "name": "Danske Invest SICAV Global Emerging Markets Class A-sek",
+    "provider": "danske_invest"
+  },
+  "LU1204910670": {
+    "name": "Danske Invest SICAV Global Emerging Markets Restricted Class A-sek",
+    "provider": "danske_invest"
+  },
+  "DK0061270451": {
+    "name": "Danske Invest Index Global Emerging Markets Restricted, klass SEK",
+    "provider": "danske_invest"
+  },
+  "DK0061135910": {
+    "name": "Danske Invest Global Emerging Markets, klass SEK",
+    "provider": "danske_invest"
+  },
+  "LU1932898601": {
+    "name": "Danske Invest SICAV Global Equity Opportunities Class A-sek h p",
+    "provider": "danske_invest"
+  },
+  "LU1349492527": {
+    "name": "Danske Invest SICAV Global Index Class SA",
+    "provider": "danske_invest"
+  },
+  "LU1349493418": {
+    "name": "Danske Invest SICAV Global Index Restricted Class SA",
+    "provider": "danske_invest"
+  },
+  "LU1349493848": {
+    "name": "Danske Invest SICAV Global Index Restricted Class SA d",
+    "provider": "danske_invest"
+  },
+  "LU2607346280": {
+    "name": "Danske Invest SICAV Global Sustainable Future Class A-sek",
+    "provider": "danske_invest"
+  },
+  "DK0060486173": {
+    "name": "Danske Invest Globala High Yield-obligationer, klass SEK h",
+    "provider": "danske_invest"
+  },
+  "DK0060485605": {
+    "name": "Danske Invest Globala Realräntor, klass SEK h",
+    "provider": "danske_invest"
+  },
+  "LU1349504479": {
+    "name": "Danske Invest Allocation Horisont Aktie Class SA",
+    "provider": "danske_invest"
+  },
+  "LU1349505286": {
+    "name": "Danske Invest Allocation Horisont Aktie Class SA d",
+    "provider": "danske_invest"
+  },
+  "LU1349505955": {
+    "name": "Danske Invest Allocation Horisont Balanserad Class SA",
+    "provider": "danske_invest"
+  },
+  "LU1349506680": {
+    "name": "Danske Invest Allocation Horisont Balanserad Class SA d",
+    "provider": "danske_invest"
+  },
+  "LU1349507498": {
+    "name": "Danske Invest Allocation Horisont Försiktig Class SA",
+    "provider": "danske_invest"
+  },
+  "LU1349508033": {
+    "name": "Danske Invest Allocation Horisont Försiktig Class SA d",
+    "provider": "danske_invest"
+  },
+  "LU1349509783": {
+    "name": "Danske Invest Allocation Horisont Offensiv Class SA",
+    "provider": "danske_invest"
+  },
+  "LU1349512738": {
+    "name": "Danske Invest Allocation Horisont Offensiv Class SA d",
+    "provider": "danske_invest"
+  },
+  "DK0060506970": {
+    "name": "Danske Invest Horisont Pension 2030, klass SEK",
+    "provider": "danske_invest"
+  },
+  "DK0060507002": {
+    "name": "Danske Invest Horisont Pension 2040, klass SEK",
+    "provider": "danske_invest"
+  },
+  "DK0060506897": {
+    "name": "Danske Invest Horisont Pension Basis, klass SEK",
+    "provider": "danske_invest"
+  },
+  "LU1349513462": {
+    "name": "Danske Invest Allocation Horisont Ränta Class SA",
+    "provider": "danske_invest"
+  },
+  "LU1349998028": {
+    "name": "Danske Invest Allocation Horisont Ränta Class SA d",
+    "provider": "danske_invest"
+  },
+  "DK0061270535": {
+    "name": "Danske Invest Index Japan Restricted, klass SEK",
+    "provider": "danske_invest"
+  },
+  "LU1806380249": {
+    "name": "Danske Invest Allocation June 20 Class A-sek",
+    "provider": "danske_invest"
+  },
+  "LU1806383185": {
+    "name": "Danske Invest Allocation June 35 Class A-sek",
+    "provider": "danske_invest"
+  },
+  "LU1806386014": {
+    "name": "Danske Invest Allocation June 50 Class A-sek",
+    "provider": "danske_invest"
+  },
+  "LU3116003032": {
+    "name": "Danske Invest Allocation June 65 Class A-sek",
+    "provider": "danske_invest"
+  },
+  "LU1806388812": {
+    "name": "Danske Invest Allocation June 80 Class A-sek",
+    "provider": "danske_invest"
+  },
+  "LU1806391527": {
+    "name": "Danske Invest Allocation June Equity Class A-sek",
+    "provider": "danske_invest"
+  },
+  "LU1116404838": {
+    "name": "Danske Invest SICAV Nordic Investment Grade Corporate Bond Class A-sek h d",
+    "provider": "danske_invest"
+  },
+  "DK0060500262": {
+    "name": "Danske Invest Nordiska Företagsobligationer, klass SEK h",
+    "provider": "danske_invest"
+  },
+  "LU1349502002": {
+    "name": "Danske Invest SICAV Sverige Beta Class SA",
+    "provider": "danske_invest"
+  },
+  "LU1349503588": {
+    "name": "Danske Invest SICAV Sverige Beta Class SA d",
+    "provider": "danske_invest"
+  },
+  "LU1679011665": {
+    "name": "Danske Invest SICAV Sverige Class A",
+    "provider": "danske_invest"
+  },
+  "LU1349494812": {
+    "name": "Danske Invest SICAV Sverige Class SA",
+    "provider": "danske_invest"
+  },
+  "LU1349495389": {
+    "name": "Danske Invest SICAV Sverige Class SA d",
+    "provider": "danske_invest"
+  },
+  "LU1349496940": {
+    "name": "Danske Invest SICAV Sverige Kort Ränta Class SA",
+    "provider": "danske_invest"
+  },
+  "LU1349497757": {
+    "name": "Danske Invest SICAV Sverige Kort Ränta Class SA d",
+    "provider": "danske_invest"
+  },
+  "LU1349498565": {
+    "name": "Danske Invest SICAV Sverige Ränta Class SA",
+    "provider": "danske_invest"
+  },
+  "LU1349499530": {
+    "name": "Danske Invest SICAV Sverige Ränta Class SA d",
+    "provider": "danske_invest"
+  },
+  "LU1857272386": {
+    "name": "Danske Invest SICAV Sverige Småbolag Class SA",
+    "provider": "danske_invest"
+  },
+  "LU2130054724": {
+    "name": "Danske Invest SICAV Sverige Småbolag Class SA d",
+    "provider": "danske_invest"
+  },
+  "DK0064981757": {
+    "name": "Danske Invest Index Sweden Restricted, klass SEK",
+    "provider": "danske_invest"
+  },
+  "DK0060486090": {
+    "name": "Danske Invest Tillväxtmarknadsobligationer, klass SEK h",
+    "provider": "danske_invest"
+  },
+  "DK0060485795": {
+    "name": "Danske Invest USA Index, klass SEK",
+    "provider": "danske_invest"
+  },
+  "DK0061270964": {
+    "name": "Danske Invest Index USA Restricted, klass SEK",
+    "provider": "danske_invest"
+  },
+  "DK0060915551": {
+    "name": "Danske Invest Euro High Yield-Obligationer, klass SEK W h",
+    "provider": "danske_invest"
+  },
+  "LU2164670783": {
+    "name": "Danske Invest SICAV Europe Class WA-sek",
+    "provider": "danske_invest"
+  },
+  "LU1953807671": {
+    "name": "Danske Invest SICAV Europe High Dividend Class WA-sek",
+    "provider": "danske_invest"
+  },
+  "DK0060608974": {
+    "name": "Danske Invest Index Europe Restricted, klass SEK W",
+    "provider": "danske_invest"
+  },
+  "DK0062613022": {
+    "name": "Danske Invest Index Europe Restricted, klass SEK Y",
+    "provider": "danske_invest"
+  },
+  "LU2607346959": {
+    "name": "Danske Invest SICAV Europe Small Cap Class WA-sek",
+    "provider": "danske_invest"
+  },
+  "LU3041268171": {
+    "name": "Danske Invest SICAV Europe Small Cap Class WI-sek",
+    "provider": "danske_invest"
+  },
+  "LU2403523629": {
+    "name": "Danske Invest SICAV European Corporate Green Bond Class WA-sek h",
+    "provider": "danske_invest"
+  },
+  "LU2403523892": {
+    "name": "Danske Invest SICAV European Corporate Green Bond Class WI-sek h",
+    "provider": "danske_invest"
+  },
+  "LU1698711758": {
+    "name": "Danske Invest SICAV European Corporate Sustainable Bond Class WI-sek h",
+    "provider": "danske_invest"
+  },
+  "LU1698712053": {
+    "name": "Danske Invest SICAV European Corporate Sustainable Bond Class WI-sek h d",
+    "provider": "danske_invest"
+  },
+  "LU1807295420": {
+    "name": "Danske Invest SICAV-SIF Fixed Income Global Value Class W-sek h p",
+    "provider": "danske_invest"
+  },
+  "DK0060609196": {
+    "name": "Danske Invest Index Global AC Restricted, klass SEK W",
+    "provider": "danske_invest"
+  },
+  "LU3041268841": {
+    "name": "Danske Invest SICAV Global Credit Solution Class WI-sek h",
+    "provider": "danske_invest"
+  },
+  "LU1807293649": {
+    "name": "Danske Invest SICAV-SIF Global Cross Asset Volatility Class W-sek h p",
+    "provider": "danske_invest"
+  },
+  "LU1678997229": {
+    "name": "Danske Invest SICAV Global Emerging Markets Class WA-sek",
+    "provider": "danske_invest"
+  },
+  "DK0060609352": {
+    "name": "Danske Invest Index Global Emerging Markets Restricted, klass SEK W",
+    "provider": "danske_invest"
+  },
+  "DK0062612990": {
+    "name": "Danske Invest Index Global Emerging Markets Restricted, klass SEK Y",
+    "provider": "danske_invest"
+  },
+  "LU2301267808": {
+    "name": "Danske Invest SICAV Global Equity Opportunities Class WI-sek h p",
+    "provider": "danske_invest"
+  },
+  "DK0060507788": {
+    "name": "Danske Invest Select Global Equity Solution, klass SEK W",
+    "provider": "danske_invest"
+  },
+  "LU2800559721": {
+    "name": "Danske Invest SICAV Global Fixed Income Solution Class WI-sek h",
+    "provider": "danske_invest"
+  },
+  "DK0062728432": {
+    "name": "Danske Invest Global Index 2, SEK W",
+    "provider": "danske_invest"
+  },
+  "LU1679011236": {
+    "name": "Danske Invest SICAV Global Index Restricted Class WA",
+    "provider": "danske_invest"
+  },
+  "LU1679011319": {
+    "name": "Danske Invest SICAV Global Index Restricted Class WA d",
+    "provider": "danske_invest"
+  },
+  "LU1679011400": {
+    "name": "Danske Invest SICAV Global Index Restricted Class WI",
+    "provider": "danske_invest"
+  },
+  "LU1679011582": {
+    "name": "Danske Invest SICAV Global Index Restricted Class WI d",
+    "provider": "danske_invest"
+  },
+  "LU1679001518": {
+    "name": "Danske Invest SICAV Global Inflation Linked Bond Short Duration Class WI-sek h",
+    "provider": "danske_invest"
+  },
+  "LU2607346108": {
+    "name": "Danske Invest SICAV Global Sustainable Future Class WA-sek",
+    "provider": "danske_invest"
+  },
+  "LU2480954234": {
+    "name": "Danske Invest SICAV Global Tactical Allocation Class WI-sek h p",
+    "provider": "danske_invest"
+  },
+  "DK0062262994": {
+    "name": "Danske Invest Globala High Yield-obligationer, klass SEK W h",
+    "provider": "danske_invest"
+  },
+  "LU1668273961": {
+    "name": "Danske Invest Allocation Horisont Balanserad Class WA",
+    "provider": "danske_invest"
+  },
+  "LU1668275313": {
+    "name": "Danske Invest Allocation Horisont Ränta Class WA",
+    "provider": "danske_invest"
+  },
+  "LU1677772102": {
+    "name": "Danske Invest Allocation Horisont Ränta Class WA d",
+    "provider": "danske_invest"
+  },
+  "DK0060609519": {
+    "name": "Danske Invest Index Japan Restricted, klass SEK W",
+    "provider": "danske_invest"
+  },
+  "DK0062613105": {
+    "name": "Danske Invest Index Japan Restricted, klass SEK Y",
+    "provider": "danske_invest"
+  },
+  "DK0060915718": {
+    "name": "Danske Invest Nordiska Företagsobligationer, klass SEK W h",
+    "provider": "danske_invest"
+  },
+  "DK0060609865": {
+    "name": "Danske Invest Index Pacific incl. Canada ex. Japan Restricted, klass SEK W",
+    "provider": "danske_invest"
+  },
+  "DK0062613295": {
+    "name": "Danske Invest Index Pacific incl. Canada ex. Japan Restricted, klass SEK Y",
+    "provider": "danske_invest"
+  },
+  "LU1679012630": {
+    "name": "Danske Invest SICAV Sverige Beta Class WA",
+    "provider": "danske_invest"
+  },
+  "LU1679013018": {
+    "name": "Danske Invest SICAV Sverige Beta Class WI",
+    "provider": "danske_invest"
+  },
+  "LU1679013109": {
+    "name": "Danske Invest SICAV Sverige Beta Class WI d",
+    "provider": "danske_invest"
+  },
+  "LU1679011822": {
+    "name": "Danske Invest SICAV Sverige Class WA",
+    "provider": "danske_invest"
+  },
+  "LU1679012127": {
+    "name": "Danske Invest SICAV Sverige Class WI",
+    "provider": "danske_invest"
+  },
+  "LU1679012390": {
+    "name": "Danske Invest SICAV Sverige Class WI d",
+    "provider": "danske_invest"
+  },
+  "LU1679014503": {
+    "name": "Danske Invest SICAV Sverige Kort Ränta Class WA",
+    "provider": "danske_invest"
+  },
+  "LU1679014768": {
+    "name": "Danske Invest SICAV Sverige Kort Ränta Class WI",
+    "provider": "danske_invest"
+  },
+  "LU1679014842": {
+    "name": "Danske Invest SICAV Sverige Kort Ränta Class WI d",
+    "provider": "danske_invest"
+  },
+  "LU1679015146": {
+    "name": "Danske Invest SICAV Sverige Ränta Class WA",
+    "provider": "danske_invest"
+  },
+  "LU1679015492": {
+    "name": "Danske Invest SICAV Sverige Ränta Class WI",
+    "provider": "danske_invest"
+  },
+  "LU1679015575": {
+    "name": "Danske Invest SICAV Sverige Ränta Class WI d",
+    "provider": "danske_invest"
+  },
+  "LU1857272543": {
+    "name": "Danske Invest SICAV Sverige Småbolag Class WA",
+    "provider": "danske_invest"
+  },
+  "LU3076209447": {
+    "name": "Danske Invest SICAV Sverige Småbolag Class WI",
+    "provider": "danske_invest"
+  },
+  "DK0060610012": {
+    "name": "Danske Invest Index Sweden Restricted, klass SEK W",
+    "provider": "danske_invest"
+  },
+  "DK0062613378": {
+    "name": "Danske Invest Index Sweden Restricted, klass SEK Y",
+    "provider": "danske_invest"
+  },
+  "DK0061287505": {
+    "name": "Danske Invest Select Tactical Asset Allocation Sverige, klass SEK W",
+    "provider": "danske_invest"
+  },
+  "DK0060915981": {
+    "name": "Danske Invest Tillväxtmarknadsobligationer, klass SEK W h",
+    "provider": "danske_invest"
+  },
+  "DK0062263109": {
+    "name": "Danske Invest Select US High Yield Bonds, klass SEK W h",
+    "provider": "danske_invest"
+  },
+  "DK0060610285": {
+    "name": "Danske Invest Index USA Restricted, klass SEK W",
+    "provider": "danske_invest"
+  },
+  "DK0062613451": {
+    "name": "Danske Invest Index USA Restricted, klass SEK Y",
+    "provider": "danske_invest"
+  },
+  "LU1349997723": {
+    "name": "Danske Invest SICAV Aktiv Förmögenhetsförvaltning Class SI",
+    "provider": "danske_invest"
+  },
+  "LU2125474416": {
+    "name": "Danske Invest SICAV Emerging Markets Debt Hard Currency Class I-sek h",
+    "provider": "danske_invest"
+  },
+  "LU1891308998": {
+    "name": "Danske Invest SICAV Europe Class SI-sek",
+    "provider": "danske_invest"
+  },
+  "LU1399305769": {
+    "name": "Danske Invest SICAV European Corporate Sustainable Bond Class I-sek h",
+    "provider": "danske_invest"
+  },
+  "LU2607346520": {
+    "name": "Danske Invest SICAV Global Emerging Markets Class I-sek",
+    "provider": "danske_invest"
+  },
+  "LU1349493178": {
+    "name": "Danske Invest SICAV Global Index Class SI",
+    "provider": "danske_invest"
+  },
+  "LU1349493681": {
+    "name": "Danske Invest SICAV Global Index Restricted Class SI",
+    "provider": "danske_invest"
+  },
+  "LU2523254766": {
+    "name": "Danske Invest SICAV Global Inflation Linked Bond Short Duration Class I-sek h",
+    "provider": "danske_invest"
+  },
+  "LU1349504800": {
+    "name": "Danske Invest Allocation Horisont Aktie Class SI",
+    "provider": "danske_invest"
+  },
+  "LU1349506334": {
+    "name": "Danske Invest Allocation Horisont Balanserad Class SI",
+    "provider": "danske_invest"
+  },
+  "LU1349507738": {
+    "name": "Danske Invest Allocation Horisont Försiktig Class SI",
+    "provider": "danske_invest"
+  },
+  "LU1349512068": {
+    "name": "Danske Invest Allocation Horisont Offensiv Class SI",
+    "provider": "danske_invest"
+  },
+  "LU1349513892": {
+    "name": "Danske Invest Allocation Horisont Ränta Class SI",
+    "provider": "danske_invest"
+  },
+  "LU1349503232": {
+    "name": "Danske Invest SICAV Sverige Beta Class SI",
+    "provider": "danske_invest"
+  },
+  "LU1349495116": {
+    "name": "Danske Invest SICAV Sverige Class SI",
+    "provider": "danske_invest"
+  },
+  "LU1349497328": {
+    "name": "Danske Invest SICAV Sverige Kort Ränta Class SI",
+    "provider": "danske_invest"
+  },
+  "LU1349499027": {
+    "name": "Danske Invest SICAV Sverige Ränta Class SI",
+    "provider": "danske_invest"
+  },
+  "LU1857272469": {
+    "name": "Danske Invest SICAV Sverige Småbolag Class SI",
+    "provider": "danske_invest"
+  },
+  "LU1295245457": {
+    "name": "Danske Invest SICAV-SIF Alternatives - Global Private Credit Class C-sek h p",
+    "provider": "danske_invest",
+    "stale_after_days": 45
+  },
+  "LU1295245705": {
+    "name": "Danske Invest SICAV-SIF Alternatives - Global Private Equity Class C-sek h p",
+    "provider": "danske_invest",
+    "stale_after_days": 45
+  },
+  "LU1807294613": {
+    "name": "Danske Invest SICAV-SIF Fixed Income Global Value Class C-sek h p",
+    "provider": "danske_invest"
+  },
+  "LU2401887752": {
+    "name": "Danske Invest SICAV Global Alternative Opportunities Class A-sek h p",
+    "provider": "danske_invest"
+  },
+  "LU2401888305": {
+    "name": "Danske Invest SICAV Global Alternative Opportunities Class WI-sek h p",
+    "provider": "danske_invest"
+  },
+  "LU1807292831": {
+    "name": "Danske Invest SICAV-SIF Global Cross Asset Volatility Class C-sek h p",
+    "provider": "danske_invest"
+  },
+  "GG00BYWYXN15": {
+    "name": "Danske Invest PCC Limited Hedge Fixed Income Relative Value Fund, SEK Sub-Class W p",
+    "provider": "danske_invest"
+  },
+  "GG00BM7S1D05": {
+    "name": "Danske Invest PCC Limited Hedge Fixed Income Relative Value Fund, SEK Sub-Class p",
+    "provider": "danske_invest"
+  },
   "NO0012727223": {
     "name": "DNB Bioteknologi S",
     "provider": "dnb"

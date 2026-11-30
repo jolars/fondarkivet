@@ -14,6 +14,7 @@ from urllib.error import HTTPError
 from .funds import Fund, LookupFields, load_funds
 from .providers import (
     amf,
+    danske_invest,
     dnb,
     handelsbanken,
     lansforsakringar,
@@ -41,6 +42,7 @@ SOURCE_ERRORS = (
 )
 PROVIDERS: dict[str, tuple[Callable[[list[Fund]], dict[str, Quote]], LookupFields]] = {
     "amf": (amf.fetch_quotes, {}),
+    "danske_invest": (danske_invest.fetch_quotes, {}),
     "dnb": (dnb.fetch_quotes, {}),
     "handelsbanken": (
         handelsbanken.fetch_quotes,
@@ -95,6 +97,7 @@ def fetch_quotes() -> Collection:
     quotes = {}
     failures = {}
     shared_sources = {
+        "danske_invest": (danske_invest.fetch_share_classes, danske_invest.parse_quote),
         "dnb": (dnb.fetch_share_classes, dnb.parse_quote),
         "spiltan": (spiltan.fetch_page, spiltan.parse_quote),
     }

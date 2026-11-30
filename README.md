@@ -65,6 +65,8 @@ website](https://www.pensionsmyndigheten.se/statistik-och-rapporter/statistik/st
 ## NAV sources
 
 - [AMF Fonder](https://www.amf.se/spara-hos-amf/fonder/fondutbud/)
+- [Danske
+  Invest](https://www.danskeinvest.se/w/show_list.return_short?p_nFundgroup=74&p_nId=74)
 - [DNB Asset Management](https://dnbam.com/se/vara-fonder/fonder)
 - [Handelsbanken
   Fonder](https://www.handelsbanken.se/sv/om-oss/svenska-dotterbolag/handelsbanken-fonder/fondlista-komplett)
