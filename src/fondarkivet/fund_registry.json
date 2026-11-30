@@ -845,6 +845,866 @@
     "slug": "plus-global-index",
     "page_id": 298321
   },
+  "SE0016075816": {
+    "name": "SEB Active 20 A",
+    "provider": "seb"
+  },
+  "SE0016075881": {
+    "name": "SEB Active 30 A",
+    "provider": "seb"
+  },
+  "SE0016076020": {
+    "name": "SEB Active 55 A",
+    "provider": "seb"
+  },
+  "SE0016076095": {
+    "name": "SEB Active 80 A",
+    "provider": "seb"
+  },
+  "SE0000984130": {
+    "name": "SEB Aktiesparfond A",
+    "provider": "seb"
+  },
+  "LU2602444262": {
+    "name": "SEB Artificial Intelligence Fund C (SEK)",
+    "provider": "seb"
+  },
+  "LU2602444346": {
+    "name": "SEB Artificial Intelligence Fund D (SEK)",
+    "provider": "seb"
+  },
+  "LU2602444429": {
+    "name": "SEB Artificial Intelligence Fund IC (SEK)",
+    "provider": "seb"
+  },
+  "SE0000984148": {
+    "name": "SEB Asienfond ex Japan A",
+    "provider": "seb"
+  },
+  "LU0256625632": {
+    "name": "SEB Asset Selection Fund C (H-SEK)",
+    "provider": "seb"
+  },
+  "LU0385330880": {
+    "name": "SEB Asset Selection Fund D (H-SEK)",
+    "provider": "seb"
+  },
+  "LU1726276253": {
+    "name": "SEB Asset Selection Fund UC (H-SEK)",
+    "provider": "seb"
+  },
+  "SE0000500407": {
+    "name": "SEB Blandfond Sverige A",
+    "provider": "seb"
+  },
+  "LU0977257640": {
+    "name": "SEB Climate Focus High Yield Fund C (H-SEK)",
+    "provider": "seb"
+  },
+  "LU1084480752": {
+    "name": "SEB Climate Focus High Yield Fund HNWC (H-SEK)",
+    "provider": "seb"
+  },
+  "LU1084481131": {
+    "name": "SEB Climate Focus High Yield Fund IC (H-SEK)",
+    "provider": "seb"
+  },
+  "LU0133012632": {
+    "name": "SEB Corporate Bond Fund SEK C (SEK)",
+    "provider": "seb"
+  },
+  "LU0133012806": {
+    "name": "SEB Corporate Bond Fund SEK D (SEK)",
+    "provider": "seb"
+  },
+  "LU1057376029": {
+    "name": "SEB Corporate Bond Fund SEK IC P (SEK)",
+    "provider": "seb"
+  },
+  "LU1895565601": {
+    "name": "SEB Corporate Bond Fund SEK UC (SEK)",
+    "provider": "seb"
+  },
+  "LU2228908963": {
+    "name": "SEB Credit Opportunity V HNWC (SEK)",
+    "provider": "seb"
+  },
+  "LU2228909698": {
+    "name": "SEB Credit Opportunity V HNWC (SEK) 25 MSEK",
+    "provider": "seb"
+  },
+  "LU2228909342": {
+    "name": "SEB Credit Opportunity V HNWC (SEK) 5 MSEK",
+    "provider": "seb"
+  },
+  "LU2228909185": {
+    "name": "SEB Credit Opportunity V HNWD (SEK)",
+    "provider": "seb"
+  },
+  "LU2228909425": {
+    "name": "SEB Credit Opportunity V HNWD (SEK) 5 MSEK",
+    "provider": "seb"
+  },
+  "LU2228910274": {
+    "name": "SEB Credit Opportunity V IC (SEK)",
+    "provider": "seb"
+  },
+  "LU2228910357": {
+    "name": "SEB Credit Opportunity V ID (SEK)",
+    "provider": "seb"
+  },
+  "LU2228909771": {
+    "name": "SEB Credit Opportunity V UC (SEK)",
+    "provider": "seb"
+  },
+  "LU2228910191": {
+    "name": "SEB Credit Opportunity V UC (SEK) 25 MSEK",
+    "provider": "seb"
+  },
+  "LU2228909938": {
+    "name": "SEB Credit Opportunity V UC (SEK) 5 MSEK",
+    "provider": "seb"
+  },
+  "LU1545248780": {
+    "name": "SEB Danish Mortgage Bond Fund IC (H-SEK)",
+    "provider": "seb"
+  },
+  "LU0337316128": {
+    "name": "SEB Danish Mortgage Bond Fund ID (H-SEK)",
+    "provider": "seb"
+  },
+  "LU2439758835": {
+    "name": "SEB Danish Mortgage Bond Fund UC (H-SEK)",
+    "provider": "seb"
+  },
+  "LU0979738498": {
+    "name": "SEB Dynamic Bond Fund C (SEK)",
+    "provider": "seb"
+  },
+  "LU1057376292": {
+    "name": "SEB Dynamic Bond Fund HNWC (SEK)",
+    "provider": "seb"
+  },
+  "LU1057376375": {
+    "name": "SEB Dynamic Bond Fund HNWD (SEK)",
+    "provider": "seb"
+  },
+  "LU0979738738": {
+    "name": "SEB Dynamic Bond Fund IC (SEK)",
+    "provider": "seb"
+  },
+  "LU0979738654": {
+    "name": "SEB Dynamic Bond Fund ID (SEK)",
+    "provider": "seb"
+  },
+  "LU1902140950": {
+    "name": "SEB Dynamic Bond Fund UC (SEK)",
+    "provider": "seb"
+  },
+  "LU2182402755": {
+    "name": "SEB Dynamic Bond Fund UC1 (SEK)",
+    "provider": "seb"
+  },
+  "LU2182402912": {
+    "name": "SEB Dynamic Bond Fund UC2 (SEK)",
+    "provider": "seb"
+  },
+  "SE0000775348": {
+    "name": "SEB Dynamisk Aktiefond A",
+    "provider": "seb"
+  },
+  "SE0004867141": {
+    "name": "SEB Dynamisk Aktiefond B",
+    "provider": "seb"
+  },
+  "SE0007783386": {
+    "name": "SEB Dynamisk Aktiefond C",
+    "provider": "seb"
+  },
+  "SE0021147410": {
+    "name": "SEB Emerging Markets Exposure F",
+    "provider": "seb"
+  },
+  "SE0030263687": {
+    "name": "SEB Emerging Markets Exposure G",
+    "provider": "seb"
+  },
+  "SE0030263711": {
+    "name": "SEB Emerging Markets Exposure I",
+    "provider": "seb"
+  },
+  "SE0000984155": {
+    "name": "SEB Emerging Marketsfond A",
+    "provider": "seb"
+  },
+  "LU0791548901": {
+    "name": "SEB Euroland Free of Management Fee C (SEK)",
+    "provider": "seb"
+  },
+  "SE0000984171": {
+    "name": "SEB Europafond A",
+    "provider": "seb"
+  },
+  "SE0000433252": {
+    "name": "SEB Europafond Småbolag A",
+    "provider": "seb"
+  },
+  "SE0026526576": {
+    "name": "SEB Europe Exposure B",
+    "provider": "seb"
+  },
+  "SE0026526626": {
+    "name": "SEB Europe Exposure G",
+    "provider": "seb"
+  },
+  "SE0026526675": {
+    "name": "SEB Europe Exposure J",
+    "provider": "seb"
+  },
+  "SE0025491764": {
+    "name": "SEB European Defence & Security Fund A",
+    "provider": "seb"
+  },
+  "SE0025491772": {
+    "name": "SEB European Defence & Security Fund B",
+    "provider": "seb"
+  },
+  "LU0956267693": {
+    "name": "SEB European Equity Small Caps C (SEK)",
+    "provider": "seb"
+  },
+  "SE0000433096": {
+    "name": "SEB Fastighetsfond Norden A",
+    "provider": "seb"
+  },
+  "SE0015531330": {
+    "name": "SEB Fastighetsfond Norden B",
+    "provider": "seb"
+  },
+  "SE0012428050": {
+    "name": "SEB FRN Fond A",
+    "provider": "seb"
+  },
+  "SE0012428068": {
+    "name": "SEB FRN Fond B",
+    "provider": "seb"
+  },
+  "SE0012428076": {
+    "name": "SEB FRN Fond C",
+    "provider": "seb"
+  },
+  "SE0012428084": {
+    "name": "SEB FRN Fond D",
+    "provider": "seb"
+  },
+  "SE0012428092": {
+    "name": "SEB FRN Fond E",
+    "provider": "seb"
+  },
+  "SE0012930162": {
+    "name": "SEB FRN Fond F",
+    "provider": "seb"
+  },
+  "SE0014261913": {
+    "name": "SEB FRN Fond G",
+    "provider": "seb"
+  },
+  "SE0011644475": {
+    "name": "SEB Företagsobligationsfond A",
+    "provider": "seb"
+  },
+  "SE0011644491": {
+    "name": "SEB Företagsobligationsfond B",
+    "provider": "seb"
+  },
+  "SE0011644509": {
+    "name": "SEB Företagsobligationsfond C",
+    "provider": "seb"
+  },
+  "SE0021629912": {
+    "name": "SEB Företagsobligationsfond D",
+    "provider": "seb"
+  },
+  "SE0021629920": {
+    "name": "SEB Företagsobligationsfond E",
+    "provider": "seb"
+  },
+  "SE0021629938": {
+    "name": "SEB Företagsobligationsfond F",
+    "provider": "seb"
+  },
+  "SE0000434151": {
+    "name": "SEB Global Aktiefond A",
+    "provider": "seb"
+  },
+  "SE0004867158": {
+    "name": "SEB Global Aktiefond B",
+    "provider": "seb"
+  },
+  "SE0012142149": {
+    "name": "SEB Global Aktiefond C",
+    "provider": "seb"
+  },
+  "SE0026820490": {
+    "name": "SEB Global All Countries Exposure A",
+    "provider": "seb"
+  },
+  "SE0028329615": {
+    "name": "SEB Global All Countries Exposure E",
+    "provider": "seb"
+  },
+  "SE0028329656": {
+    "name": "SEB Global All Countries Exposure I",
+    "provider": "seb"
+  },
+  "LU2196326651": {
+    "name": "SEB Global All Countries Exposure Lux C (SEK)",
+    "provider": "seb"
+  },
+  "LU1808761974": {
+    "name": "SEB Global All Countries Exposure Lux IC (SEK)",
+    "provider": "seb"
+  },
+  "LU1058763860": {
+    "name": "SEB Global All Countries Exposure Lux IC P (SEK)",
+    "provider": "seb"
+  },
+  "LU2213947711": {
+    "name": "SEB Global All Countries Exposure Lux ID (SEK)",
+    "provider": "seb"
+  },
+  "LU0845792208": {
+    "name": "SEB Global Climate Opportunity Fund D (SEK)",
+    "provider": "seb"
+  },
+  "LU2381136956": {
+    "name": "SEB Global Climate Opportunity Fund IC (SEK)",
+    "provider": "seb"
+  },
+  "SE0027597592": {
+    "name": "SEB Global Exposure A",
+    "provider": "seb"
+  },
+  "SE0027597667": {
+    "name": "SEB Global Exposure H",
+    "provider": "seb"
+  },
+  "LU0413134395": {
+    "name": "SEB Global High Yield Fund C (H-SEK)",
+    "provider": "seb"
+  },
+  "LU1327394042": {
+    "name": "SEB Global High Yield Fund D (H-SEK)",
+    "provider": "seb"
+  },
+  "LU0977256832": {
+    "name": "SEB Global High Yield Fund HNWD (H-SEK)",
+    "provider": "seb"
+  },
+  "LU0977257053": {
+    "name": "SEB Global High Yield Fund IC (H-SEK)",
+    "provider": "seb"
+  },
+  "LU1895565197": {
+    "name": "SEB Global High Yield Fund UC (H-SEK)",
+    "provider": "seb"
+  },
+  "SE0022574349": {
+    "name": "SEB Global Sustainable Companies Fund A",
+    "provider": "seb"
+  },
+  "SE0022574356": {
+    "name": "SEB Global Sustainable Companies Fund B",
+    "provider": "seb"
+  },
+  "SE0023837372": {
+    "name": "SEB Global Sustainable Companies Fund I",
+    "provider": "seb"
+  },
+  "LU2847674202": {
+    "name": "SEB Green Bond Fund C (H-SEK)",
+    "provider": "seb"
+  },
+  "LU2847675357": {
+    "name": "SEB Green Bond Fund HNWC (H-SEK)",
+    "provider": "seb"
+  },
+  "LU2847674624": {
+    "name": "SEB Green Bond Fund IC (H-SEK)",
+    "provider": "seb"
+  },
+  "LU2847675605": {
+    "name": "SEB Green Bond Fund UC (H-SEK)",
+    "provider": "seb"
+  },
+  "SE0019891789": {
+    "name": "SEB Hybrid Capital Bond Fund A",
+    "provider": "seb"
+  },
+  "SE0019891797": {
+    "name": "SEB Hybrid Capital Bond Fund B",
+    "provider": "seb"
+  },
+  "SE0019891805": {
+    "name": "SEB Hybrid Capital Bond Fund C",
+    "provider": "seb"
+  },
+  "SE0019891813": {
+    "name": "SEB Hybrid Capital Bond Fund D",
+    "provider": "seb"
+  },
+  "SE0019891821": {
+    "name": "SEB Hybrid Capital Bond Fund E",
+    "provider": "seb"
+  },
+  "SE0019891839": {
+    "name": "SEB Hybrid Capital Bond Fund F",
+    "provider": "seb"
+  },
+  "SE0019891847": {
+    "name": "SEB Hybrid Capital Bond Fund G",
+    "provider": "seb"
+  },
+  "SE0019891854": {
+    "name": "SEB Hybrid Capital Bond Fund H",
+    "provider": "seb"
+  },
+  "SE0019891862": {
+    "name": "SEB Hybrid Capital Bond Fund I",
+    "provider": "seb"
+  },
+  "SE0019891870": {
+    "name": "SEB Hybrid Capital Bond Fund J",
+    "provider": "seb"
+  },
+  "SE0019891888": {
+    "name": "SEB Hybrid Capital Bond Fund K",
+    "provider": "seb"
+  },
+  "SE0019891904": {
+    "name": "SEB Hybrid Capital Bond Fund L",
+    "provider": "seb"
+  },
+  "SE0019892068": {
+    "name": "SEB Hybrid Capital Bond Fund S",
+    "provider": "seb"
+  },
+  "LU1570384609": {
+    "name": "SEB Index Linked Bond Fund SEK C (SEK)",
+    "provider": "seb"
+  },
+  "LU0055809197": {
+    "name": "SEB Index Linked Bond Fund SEK D (SEK)",
+    "provider": "seb"
+  },
+  "SE0000691768": {
+    "name": "SEB Institutionell Obligationsfond SEK A",
+    "provider": "seb"
+  },
+  "SE0008992259": {
+    "name": "SEB Institutionell Obligationsfond SEK B",
+    "provider": "seb"
+  },
+  "SE0000984080": {
+    "name": "SEB Korträntefond SEK A",
+    "provider": "seb"
+  },
+  "SE0004867190": {
+    "name": "SEB Korträntefond SEK B",
+    "provider": "seb"
+  },
+  "SE0005568029": {
+    "name": "SEB Korträntefond SEK C",
+    "provider": "seb"
+  },
+  "SE0017830714": {
+    "name": "SEB Korträntefond SEK D",
+    "provider": "seb"
+  },
+  "SE0020050599": {
+    "name": "SEB Korträntefond SEK E",
+    "provider": "seb"
+  },
+  "SE0020050607": {
+    "name": "SEB Korträntefond SEK F",
+    "provider": "seb"
+  },
+  "SE0020050623": {
+    "name": "SEB Korträntefond SEK G",
+    "provider": "seb"
+  },
+  "SE0000577470": {
+    "name": "SEB Likviditetsfond SEK A",
+    "provider": "seb"
+  },
+  "SE0004867174": {
+    "name": "SEB Likviditetsfond SEK B",
+    "provider": "seb"
+  },
+  "LU0920715884": {
+    "name": "SEB Listed Private Equity Fund C (H-SEK)",
+    "provider": "seb"
+  },
+  "LU2956686526": {
+    "name": "SEB Listed Private Equity Fund IC (H-SEK)",
+    "provider": "seb"
+  },
+  "SE0000984122": {
+    "name": "SEB Läkemedelsfond A",
+    "provider": "seb"
+  },
+  "LU0322420497": {
+    "name": "SEB Micro Cap Fund SICAV-SIF C (SEK)",
+    "provider": "seb"
+  },
+  "LU2450730200": {
+    "name": "SEB Microfinance X SEK C1 (SEK)",
+    "provider": "seb",
+    "stale_after_days": 45
+  },
+  "LU2450730465": {
+    "name": "SEB Microfinance X SEK C2 (SEK)",
+    "provider": "seb",
+    "stale_after_days": 45
+  },
+  "LU2450730622": {
+    "name": "SEB Microfinance X SEK D1 (SEK)",
+    "provider": "seb",
+    "stale_after_days": 45
+  },
+  "LU2450730978": {
+    "name": "SEB Microfinance X SEK D2 (SEK)",
+    "provider": "seb",
+    "stale_after_days": 45
+  },
+  "LU0414444280": {
+    "name": "SEB Modern Aggressive Fund C (SEK)",
+    "provider": "seb"
+  },
+  "LU0414444363": {
+    "name": "SEB Modern Aggressive Fund HNWC (SEK)",
+    "provider": "seb"
+  },
+  "LU0414444793": {
+    "name": "SEB Modern Growth Fund C (SEK)",
+    "provider": "seb"
+  },
+  "LU0414444876": {
+    "name": "SEB Modern Growth Fund HNWC (SEK)",
+    "provider": "seb"
+  },
+  "SE0011670405": {
+    "name": "SEB NanoCap A",
+    "provider": "seb"
+  },
+  "SE0011670413": {
+    "name": "SEB NanoCap B",
+    "provider": "seb"
+  },
+  "SE0011670421": {
+    "name": "SEB NanoCap C",
+    "provider": "seb"
+  },
+  "SE0000434268": {
+    "name": "SEB Nordamerikafond Små och Medelstora Bolag A",
+    "provider": "seb"
+  },
+  "SE0000432601": {
+    "name": "SEB Nordamerikafond Småbolag A",
+    "provider": "seb"
+  },
+  "SE0000984189": {
+    "name": "SEB Nordenfond A",
+    "provider": "seb"
+  },
+  "SE0004867059": {
+    "name": "SEB Nordenfond B",
+    "provider": "seb"
+  },
+  "LU1807523151": {
+    "name": "SEB Nordic Future Opportunity Fund C (SEK)",
+    "provider": "seb"
+  },
+  "LU2398394101": {
+    "name": "SEB Nordic Future Opportunity Fund D (SEK)",
+    "provider": "seb"
+  },
+  "LU1816660721": {
+    "name": "SEB Nordic Future Opportunity Fund IC (SEK)",
+    "provider": "seb"
+  },
+  "LU2394767755": {
+    "name": "SEB Nordic Small Cap Fund M C (SEK)",
+    "provider": "seb"
+  },
+  "SE0000577454": {
+    "name": "SEB Obligationsfond Flexibel SEK A",
+    "provider": "seb"
+  },
+  "SE0019019225": {
+    "name": "SEB Obligationsfond Flexibel SEK B",
+    "provider": "seb"
+  },
+  "SE0019019233": {
+    "name": "SEB Obligationsfond Flexibel SEK C",
+    "provider": "seb"
+  },
+  "SE0000984072": {
+    "name": "SEB Obligationsfond SEK A",
+    "provider": "seb"
+  },
+  "SE0004867133": {
+    "name": "SEB Obligationsfond SEK B",
+    "provider": "seb"
+  },
+  "SE0005568037": {
+    "name": "SEB Obligationsfond SEK C",
+    "provider": "seb"
+  },
+  "SE0012038511": {
+    "name": "SEB Obligationsfond SEK D",
+    "provider": "seb"
+  },
+  "SE0001117227": {
+    "name": "SEB PB Aktiv 25 A",
+    "provider": "seb"
+  },
+  "SE0001117235": {
+    "name": "SEB PB Aktiv 50 A",
+    "provider": "seb"
+  },
+  "SE0000819286": {
+    "name": "SEB PB Aktiv 75 A",
+    "provider": "seb"
+  },
+  "LU0910517969": {
+    "name": "SEB Pension Fund C (SEK)",
+    "provider": "seb"
+  },
+  "LU1575998445": {
+    "name": "SEB Pension Fund Extra C (SEK)",
+    "provider": "seb"
+  },
+  "LU0910518421": {
+    "name": "SEB Pension Fund IC P (SEK)",
+    "provider": "seb"
+  },
+  "LU1368697873": {
+    "name": "SEB Pension Fund Plus C (SEK)",
+    "provider": "seb"
+  },
+  "SE0013718665": {
+    "name": "SEB Start 100 A",
+    "provider": "seb"
+  },
+  "SE0013718632": {
+    "name": "SEB Start 25 A",
+    "provider": "seb"
+  },
+  "SE0013718640": {
+    "name": "SEB Start 50 A",
+    "provider": "seb"
+  },
+  "SE0013718657": {
+    "name": "SEB Start 75 A",
+    "provider": "seb"
+  },
+  "SE0002159889": {
+    "name": "SEB Stiftelsefond Balanserad A",
+    "provider": "seb"
+  },
+  "SE0012904712": {
+    "name": "SEB Stiftelsefond Balanserad B",
+    "provider": "seb"
+  },
+  "SE0012904720": {
+    "name": "SEB Stiftelsefond Balanserad C",
+    "provider": "seb"
+  },
+  "SE0017161508": {
+    "name": "SEB Stiftelsefond Balanserad D",
+    "provider": "seb"
+  },
+  "SE0000433278": {
+    "name": "SEB Stiftelsefond Sverige A",
+    "provider": "seb"
+  },
+  "SE0020847713": {
+    "name": "SEB Stiftelsefond Sverige B",
+    "provider": "seb"
+  },
+  "SE0020847705": {
+    "name": "SEB Stiftelsefond Sverige C",
+    "provider": "seb"
+  },
+  "SE0000691776": {
+    "name": "SEB Stiftelsefond Utland A",
+    "provider": "seb"
+  },
+  "SE0020847697": {
+    "name": "SEB Stiftelsefond Utland B",
+    "provider": "seb"
+  },
+  "SE0020847671": {
+    "name": "SEB Stiftelsefond Utland C",
+    "provider": "seb"
+  },
+  "LU0047322432": {
+    "name": "SEB Sweden Equity Fund C (SEK)",
+    "provider": "seb"
+  },
+  "LU2352402031": {
+    "name": "SEB Sweden Equity Fund IC (SEK)",
+    "provider": "seb"
+  },
+  "LU1252185639": {
+    "name": "SEB Sweden Equity Fund ID (SEK)",
+    "provider": "seb"
+  },
+  "LU1883352251": {
+    "name": "SEB Sweden Equity Fund UC (SEK)",
+    "provider": "seb"
+  },
+  "SE0001838004": {
+    "name": "SEB Swedish Value Fund A",
+    "provider": "seb"
+  },
+  "SE0007982970": {
+    "name": "SEB Swedish Value Fund B",
+    "provider": "seb"
+  },
+  "SE0000984197": {
+    "name": "SEB Sverige Expanderad A",
+    "provider": "seb"
+  },
+  "SE0007815279": {
+    "name": "SEB Sverige Expanderad B",
+    "provider": "seb"
+  },
+  "SE0007815287": {
+    "name": "SEB Sverige Expanderad C",
+    "provider": "seb"
+  },
+  "SE0007815295": {
+    "name": "SEB Sverige Expanderad D",
+    "provider": "seb"
+  },
+  "SE0001696857": {
+    "name": "SEB Sverige Indexfond A",
+    "provider": "seb"
+  },
+  "SE0009773716": {
+    "name": "SEB Sverige Indexfond B",
+    "provider": "seb"
+  },
+  "SE0025420425": {
+    "name": "SEB Sverige Indexfond C",
+    "provider": "seb"
+  },
+  "SE0025420433": {
+    "name": "SEB Sverige Indexfond D",
+    "provider": "seb"
+  },
+  "SE0002593673": {
+    "name": "SEB Sverige Indexnära A",
+    "provider": "seb"
+  },
+  "SE0004867067": {
+    "name": "SEB Sverige Indexnära B",
+    "provider": "seb"
+  },
+  "SE0005568102": {
+    "name": "SEB Sverige Indexnära C",
+    "provider": "seb"
+  },
+  "SE0018219511": {
+    "name": "SEB Sverige Indexnära D",
+    "provider": "seb"
+  },
+  "SE0000775298": {
+    "name": "SEB Sverigefond A",
+    "provider": "seb"
+  },
+  "SE0028778621": {
+    "name": "SEB Sverigefond C",
+    "provider": "seb"
+  },
+  "SE0000577389": {
+    "name": "SEB Sverigefond Småbolag A",
+    "provider": "seb"
+  },
+  "SE0004867083": {
+    "name": "SEB Sverigefond Småbolag B",
+    "provider": "seb"
+  },
+  "SE0005568060": {
+    "name": "SEB Sverigefond Småbolag C",
+    "provider": "seb"
+  },
+  "SE0000434201": {
+    "name": "SEB Sverigefond Småbolag Chans/Risk A",
+    "provider": "seb"
+  },
+  "SE0004867091": {
+    "name": "SEB Sverigefond Småbolag Chans/Risk B",
+    "provider": "seb"
+  },
+  "SE0021770583": {
+    "name": "SEB Sverigefond Småbolag Chans/Risk C",
+    "provider": "seb"
+  },
+  "SE0021770609": {
+    "name": "SEB Sverigefond Småbolag Chans/Risk E",
+    "provider": "seb"
+  },
+  "SE0021770617": {
+    "name": "SEB Sverigefond Småbolag Chans/Risk F",
+    "provider": "seb"
+  },
+  "SE0012142156": {
+    "name": "SEB Sverigefond Småbolag D",
+    "provider": "seb"
+  },
+  "SE0021770542": {
+    "name": "SEB Sverigefond Småbolag E",
+    "provider": "seb"
+  },
+  "SE0021770559": {
+    "name": "SEB Sverigefond Småbolag F",
+    "provider": "seb"
+  },
+  "SE0000984114": {
+    "name": "SEB Teknologifond A",
+    "provider": "seb"
+  },
+  "LU3482777409": {
+    "name": "SEB US Focus Core Fund C (SEK)",
+    "provider": "seb"
+  },
+  "LU1883352178": {
+    "name": "SEB US Focus Core Fund UC (SEK)",
+    "provider": "seb"
+  },
+  "SE0026526436": {
+    "name": "SEB USA Exposure B",
+    "provider": "seb"
+  },
+  "SE0026526410": {
+    "name": "SEB USA Exposure L",
+    "provider": "seb"
+  },
+  "SE0000691750": {
+    "name": "SEB WWF Nordenfond A",
+    "provider": "seb"
+  },
+  "SE0000984098": {
+    "name": "SEB Världenfond A",
+    "provider": "seb"
+  },
+  "SE0000433203": {
+    "name": "SEB Östeuropafond A",
+    "provider": "seb"
+  },
   "SE0001015348": {
     "name": "Spiltan Aktiefond Stabil",
     "provider": "spiltan",

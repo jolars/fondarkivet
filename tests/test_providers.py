@@ -14,6 +14,7 @@ from fondarkivet.providers import (
     lansforsakringar,
     nordnet,
     plus,
+    seb,
     spiltan,
     swedbank_robur,
 )
@@ -72,6 +73,44 @@ class ProviderTest(unittest.TestCase):
 
             collector.fetch_with_retry(fetch)
         pause.assert_not_called()
+
+    def test_seb_requires_the_registered_share_class_and_a_dated_sek_nav(self):
+        fund = Fund("SE0000775298", "SEB Sverigefond")
+        payload = {
+            "isin": fund.isin,
+            "issuer": {"companyName": "SEB Investment Management AB"},
+            "currency": "SEK",
+            "price": {
+                "lastUpdated": "2026-01-02T00:00:00.000Z",
+                "nav": 58.5603,
+                "currency": "SEK",
+            },
+        }
+        with patch.object(
+            seb,
+            "open_url",
+            side_effect=lambda *a, **kw: BytesIO(json.dumps(payload).encode()),
+        ):
+            _, quote = seb.fetch_quotes([fund])[fund.isin]
+            self.assertEqual(quote["nav"], "58.5603")
+            self.assertEqual(quote["date"], "2026-01-02")
+            with self.assertRaises(ValueError):
+                seb.fetch_quotes([replace(fund, isin="SE0000000001")])
+            payload["issuer"]["companyName"] = "External Fund Company"
+            with self.assertRaises(ValueError):
+                seb.fetch_quotes([fund])
+            payload["issuer"]["companyName"] = "SEB Funds AB"
+            payload["currency"] = "EUR"
+            with self.assertRaises(ValueError):
+                seb.fetch_quotes([fund])
+            payload["currency"] = "SEK"
+            payload["price"]["currency"] = "EUR"
+            with self.assertRaises(ValueError):
+                seb.fetch_quotes([fund])
+            payload["price"]["currency"] = "SEK"
+            del payload["price"]["lastUpdated"]
+            with self.assertRaises(KeyError):
+                seb.fetch_quotes([fund])
 
     def test_fondlista_selects_the_requested_share_class(self):
         isin = "SE0004807097"

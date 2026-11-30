@@ -69,6 +69,7 @@ website](https://www.pensionsmyndigheten.se/statistik-och-rapporter/statistik/st
   Fonder](https://www.handelsbanken.se/sv/om-oss/svenska-dotterbolag/handelsbanken-fonder/fondlista-komplett)
 - [Länsförsäkringar](https://lf.fondlista.se/sv/1)
 - [PLUSfonder](https://www.plusfonder.se/)
+- [SEB Funds](https://seb.se/marknaden-och-kurslistor/fondlista)
 - [Spiltan Fonder](https://www.spiltanfonder.se/fonder)
 - [Storebrand](https://storebrand.fondlista.se/)
 - [Swedbank Robur](https://swedbankrobur.fondlista.se/sv)

@@ -20,6 +20,7 @@ from .providers import (
     lansforsakringar,
     nordnet,
     plus,
+    seb,
     spiltan,
     storebrand,
     swedbank_robur,
@@ -199,6 +200,29 @@ def _plus_fetch(fund: Fund) -> tuple[str, Values]:
     )
 
 
+def _seb_fetch(fund: Fund) -> tuple[str, Values]:
+    url = seb.source_url(fund)
+    details = seb.fetch_details(fund, url)["details"]
+    categories = [
+        entry["sv"] for entry in details.get("types") or [] if entry.get("sv")
+    ]
+    benchmark = details.get("benchmark")
+    return url, (
+        ("category", ", ".join(categories) or None, "fund"),
+        (
+            "benchmark",
+            benchmark if benchmark != "Not Benchmarked" else None,
+            "share_class",
+        ),
+        ("inception_date", _day(details.get("inceptionDate")), "share_class"),
+        (
+            "distribution_policy",
+            {True: "distributing", False: "accumulating"}.get(details.get("dividend")),
+            "share_class",
+        ),
+    )
+
+
 def _spiltan_values(html: bytes, fund: Fund) -> Values:
     soup = BeautifulSoup(html, "html.parser")
     facts = {}
@@ -330,6 +354,7 @@ SOURCES = {
     "lansforsakringar": _lansforsakringar_fetch,
     "nordnet": _nordnet_fetch,
     "plus": _plus_fetch,
+    "seb": _seb_fetch,
     "spiltan": _spiltan_fetch,
     "storebrand": _storebrand_fetch,
     "swedbank_robur": _swedbank_robur_fetch,
