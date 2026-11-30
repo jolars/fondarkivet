@@ -15,6 +15,7 @@ from fondarkivet.providers import (
     dnb,
     fondlista,
     lansforsakringar,
+    nordea,
     nordnet,
     plus,
     seb,
@@ -25,6 +26,62 @@ from fondarkivet.providers import (
 
 
 class ProviderTest(unittest.TestCase):
+    def test_nordea_uses_the_matching_share_class_nav_in_sek(self):
+        fund = Fund("FI0008813399", "Nordea Nordic Fund A Acc SEK", slug="nordic")
+        details = {
+            "ISIN": fund.isin,
+            "BasisValuta": "SEK",
+            "LatestNAV": {"@Date": "2026-01-02T00:00:00+01:00", "#": "3.27868"},
+        }
+
+        def page(**overrides):
+            data = json.dumps({"Fund": details | overrides})
+            return BytesIO(
+                f"<vue-chart-line :chart-data='{data}'></vue-chart-line>".encode()
+            )
+
+        with patch.object(nordea, "open_url", return_value=page()):
+            _, quote = nordea.fetch_quotes([fund])[fund.isin]
+        self.assertEqual(
+            quote,
+            {
+                "isin": fund.isin,
+                "date": "2026-01-02",
+                "nav": "3.27868",
+                "currency": "SEK",
+                "source_url": "https://www.nordeafunds.com/sv/fonder/nordic",
+            },
+        )
+        for overrides in ({"ISIN": "FI0008813324"}, {"BasisValuta": "EUR"}):
+            with (
+                self.subTest(overrides=overrides),
+                patch.object(nordea, "open_url", return_value=page(**overrides)),
+                self.assertRaises(ValueError),
+            ):
+                nordea.fetch_quotes([fund])
+
+    def test_nordea_uses_share_class_currency_when_the_base_currency_differs(self):
+        fund = Fund("LU0390857802", "Nordea European High Yield Bond", slug="bond")
+        data = json.dumps(
+            {
+                "Fund": {
+                    "ISIN": fund.isin,
+                    "BasisValuta": "EUR",
+                    "LatestNAV": {"@Date": "2026-01-02", "#": "390.5792"},
+                }
+            }
+        )
+        html = f"""
+        <dl class="fund-info-list">
+          <dt>Namn</dt><dd>Nordea 1, SICAV - European High Yield Bond Fund - HB - SEK</dd>
+        </dl>
+        <vue-chart-line :chart-data='{data}'></vue-chart-line>
+        """
+        with patch.object(nordea, "open_url", return_value=BytesIO(html.encode())):
+            _, quote = nordea.fetch_quotes([fund])[fund.isin]
+        self.assertEqual(quote["nav"], "390.5792")
+        self.assertEqual(quote["currency"], "SEK")
+
     def test_collection_keeps_valid_quotes_from_partial_provider_responses(self):
         missing = Fund("SE0000000001", "Missing", slug="missing")
         spiltan_fund = Fund("SE0000000002", "Spiltan", slug="valid")

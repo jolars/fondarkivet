@@ -26,9 +26,9 @@ of registered and archived share classes. `latest_date` is the valuation date.
 `last_collected_at` is the last successful read from the source, including reads
 that returned a repeat quote. A tracked series is marked stale when its
 valuation date is older than its `stale_after_days` threshold at the time of the
-attempt. The default threshold is seven calendar days. Monthly Fokus and
-Microcap use 45 days. Dates and staleness can be null for classes awaiting their
-first quote. Archived classes retain their histories.
+attempt. The default threshold is seven calendar days. Monthly Fokus, Microcap,
+and Nordea's private market funds use 45 days. Dates and staleness can be null
+for classes awaiting their first quote. Archived classes retain their histories.
 
 ## Fund data API
 
@@ -69,6 +69,7 @@ website](https://www.pensionsmyndigheten.se/statistik-och-rapporter/statistik/st
 - [Handelsbanken
   Fonder](https://www.handelsbanken.se/sv/om-oss/svenska-dotterbolag/handelsbanken-fonder/fondlista-komplett)
 - [Länsförsäkringar](https://lf.fondlista.se/sv/1)
+- [Nordea Funds](https://www.nordeafunds.com/sv/fonder/vara-fonder)
 - [PLUSfonder](https://www.plusfonder.se/)
 - [SEB Funds](https://seb.se/marknaden-och-kurslistor/fondlista)
 - [Financial Times

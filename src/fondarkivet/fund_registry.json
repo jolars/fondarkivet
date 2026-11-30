@@ -939,6 +939,843 @@
     "name": "Länsförsäkringar Barnspar 2045",
     "provider": "lansforsakringar"
   },
+  "SE0000427874": {
+    "name": "Nordea Alfa F-A",
+    "provider": "nordea",
+    "slug": "alfa-f-a"
+  },
+  "LU0445386443": {
+    "name": "Nordea Alpha 10 MA",
+    "provider": "nordea",
+    "slug": "alpha-10-ma"
+  },
+  "LU0994684834": {
+    "name": "Nordea Alpha 15 MA",
+    "provider": "nordea",
+    "slug": "alpha-15-ma"
+  },
+  "LU0174359496": {
+    "name": "Nordea Asia ex Japan Equity Fund",
+    "provider": "nordea",
+    "slug": "asia-ex-japan-equity-fund"
+  },
+  "LU2206500576": {
+    "name": "Nordea Asian Sustainable Stars BQ",
+    "provider": "nordea",
+    "slug": "asian-sustainable-stars-bq"
+  },
+  "FI4000513346": {
+    "name": "Nordea Avkastning Ansvar A",
+    "provider": "nordea",
+    "slug": "avkastning-ansvar-a"
+  },
+  "FI4000513353": {
+    "name": "Nordea Avkastning Ansvar A utd.",
+    "provider": "nordea",
+    "slug": "avkastning-ansvar-a-utd."
+  },
+  "LU1548769873": {
+    "name": "Nordea Balanced Income Fund",
+    "provider": "nordea",
+    "slug": "balanced-income-fund"
+  },
+  "FI4000391131": {
+    "name": "Nordea Balanserad Ansvar A",
+    "provider": "nordea",
+    "slug": "balanserad-ansvar-a"
+  },
+  "FI4000391149": {
+    "name": "Nordea Balanserad Ansvar A utd.",
+    "provider": "nordea",
+    "slug": "balanserad-ansvar-a-utd."
+  },
+  "SE0004198703": {
+    "name": "Nordea Bostadsobligationsfond A-A",
+    "provider": "nordea",
+    "slug": "bostadsobligationsfond-a-a"
+  },
+  "SE0004330082": {
+    "name": "Nordea Bostadsobligationsfond B-A utd",
+    "provider": "nordea",
+    "slug": "bostadsobligationsfond-b-a-utd"
+  },
+  "LU2463526157": {
+    "name": "Nordea Climate Transition Engagement BQ",
+    "provider": "nordea",
+    "slug": "climate-transition-engagement-bq"
+  },
+  "FI0008813175": {
+    "name": "Nordea Corporate Bond I",
+    "provider": "nordea",
+    "slug": "corporate-bond-i"
+  },
+  "LU3323643083": {
+    "name": "Nordea Dynamic Rates Opportunities HBQ",
+    "provider": "nordea",
+    "slug": "dynamic-rates-opportunities-hbq"
+  },
+  "LU2621829089": {
+    "name": "Nordea Emerging ex China Sustainable Stars BQ",
+    "provider": "nordea",
+    "slug": "emerging-ex-china-sustainable-stars-bq"
+  },
+  "LU0772927645": {
+    "name": "Nordea Emerging Market Bond",
+    "provider": "nordea",
+    "slug": "emerging-market-bond"
+  },
+  "LU0637305300": {
+    "name": "Nordea Emerging Market Corporate Bond",
+    "provider": "nordea",
+    "slug": "emerging-market-corporate-bond"
+  },
+  "LU1917587575": {
+    "name": "Nordea Emerging Market Select Bond Fund HB",
+    "provider": "nordea",
+    "slug": "emerging-market-select-bond-fund-hb"
+  },
+  "LU1648400262": {
+    "name": "Nordea Emerging Markets Enhanced BP",
+    "provider": "nordea",
+    "slug": "emerging-markets-enhanced-bp"
+  },
+  "LU2744836284": {
+    "name": "Nordea Emerging Markets Sustainable Enhanced BQ",
+    "provider": "nordea",
+    "slug": "emerging-markets-sustainable-enhanced-bq"
+  },
+  "LU0602540527": {
+    "name": "Nordea Emerging Sustainable Stars BP",
+    "provider": "nordea",
+    "slug": "emerging-sustainable-stars-bp"
+  },
+  "LU3076185753": {
+    "name": "Nordea Empower Europe Fund BQ",
+    "provider": "nordea",
+    "slug": "empower-europe-fund-bq"
+  },
+  "LU3482725515": {
+    "name": "Nordea Empower Longer Life BQ",
+    "provider": "nordea",
+    "slug": "empower-longer-life-bq"
+  },
+  "FI4000020722": {
+    "name": "Nordea EUR Short-Term Corporate Sustainable Stars Bond A",
+    "provider": "nordea",
+    "slug": "eur-short-term-corporate-sustainable-stars-bond-a"
+  },
+  "FI4000581327": {
+    "name": "Nordea Europa Index Select A",
+    "provider": "nordea",
+    "slug": "europa-index-select-a"
+  },
+  "FI4000581335": {
+    "name": "Nordea Europa Index Select A utd.",
+    "provider": "nordea",
+    "slug": "europa-index-select-a-utd."
+  },
+  "FI4000074992": {
+    "name": "Nordea Europa Index Select I",
+    "provider": "nordea",
+    "slug": "europa-index-select-i"
+  },
+  "LU0402780950": {
+    "name": "Nordea European Corporate Bond",
+    "provider": "nordea",
+    "slug": "european-corporate-bond"
+  },
+  "LU1927797826": {
+    "name": "Nordea European Corporate Sustainable Stars Bond HBS",
+    "provider": "nordea",
+    "slug": "european-corporate-sustainable-stars-bond-hbs"
+  },
+  "LU1548767661": {
+    "name": "Nordea European Covered Bond Fund",
+    "provider": "nordea",
+    "slug": "european-covered-bond-fund"
+  },
+  "LU0733674849": {
+    "name": "Nordea European Cross Credit",
+    "provider": "nordea",
+    "slug": "european-cross-credit"
+  },
+  "LU2149424967": {
+    "name": "Nordea European Cross Credit ESG Fund",
+    "provider": "nordea",
+    "slug": "european-cross-credit-esg-fund"
+  },
+  "LU1648400858": {
+    "name": "Nordea European Enhanced BP",
+    "provider": "nordea",
+    "slug": "european-enhanced-bp"
+  },
+  "LU0390857802": {
+    "name": "Nordea European High Yield Bond",
+    "provider": "nordea",
+    "slug": "european-high-yield-bond"
+  },
+  "LU0602544602": {
+    "name": "Nordea European High Yield Credit Fund",
+    "provider": "nordea",
+    "slug": "european-high-yield-credit-fund"
+  },
+  "LU1927799103": {
+    "name": "Nordea European High Yield Sustainable Stars Bond HBS",
+    "provider": "nordea",
+    "slug": "european-high-yield-sustainable-stars-bond-hbs"
+  },
+  "LU0087942271": {
+    "name": "Nordea European Small and Mid Cap Sustainable Stars BP",
+    "provider": "nordea",
+    "slug": "european-small-and-mid-cap-sustainable-stars-bp"
+  },
+  "LU2744836870": {
+    "name": "Nordea European Sustainable Enhanced BQ",
+    "provider": "nordea",
+    "slug": "european-sustainable-enhanced-bq"
+  },
+  "LU2794622543": {
+    "name": "Nordea European Sustainable Labelled Bond Fund HBQ",
+    "provider": "nordea",
+    "slug": "european-sustainable-labelled-bond-fund-hbq"
+  },
+  "FI4000048988": {
+    "name": "Nordea European Sustainable Stars A",
+    "provider": "nordea",
+    "slug": "european-sustainable-stars-a"
+  },
+  "LU1706106959": {
+    "name": "Nordea European Sustainable Stars BP",
+    "provider": "nordea",
+    "slug": "european-sustainable-stars-bp"
+  },
+  "FI4000415054": {
+    "name": "Nordea European Sustainable Stars I ",
+    "provider": "nordea",
+    "slug": "european-sustainable-stars-i"
+  },
+  "FI4000415062": {
+    "name": "Nordea European Sustainable Stars I utd.",
+    "provider": "nordea",
+    "slug": "european-sustainable-stars-i-utd."
+  },
+  "LU0915366768": {
+    "name": "Nordea Flexible Fixed Income Fund",
+    "provider": "nordea",
+    "slug": "flexible-fixed-income-fund"
+  },
+  "LU1941812726": {
+    "name": "Nordea Framtidsfond (Global Disruption Fund)",
+    "provider": "nordea",
+    "slug": "framtidsfond-global-disruption-fund"
+  },
+  "LU0087942354": {
+    "name": "Nordea FRN",
+    "provider": "nordea",
+    "slug": "frn"
+  },
+  "LU0087941117": {
+    "name": "Nordea Futura",
+    "provider": "nordea",
+    "slug": "futura"
+  },
+  "FI4000391172": {
+    "name": "Nordea Försiktig Ansvar A",
+    "provider": "nordea",
+    "slug": "forsiktig-ansvar-a"
+  },
+  "FI4000391180": {
+    "name": "Nordea Försiktig Ansvar A utd.",
+    "provider": "nordea",
+    "slug": "forsiktig-ansvar-a-utd."
+  },
+  "SE0015556667": {
+    "name": "Nordea Generationsfond 50-tal B-A",
+    "provider": "nordea",
+    "slug": "generationsfond-50-tal-b-a"
+  },
+  "SE0015556709": {
+    "name": "Nordea Generationsfond 60-tal B-A",
+    "provider": "nordea",
+    "slug": "generationsfond-60-tal-b-a"
+  },
+  "SE0015556691": {
+    "name": "Nordea Generationsfond 70-tal B-A",
+    "provider": "nordea",
+    "slug": "generationsfond-70-tal-b-a"
+  },
+  "SE0015556683": {
+    "name": "Nordea Generationsfond 80-tal B-A",
+    "provider": "nordea",
+    "slug": "generationsfond-80-tal-b-a"
+  },
+  "SE0015556675": {
+    "name": "Nordea Generationsfond 90-tal B-A",
+    "provider": "nordea",
+    "slug": "generationsfond-90-tal-b-a"
+  },
+  "SE0015556717": {
+    "name": "Nordea Generationsfond Senior B-A",
+    "provider": "nordea",
+    "slug": "generationsfond-senior-b-a"
+  },
+  "FI0008813332": {
+    "name": "Nordea Global",
+    "provider": "nordea",
+    "slug": "global"
+  },
+  "LU3254314407": {
+    "name": "Nordea Global AI Innovators BQ",
+    "provider": "nordea",
+    "slug": "global-ai-innovators-bq"
+  },
+  "LU2462243747": {
+    "name": "Nordea Global Diversity Engagement Fund BQ",
+    "provider": "nordea",
+    "slug": "global-diversity-engagement-fund-bq"
+  },
+  "FI4000064076": {
+    "name": "Nordea Global Dividend",
+    "provider": "nordea",
+    "slug": "global-dividend"
+  },
+  "FI4000066766": {
+    "name": "Nordea Global Dividend utd",
+    "provider": "nordea",
+    "slug": "global-dividend-utd"
+  },
+  "FI4000261326": {
+    "name": "Nordea Global Enhanced A",
+    "provider": "nordea",
+    "slug": "global-enhanced-a"
+  },
+  "FI4000410501": {
+    "name": "Nordea Global Enhanced I",
+    "provider": "nordea",
+    "slug": "global-enhanced-i"
+  },
+  "LU2004376831": {
+    "name": "Nordea Global Enhanced Small Cap",
+    "provider": "nordea",
+    "slug": "global-enhanced-small-cap"
+  },
+  "LU2462244711": {
+    "name": "Nordea Global Impact Fund  BQ",
+    "provider": "nordea",
+    "slug": "global-impact-fund-bq"
+  },
+  "FI4000046685": {
+    "name": "Nordea Global Index Select A",
+    "provider": "nordea",
+    "slug": "global-index-select-a"
+  },
+  "FI4000122841": {
+    "name": "Nordea Global Index Select A utd.",
+    "provider": "nordea",
+    "slug": "global-index-select-a-utd."
+  },
+  "LU2057980059": {
+    "name": "Nordea Global Listed Infrastructure Fund",
+    "provider": "nordea",
+    "slug": "global-listed-infrastructure-fund"
+  },
+  "LU0985314672": {
+    "name": "Nordea Global Opportunity Fund",
+    "provider": "nordea",
+    "slug": "global-opportunity-fund"
+  },
+  "LU2607416323": {
+    "name": "Nordea Global Private Credit Fund HBT",
+    "provider": "nordea",
+    "slug": "global-private-credit-fund-hbt",
+    "stale_after_days": 45
+  },
+  "LU2607416596": {
+    "name": "Nordea Global Private Credit Fund HBW",
+    "provider": "nordea",
+    "slug": "global-private-credit-fund-hbw",
+    "stale_after_days": 45
+  },
+  "LU2464288914": {
+    "name": "Nordea Global Private Equity Fund BT",
+    "provider": "nordea",
+    "slug": "global-private-equity-fund-bt",
+    "stale_after_days": 45
+  },
+  "LU2607415275": {
+    "name": "Nordea Global Private Equity Fund BW",
+    "provider": "nordea",
+    "slug": "global-private-equity-fund-bw",
+    "stale_after_days": 45
+  },
+  "FI4000512843": {
+    "name": "Nordea Global Private Markets A",
+    "provider": "nordea",
+    "slug": "global-private-markets-a",
+    "stale_after_days": 45
+  },
+  "FI4000512850": {
+    "name": "Nordea Global Private Markets B",
+    "provider": "nordea",
+    "slug": "global-private-markets-b",
+    "stale_after_days": 45
+  },
+  "FI4000512868": {
+    "name": "Nordea Global Private Markets I",
+    "provider": "nordea",
+    "slug": "global-private-markets-i",
+    "stale_after_days": 45
+  },
+  "LU0705260007": {
+    "name": "Nordea Global Real Estate",
+    "provider": "nordea",
+    "slug": "global-real-estate"
+  },
+  "LU1029331920": {
+    "name": "Nordea Global Small Cap",
+    "provider": "nordea",
+    "slug": "global-small-cap"
+  },
+  "LU2462244471": {
+    "name": "Nordea Global Social Empowerment Fund BQ",
+    "provider": "nordea",
+    "slug": "global-social-empowerment-fund-bq"
+  },
+  "LU2500362566": {
+    "name": "Nordea Global Sustainable Listed Real Assets",
+    "provider": "nordea",
+    "slug": "global-sustainable-listed-real-assets"
+  },
+  "LU0985320489": {
+    "name": "Nordea Global Sustainable Stars BP",
+    "provider": "nordea",
+    "slug": "global-sustainable-stars-bp"
+  },
+  "FI0008813324": {
+    "name": "Nordea Globala Tillväxtmarknader",
+    "provider": "nordea",
+    "slug": "globala-tillvaxtmarknader"
+  },
+  "FI4000349402": {
+    "name": "Nordea Hållbarhetsfond Aktier Global A",
+    "provider": "nordea",
+    "slug": "hallbarhetsfond-aktier-global-a"
+  },
+  "FI4000349410": {
+    "name": "Nordea Hållbarhetsfond Aktier Global A utd.",
+    "provider": "nordea",
+    "slug": "hallbarhetsfond-aktier-global-a-utd."
+  },
+  "FI4000410485": {
+    "name": "Nordea Hållbarhetsfond Aktier Global I ",
+    "provider": "nordea",
+    "slug": "hallbarhetsfond-aktier-global-i"
+  },
+  "SE0000427882": {
+    "name": "Nordea Ideell Aktiefond F-A",
+    "provider": "nordea",
+    "slug": "ideell-aktiefond-f-a"
+  },
+  "FI0008813241": {
+    "name": "Nordea Indienfond",
+    "provider": "nordea",
+    "slug": "indienfond"
+  },
+  "FI0008813431": {
+    "name": "Nordea Institutionell Kortränta",
+    "provider": "nordea",
+    "slug": "institutionell-kortranta"
+  },
+  "FI4000108451": {
+    "name": "Nordea Institutionell Kortränta utd",
+    "provider": "nordea",
+    "slug": "institutionell-kortranta-utd"
+  },
+  "SE0023112545": {
+    "name": "Nordea Institutionell Räntefond Lång Duration F-I",
+    "provider": "nordea",
+    "slug": "institutionell-rantefond-lang-duration-f-i"
+  },
+  "SE0003269091": {
+    "name": "Nordea Institutionella Aktiefonden Stabil A-I utd",
+    "provider": "nordea",
+    "slug": "institutionella-aktiefonden-stabil-a-i-utd"
+  },
+  "SE0004330173": {
+    "name": "Nordea Institutionella Aktiefonden Stabil B-I",
+    "provider": "nordea",
+    "slug": "institutionella-aktiefonden-stabil-b-i"
+  },
+  "SE0000524407": {
+    "name": "Nordea Institutionella Aktiefonden Sverige A-I utd",
+    "provider": "nordea",
+    "slug": "institutionella-aktiefonden-sverige-a-i-utd"
+  },
+  "SE0004330181": {
+    "name": "Nordea Institutionella Aktiefonden Sverige B-I",
+    "provider": "nordea",
+    "slug": "institutionella-aktiefonden-sverige-b-i"
+  },
+  "SE0000524449": {
+    "name": "Nordea Institutionella Aktiefonden Världen A-I utd",
+    "provider": "nordea",
+    "slug": "institutionella-aktiefonden-varlden-a-i-utd"
+  },
+  "SE0004330140": {
+    "name": "Nordea Institutionella Aktiefonden Världen B-I",
+    "provider": "nordea",
+    "slug": "institutionella-aktiefonden-varlden-b-i"
+  },
+  "SE0017484975": {
+    "name": "Nordea Institutionella Aktiefonden Världen C-I",
+    "provider": "nordea",
+    "slug": "institutionella-aktiefonden-varlden-c-i"
+  },
+  "SE0002896472": {
+    "name": "Nordea Institutionella Företagsobligationsfonden A-I utd",
+    "provider": "nordea",
+    "slug": "institutionella-foretagsobligationsfonden-a-i-utd"
+  },
+  "SE0004330116": {
+    "name": "Nordea Institutionella Företagsobligationsfonden B-I",
+    "provider": "nordea",
+    "slug": "institutionella-foretagsobligationsfonden-b-i"
+  },
+  "SE0000524415": {
+    "name": "Nordea Institutionella Räntefonden långa placeringar, SEK A-I utd",
+    "provider": "nordea",
+    "slug": "institutionella-rantefonden-langa-placeringar-sek-a-i-utd"
+  },
+  "SE0004330108": {
+    "name": "Nordea Institutionella Räntefonden långa placeringar, SEK B-I",
+    "provider": "nordea",
+    "slug": "institutionella-rantefonden-langa-placeringar-sek-b-i"
+  },
+  "FI4000439468": {
+    "name": "Nordea Institutionella Småbolagsfonden Sverige I",
+    "provider": "nordea",
+    "slug": "institutionella-smabolagsfonden-sverige-i"
+  },
+  "LU0826394891": {
+    "name": "Nordea International High Yield Opportunities Fund - USD Hedged",
+    "provider": "nordea",
+    "slug": "international-high-yield-opportunities-fund-usd-hedged"
+  },
+  "FI4000048962": {
+    "name": "Nordea Japan",
+    "provider": "nordea",
+    "slug": "japan"
+  },
+  "LU1648401666": {
+    "name": "Nordea Japanese Sustainable Enhanced BP",
+    "provider": "nordea",
+    "slug": "japanese-sustainable-enhanced-bp"
+  },
+  "FI0008813308": {
+    "name": "Nordea Kinafond",
+    "provider": "nordea",
+    "slug": "kinafond"
+  },
+  "LU0348926527": {
+    "name": "Nordea Klimatfond",
+    "provider": "nordea",
+    "slug": "klimatfond"
+  },
+  "LU0309470028": {
+    "name": "Nordea Latin American Equity",
+    "provider": "nordea",
+    "slug": "latin-american-equity"
+  },
+  "FI4000591383": {
+    "name": "Nordea Likviditetsfond A",
+    "provider": "nordea",
+    "slug": "likviditetsfond-a"
+  },
+  "FI4000591391": {
+    "name": "Nordea Likviditetsfond I",
+    "provider": "nordea",
+    "slug": "likviditetsfond-i"
+  },
+  "FI4000602594": {
+    "name": "Nordea Likviditetsfond I utd.",
+    "provider": "nordea",
+    "slug": "likviditetsfond-i-utd."
+  },
+  "LU1694213312": {
+    "name": "Nordea Low Duration European Covered Bond Fund",
+    "provider": "nordea",
+    "slug": "low-duration-european-covered-bond-fund"
+  },
+  "LU0602537572": {
+    "name": "Nordea Low Duration US High Yield Bond",
+    "provider": "nordea",
+    "slug": "low-duration-us-high-yield-bond"
+  },
+  "FI4000292016": {
+    "name": "Nordea Nora Five",
+    "provider": "nordea",
+    "slug": "nora-five"
+  },
+  "FI4000292008": {
+    "name": "Nordea Nora Four",
+    "provider": "nordea",
+    "slug": "nora-four"
+  },
+  "FI4000291992": {
+    "name": "Nordea Nora Three",
+    "provider": "nordea",
+    "slug": "nora-three"
+  },
+  "FI4000291984": {
+    "name": "Nordea Nora Two",
+    "provider": "nordea",
+    "slug": "nora-two"
+  },
+  "FI4000602479": {
+    "name": "Nordea Norden Index Select A",
+    "provider": "nordea",
+    "slug": "norden-index-select-a"
+  },
+  "FI4000602487": {
+    "name": "Nordea Norden Index Select A utd.",
+    "provider": "nordea",
+    "slug": "norden-index-select-a-utd."
+  },
+  "FI0008813399": {
+    "name": "Nordea Nordic",
+    "provider": "nordea",
+    "slug": "nordic"
+  },
+  "FI4000512926": {
+    "name": "Nordea Nordic Covered Bond",
+    "provider": "nordea",
+    "slug": "nordic-covered-bond"
+  },
+  "FI4000512934": {
+    "name": "Nordea Nordic Covered Bond utd.",
+    "provider": "nordea",
+    "slug": "nordic-covered-bond-utd."
+  },
+  "LU1079988371": {
+    "name": "Nordea Nordic Sustainable Stars BP",
+    "provider": "nordea",
+    "slug": "nordic-sustainable-stars-bp"
+  },
+  "FI0008813381": {
+    "name": "Nordea North American Dividend",
+    "provider": "nordea",
+    "slug": "north-american-dividend"
+  },
+  "FI4000261284": {
+    "name": "Nordea North American Enhanced A",
+    "provider": "nordea",
+    "slug": "north-american-enhanced-a"
+  },
+  "FI4000282819": {
+    "name": "Nordea North American Enhanced A utd.",
+    "provider": "nordea",
+    "slug": "north-american-enhanced-a-utd."
+  },
+  "FI4000410527": {
+    "name": "Nordea North American Enhanced I",
+    "provider": "nordea",
+    "slug": "north-american-enhanced-i"
+  },
+  "LU2744836441": {
+    "name": "Nordea North American Sustainable Enhanced BQ",
+    "provider": "nordea",
+    "slug": "north-american-sustainable-enhanced-bq"
+  },
+  "LU0772958442": {
+    "name": "Nordea North American Sustainable Stars BP",
+    "provider": "nordea",
+    "slug": "north-american-sustainable-stars-bp"
+  },
+  "FI4000375027": {
+    "name": "Nordea Obligationer Global Ansvar A",
+    "provider": "nordea",
+    "slug": "obligationer-global-ansvar-a"
+  },
+  "SE0000427825": {
+    "name": "Nordea Obligationsfond A-A",
+    "provider": "nordea",
+    "slug": "obligationsfond-a-a"
+  },
+  "SE0004330223": {
+    "name": "Nordea Obligationsfond B-A utd",
+    "provider": "nordea",
+    "slug": "obligationsfond-b-a-utd"
+  },
+  "LU0087941893": {
+    "name": "Nordea Obligationsfond korta placeringar",
+    "provider": "nordea",
+    "slug": "obligationsfond-korta-placeringar"
+  },
+  "LU0087941034": {
+    "name": "Nordea Optima",
+    "provider": "nordea",
+    "slug": "optima"
+  },
+  "FI0008813449": {
+    "name": "Nordea Realräntefond",
+    "provider": "nordea",
+    "slug": "realrantefond"
+  },
+  "FI0008813365": {
+    "name": "Nordea Småbolagsfond Norden",
+    "provider": "nordea",
+    "slug": "smabolagsfond-norden"
+  },
+  "SE0003653302": {
+    "name": "Nordea Småbolagsfond Sverige F-A",
+    "provider": "nordea",
+    "slug": "smabolagsfond-sverige-f-a"
+  },
+  "SE0001666249": {
+    "name": "Nordea Stabil F-A",
+    "provider": "nordea",
+    "slug": "stabil-f-a"
+  },
+  "LU0278531453": {
+    "name": "Nordea Stabila Aktier",
+    "provider": "nordea",
+    "slug": "stabila-aktier"
+  },
+  "LU0236490636": {
+    "name": "Nordea Stabila Aktier - inte valutasäkrad",
+    "provider": "nordea",
+    "slug": "stabila-aktier-inte-valutasakrad"
+  },
+  "LU0637346080": {
+    "name": "Nordea Stabila Aktier Tillväxtmarknader",
+    "provider": "nordea",
+    "slug": "stabila-aktier-tillvaxtmarknader"
+  },
+  "SE0000427833": {
+    "name": "Nordea Stiftelse- och Donationsmedelsfond A-I utd",
+    "provider": "nordea",
+    "slug": "stiftelse-och-donationsmedelsfond-a-i-utd"
+  },
+  "SE0004330090": {
+    "name": "Nordea Stiftelse- och Donationsmedelsfond B-I",
+    "provider": "nordea",
+    "slug": "stiftelse-och-donationsmedelsfond-b-i"
+  },
+  "SE0001114968": {
+    "name": "Nordea Stratega 15 F-A",
+    "provider": "nordea",
+    "slug": "stratega-15-f-a"
+  },
+  "SE0001279472": {
+    "name": "Nordea Stratega 35 F-A",
+    "provider": "nordea",
+    "slug": "stratega-35-f-a"
+  },
+  "SE0001114976": {
+    "name": "Nordea Stratega 50 F-A",
+    "provider": "nordea",
+    "slug": "stratega-50-f-a"
+  },
+  "SE0001114984": {
+    "name": "Nordea Stratega 70 F-A",
+    "provider": "nordea",
+    "slug": "stratega-70-f-a"
+  },
+  "FI4000519152": {
+    "name": "Nordea Stratega 90",
+    "provider": "nordea",
+    "slug": "stratega-90"
+  },
+  "FI4000010525": {
+    "name": "Nordea Stratega Ränta",
+    "provider": "nordea",
+    "slug": "stratega-ranta"
+  },
+  "SE0002591016": {
+    "name": "Nordea Sverige Passiv A-A",
+    "provider": "nordea",
+    "slug": "sverige-passiv-a-a"
+  },
+  "SE0004330124": {
+    "name": "Nordea Sverige Passiv B-A utd",
+    "provider": "nordea",
+    "slug": "sverige-passiv-b-a-utd"
+  },
+  "LU2832964824": {
+    "name": "Nordea Swedish Bond Fund BQ",
+    "provider": "nordea",
+    "slug": "swedish-bond-fund-bq"
+  },
+  "SE0000427817": {
+    "name": "Nordea Swedish Bond Stars A-A",
+    "provider": "nordea",
+    "slug": "swedish-bond-stars-a-a"
+  },
+  "SE0015658356": {
+    "name": "Nordea Swedish Bond Stars B-I",
+    "provider": "nordea",
+    "slug": "swedish-bond-stars-b-i"
+  },
+  "LU0087942438": {
+    "name": "Nordea Swedish Short-Term Sustainable Stars Bond CAP",
+    "provider": "nordea",
+    "slug": "swedish-short-term-sustainable-stars-bond-cap"
+  },
+  "SE0000625238": {
+    "name": "Nordea Swedish Stars A-A",
+    "provider": "nordea",
+    "slug": "swedish-stars-a-a"
+  },
+  "SE0004330249": {
+    "name": "Nordea Swedish Stars B-A utd",
+    "provider": "nordea",
+    "slug": "swedish-stars-b-a-utd"
+  },
+  "LU2122930915": {
+    "name": "Nordea Swedish Sustainable Enhanced BP",
+    "provider": "nordea",
+    "slug": "swedish-sustainable-enhanced-bp"
+  },
+  "FI4000391156": {
+    "name": "Nordea Tillväxt Ansvar A",
+    "provider": "nordea",
+    "slug": "tillvaxt-ansvar-a"
+  },
+  "FI4000391164": {
+    "name": "Nordea Tillväxt Ansvar A utd.",
+    "provider": "nordea",
+    "slug": "tillvaxt-ansvar-a-utd."
+  },
+  "LU0458980835": {
+    "name": "Nordea US Corporate Bond",
+    "provider": "nordea",
+    "slug": "us-corporate-bond"
+  },
+  "LU1933825413": {
+    "name": "Nordea US Corporate Sustainable Stars Bond HBS",
+    "provider": "nordea",
+    "slug": "us-corporate-sustainable-stars-bond-hbs"
+  },
+  "LU0390858958": {
+    "name": "Nordea US High Yield Bond",
+    "provider": "nordea",
+    "slug": "us-high-yield-bond"
+  },
+  "LU1937721295": {
+    "name": "Nordea US High Yield Sustainable Stars Bond Fund HBS",
+    "provider": "nordea",
+    "slug": "us-high-yield-sustainable-stars-bond-fund-hbs"
+  },
+  "FI4000582507": {
+    "name": "Nordea USA Index Select A",
+    "provider": "nordea",
+    "slug": "usa-index-select-a"
+  },
+  "FI4000582515": {
+    "name": "Nordea USA Index Select A utd.",
+    "provider": "nordea",
+    "slug": "usa-index-select-a-utd."
+  },
   "IE000P8IJ918": {
     "name": "Nordnet Global Index 125",
     "provider": "nordnet",
