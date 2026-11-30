@@ -39,10 +39,10 @@ with issuer NAVs and imports dates where the reported buy and sell prices agree.
 Existing archive rows take precedence. The agency's annual files begin in 2000.
 
 With Node.js 24, run `npm ci` and then `npm run preview:static` to serve the
-Astro site alongside your local API export at
-[http://127.0.0.1:8000](http://127.0.0.1:8000). Run `npm run preview` to preview
-the Cloudflare Worker with a local R2 bucket. Run `npm run build` followed by
-`npm run deploy:check` to validate the deployment without publishing.
+Astro site alongside your local API export at <http://127.0.0.1:8000>. Run
+`npm run preview` to preview the Cloudflare Worker with a local R2 bucket. Run
+`npm run build` followed by `npm run deploy:check` to validate the deployment
+without publishing.
 
 ## Publish
 
