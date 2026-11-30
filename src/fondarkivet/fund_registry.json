@@ -55,6 +55,244 @@
     "name": "AMF Strategifond Global",
     "provider": "amf"
   },
+  "SE0007704804": {
+    "name": "Carnegie All Cap A",
+    "provider": "carnegie"
+  },
+  "SE0018536211": {
+    "name": "Carnegie All Cap H",
+    "provider": "carnegie"
+  },
+  "LU1697511704": {
+    "name": "Carnegie Corporate Bond 1 SEK",
+    "provider": "carnegie"
+  },
+  "LU0491110887": {
+    "name": "Carnegie Corporate Bond 1 SEK Dist",
+    "provider": "carnegie"
+  },
+  "LU2026742325": {
+    "name": "Carnegie Corporate Bond 2 SEK",
+    "provider": "carnegie"
+  },
+  "LU0075898915": {
+    "name": "Carnegie Corporate Bond 3 SEK",
+    "provider": "carnegie"
+  },
+  "SE0029302223": {
+    "name": "Carnegie Europa Plus A",
+    "provider": "carnegie"
+  },
+  "SE0004296515": {
+    "name": "Carnegie Fastighetsfond Norden A",
+    "provider": "carnegie"
+  },
+  "SE0006091617": {
+    "name": "Carnegie Fastighetsfond Norden B",
+    "provider": "carnegie"
+  },
+  "SE0018536195": {
+    "name": "Carnegie Fastighetsfond Norden G",
+    "provider": "carnegie"
+  },
+  "SE0022419826": {
+    "name": "Carnegie Global Plus A",
+    "provider": "carnegie"
+  },
+  "SE0006993390": {
+    "name": "Carnegie Global Quality Companies A",
+    "provider": "carnegie"
+  },
+  "SE0006995056": {
+    "name": "Carnegie Global Quality Companies B",
+    "provider": "carnegie"
+  },
+  "SE0020975605": {
+    "name": "Carnegie Global Resilient Small Cap A",
+    "provider": "carnegie"
+  },
+  "SE0020975613": {
+    "name": "Carnegie Global Resilient Small Cap B",
+    "provider": "carnegie"
+  },
+  "SE0020975621": {
+    "name": "Carnegie Global Resilient Small Cap C",
+    "provider": "carnegie"
+  },
+  "LU2348698502": {
+    "name": "Carnegie High Yield 3 SEK",
+    "provider": "carnegie"
+  },
+  "LU2348698684": {
+    "name": "Carnegie High Yield 3 SEK Perf",
+    "provider": "carnegie"
+  },
+  "LU1627771733": {
+    "name": "Carnegie High Yield Select 1 SEK",
+    "provider": "carnegie"
+  },
+  "LU1627770685": {
+    "name": "Carnegie High Yield Select 3 SEK",
+    "provider": "carnegie"
+  },
+  "LU1627770925": {
+    "name": "Carnegie High Yield Select 3 SEK Dist",
+    "provider": "carnegie"
+  },
+  "SE0001209834": {
+    "name": "Carnegie Indienfond A",
+    "provider": "carnegie"
+  },
+  "SE0000429847": {
+    "name": "Carnegie Investment Grade A",
+    "provider": "carnegie"
+  },
+  "SE0013888252": {
+    "name": "Carnegie Investment Grade D",
+    "provider": "carnegie"
+  },
+  "SE0013888260": {
+    "name": "Carnegie Investment Grade E",
+    "provider": "carnegie"
+  },
+  "SE0013111077": {
+    "name": "Carnegie Investment Grade H",
+    "provider": "carnegie"
+  },
+  "SE0000429854": {
+    "name": "Carnegie Likviditetsfond A",
+    "provider": "carnegie"
+  },
+  "SE0006800694": {
+    "name": "Carnegie Likviditetsfond B",
+    "provider": "carnegie"
+  },
+  "SE0002768150": {
+    "name": "Carnegie Listed Infrastructure A",
+    "provider": "carnegie"
+  },
+  "SE0017082571": {
+    "name": "Carnegie Listed Infrastructure C",
+    "provider": "carnegie"
+  },
+  "SE0018536245": {
+    "name": "Carnegie Listed Infrastructure F",
+    "provider": "carnegie"
+  },
+  "SE0003039874": {
+    "name": "Carnegie Listed Private Equity A",
+    "provider": "carnegie"
+  },
+  "SE0010765826": {
+    "name": "Carnegie Listed Private Equity B",
+    "provider": "carnegie"
+  },
+  "SE0018536229": {
+    "name": "Carnegie Listed Private Equity F",
+    "provider": "carnegie"
+  },
+  "SE0009495633": {
+    "name": "Carnegie Micro Cap A",
+    "provider": "carnegie"
+  },
+  "SE0000709313": {
+    "name": "Carnegie Obligationsfond A",
+    "provider": "carnegie"
+  },
+  "SE0010663609": {
+    "name": "Carnegie Obligationsfond B",
+    "provider": "carnegie"
+  },
+  "SE0000429821": {
+    "name": "Carnegie Rysslandsfond A",
+    "provider": "carnegie",
+    "stale_after_days": 105
+  },
+  "SE0013960556": {
+    "name": "Carnegie Rysslandsfond C",
+    "provider": "carnegie",
+    "stale_after_days": 105
+  },
+  "SE0005962347": {
+    "name": "Carnegie Small & Micro Cap",
+    "provider": "carnegie"
+  },
+  "SE0004392025": {
+    "name": "Carnegie Småbolagsfond A",
+    "provider": "carnegie"
+  },
+  "SE0027077173": {
+    "name": "Carnegie Småbolagsfond D",
+    "provider": "carnegie"
+  },
+  "SE0016787063": {
+    "name": "Carnegie SPAR Balanserad",
+    "provider": "carnegie"
+  },
+  "SE0016787048": {
+    "name": "Carnegie SPAR Global",
+    "provider": "carnegie"
+  },
+  "SE0002098442": {
+    "name": "Carnegie Spin-Off A",
+    "provider": "carnegie"
+  },
+  "SE0013222841": {
+    "name": "Carnegie Spin-Off B",
+    "provider": "carnegie"
+  },
+  "SE0013222858": {
+    "name": "Carnegie Spin-Off C",
+    "provider": "carnegie"
+  },
+  "SE0000429813": {
+    "name": "Carnegie Strategifond A",
+    "provider": "carnegie"
+  },
+  "SE0013525276": {
+    "name": "Carnegie Strategifond D",
+    "provider": "carnegie"
+  },
+  "SE0005133030": {
+    "name": "Carnegie Strategifond G",
+    "provider": "carnegie"
+  },
+  "LU0075898758": {
+    "name": "Carnegie Strategy Fund 3 SEK",
+    "provider": "carnegie"
+  },
+  "SE0006426219": {
+    "name": "Carnegie Sverige Plus",
+    "provider": "carnegie"
+  },
+  "SE0000429789": {
+    "name": "Carnegie Sverigefond A",
+    "provider": "carnegie"
+  },
+  "SE0012965382": {
+    "name": "Carnegie Sverigefond C",
+    "provider": "carnegie"
+  },
+  "LU1418639750": {
+    "name": "Carnegie Total 3 SEK",
+    "provider": "carnegie"
+  },
+  "SE0008347447": {
+    "name": "Carnegie US Small & Micro Cap",
+    "provider": "carnegie"
+  },
+  "SE0000428336": {
+    "name": "D&G Aktiefond",
+    "provider": "carnegie"
+  },
+  "SE0004167567": {
+    "name": "D&G Global All Cap",
+    "provider": "carnegie"
+  },
+  "SE0002699421": {
+    "name": "D&G Småbolag",
+    "provider": "carnegie"
+  },
   "LU1349997640": {
     "name": "Danske Invest SICAV Aktiv Förmögenhetsförvaltning Class SA",
     "provider": "danske_invest"
