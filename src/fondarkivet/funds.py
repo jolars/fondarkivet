@@ -17,6 +17,7 @@ class Fund:
     security_id: str | None = None
     share_class: str | None = None
     page_id: int | None = None
+    stale_after_days: int = 7
 
 
 def _unique_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
@@ -46,7 +47,11 @@ def load_funds(
             raise ValueError(f"Unknown provider for {isin}: {provider!r}")
 
         fields = {"name": str} | lookup_fields[provider]
-        if unexpected := entry.keys() - fields.keys() - {"provider"}:
+        if (
+            unexpected := entry.keys()
+            - fields.keys()
+            - {"provider", "stale_after_days"}
+        ):
             raise ValueError(
                 f"Unexpected fields for {isin}: {', '.join(sorted(unexpected))}"
             )
@@ -59,6 +64,13 @@ def load_funds(
             ):
                 raise ValueError(f"Invalid or missing {field!r} for {isin}")
 
-        fund = Fund(isin=isin, **{field: entry[field] for field in fields})
+        stale_after_days = entry.get("stale_after_days", 7)
+        if type(stale_after_days) is not int or stale_after_days < 1:
+            raise ValueError(f"Invalid stale_after_days for {isin}")
+        fund = Fund(
+            isin=isin,
+            stale_after_days=stale_after_days,
+            **{field: entry[field] for field in fields},
+        )
         funds.setdefault(provider, []).append(fund)
     return funds

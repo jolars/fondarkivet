@@ -5,6 +5,11 @@ on:
     - cron: '17 3 * * *'
     - cron: '47 4 * * 0'
   workflow_dispatch:
+    inputs:
+      backup_only:
+        description: Back up the current release without collecting NAVs
+        type: boolean
+        default: false
 
 concurrency:
   group: nav-refresh
@@ -15,6 +20,7 @@ permissions:
 
 jobs:
   collect:
+    if: inputs.backup_only != true
     runs-on: ubuntu-latest
     env:
       PUBLISH_NAV: ${{ vars.PUBLISH_NAV == 'true' && github.ref == 'refs/heads/main' }}
@@ -51,3 +57,61 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      - name: Check the public API
+        if: ${{ !cancelled() && env.PUBLISH_NAV == 'true' && github.event.schedule != '47 4 * * 0' }}
+        run: |
+          for path in funds.json nav/latest.csv fund-data/latest.json; do
+            curl --fail --silent --show-error --retry 2 --max-time 30 \
+              "https://fondarkivet.se/v1/$path" -o "$RUNNER_TEMP/${path##*/}"
+          done
+          python - "$RUNNER_TEMP" <<'PY'
+          import csv
+          import json
+          import sys
+          from pathlib import Path
+
+          directory = Path(sys.argv[1])
+          catalog = json.loads((directory / "funds.json").read_bytes())
+          fund_data = json.loads((directory / "latest.json").read_bytes())
+          with (directory / "latest.csv").open(newline="", encoding="utf-8") as handle:
+              quotes = list(csv.DictReader(handle))
+          dates = {row["isin"]: row["date"] for row in quotes}
+          if not catalog or len(catalog) != len(quotes) or len(quotes) != len(dates):
+              raise SystemExit("Public NAV coverage differs from the fund catalog")
+          if dates != {entry["isin"]: entry["latest_date"] for entry in catalog}:
+              raise SystemExit("Public NAV dates differ from the fund catalog")
+          if not isinstance(fund_data, list) or not fund_data:
+              raise SystemExit("Public fund data snapshot is empty")
+          PY
+
+  backup:
+    needs: collect
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' && vars.PUBLISH_NAV == 'true' &&
+      vars.BACKUP_S3_BUCKET != '' && github.event.schedule != '47 4 * * 0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: '0.13.7'
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        with:
+          role-to-assume: ${{ vars.BACKUP_AWS_ROLE_ARN }}
+          aws-region: ${{ vars.BACKUP_AWS_REGION }}
+      - name: Back up the published archive
+        run: |
+          uv run --locked --no-dev fondarkivet-r2 backup \
+            --s3-bucket "$BACKUP_S3_BUCKET" --s3-region "$AWS_REGION"
+        env:
+          BACKUP_S3_BUCKET: ${{ vars.BACKUP_S3_BUCKET }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_BACKUP_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_BACKUP_SECRET_ACCESS_KEY }}
+      - name: Record a verified backup
+        run: |
+          aws cloudwatch put-metric-data --namespace Fondarkivet/Backup \
+            --metric-name VerifiedSnapshot --value 1 --unit Count

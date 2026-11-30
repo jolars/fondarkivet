@@ -87,6 +87,20 @@ test("the Worker streams a 50-year history and serves the matching snapshots", a
   assert.equal(cached.status, 304);
   assert.equal(await cached.text(), "");
 
+  const statusUrl = `${base}/v1/nav/status.json`;
+  const unpublishedStatus = await runtime.dispatchFetch(statusUrl);
+  assert.equal(unpublishedStatus.status, 404);
+  await unpublishedStatus.text();
+  const status = { attempted_at: "2025-09-08T03:17:00+00:00", share_classes: [] };
+  const statusRelease = { ...nextRelease, nav_status: "objects/status-id/nav-status.json" };
+  await bucket.put(statusRelease.nav_status, JSON.stringify(status));
+  await bucket.put("objects/third/release.json", JSON.stringify(statusRelease));
+  await bucket.put("active.json", JSON.stringify({ current: "objects/third/release.json" }));
+  const statusResponse = await runtime.dispatchFetch(statusUrl);
+  assert.equal(statusResponse.status, 200);
+  assert.equal(statusResponse.headers.get("content-type"), "application/json; charset=utf-8");
+  assert.deepEqual(await statusResponse.json(), status);
+
   const unknown = await runtime.dispatchFetch(`${base}/v1/nav/SE0001184061.csv`);
   assert.equal(unknown.status, 404);
   await unknown.text();

@@ -15,12 +15,13 @@ from io import StringIO
 from itertools import batched
 from pathlib import Path
 from uuid import uuid4
+from zoneinfo import ZoneInfo
 
 import boto3
 from botocore.config import Config
 from botocore.exceptions import ClientError
 
-from .collector import fetch_quotes
+from .collector import Collection, fetch_quotes
 from .fund_data import merge_history, snapshot, today
 from .fund_sources import collect as collect_fund_data
 from .output import FIELDS
@@ -104,7 +105,15 @@ def read_rows(content: bytes) -> Rows:
     reader = csv.DictReader(StringIO(content.decode(), newline=""))
     if tuple(reader.fieldnames or ()) != FIELDS:
         raise ValueError("Unexpected NAV CSV columns")
-    return {row["date"]: row for row in reader}
+    rows = {}
+    for row in reader:
+        if None in row or any(value is None for value in row.values()):
+            raise ValueError(f"Malformed NAV CSV row {reader.line_num}")
+        day = row["date"]
+        if day in rows:
+            raise ValueError(f"Duplicate NAV date: {day}")
+        rows[day] = row
+    return rows
 
 
 def validate(isin: str, rows: Rows) -> None:
@@ -117,7 +126,7 @@ def validate(isin: str, rows: Rows) -> None:
             or date.fromisoformat(day).isoformat() != day
             or not nav.is_finite()
             or nav <= 0
-            or not row["currency"]
+            or row["currency"] != "SEK"
             or not row["source_url"]
         ):
             raise ValueError(f"Invalid observation for {isin} on {day}")
@@ -146,7 +155,7 @@ class Release:
         shards = {
             suffix: json.loads(store.require(shard)) for suffix, shard in index.items()
         }
-        return cls(store, key, pointer["previous"], etag, shards, index, release)
+        return cls(store, key, pointer.get("previous"), etag, shards, index, release)
 
     def write(self, suffix: str, content: bytes) -> str:
         key = f"{OBJECTS}{uuid4().hex}/{suffix}"
@@ -154,7 +163,7 @@ class Release:
         return key
 
     def update(
-        self, batch: Batch, *, fill_missing: bool = False
+        self, batch: Batch, *, fill_missing: bool, recorded_at: str
     ) -> tuple[str, dict | None]:
         isin, fund, rows = batch
         validate(isin, rows)
@@ -164,6 +173,7 @@ class Release:
         elif existing and fund["name"] == isin:
             fund = fund | {"name": existing["fund"]["name"]}
         chunks = json.loads(self.store.require(existing["history"])) if existing else {}
+        corrections = existing.get("corrections", {}).copy() if existing else {}
         latest = existing["latest"] if existing else rows[min(rows)]
         changed = False
         years: dict[str, Rows] = {}
@@ -182,19 +192,41 @@ class Release:
                 if day >= latest["date"]:
                     latest = row
             if any(archived.get(day) != row for day, row in incoming.items()):
+                revised = [
+                    {
+                        "recorded_at": recorded_at,
+                        "previous": archived[day],
+                        "replacement": row,
+                    }
+                    for day, row in sorted(incoming.items())
+                    if day in archived
+                    and Decimal(archived[day]["nav"]) != Decimal(row["nav"])
+                ]
+                if revised:
+                    old = (
+                        self.store.require(corrections[year])
+                        if year in corrections
+                        else b""
+                    )
+                    content = old + b"".join(map(json_bytes, revised))
+                    corrections[year] = self.write(
+                        f"corrections/{isin}/{year}.jsonl", content
+                    )
                 archived.update(incoming)
                 content = csv_bytes(archived[day] for day in sorted(archived))
                 chunks[year] = self.write(f"{isin}/{year}.csv", content)
                 changed = True
 
         entry = {"fund": fund, "latest": latest, "history": None}
+        if corrections:
+            entry["corrections"] = corrections
         if changed:
             entry["history"] = self.write(f"{isin}.json", json_bytes(chunks))
         elif existing:
             entry["history"] = existing["history"]
         return isin, entry if entry != existing else None
 
-    def commit(self, changed_shards: set[str]) -> None:
+    def nav_manifest(self, changed_shards: set[str]) -> dict:
         for suffix in sorted(changed_shards):
             self.index[suffix] = self.write(
                 f"index/{suffix}.json", json_bytes(self.shards[suffix])
@@ -220,14 +252,11 @@ class Release:
                     "source_url": entry["fund"]["source_url"],
                 }
             )
-        self.commit_manifest(
-            self.manifest
-            | {
-                "shards": self.index,
-                "catalog": self.write("funds.json", json_bytes(catalog)),
-                "latest": self.write("latest.csv", csv_bytes(latest)),
-            }
-        )
+        return self.manifest | {
+            "shards": self.index,
+            "catalog": self.write("funds.json", json_bytes(catalog)),
+            "latest": self.write("latest.csv", csv_bytes(latest)),
+        }
 
     def commit_manifest(self, manifest: dict) -> None:
         key = self.write("release.json", json_bytes(manifest))
@@ -236,16 +265,86 @@ class Release:
         )
 
 
+def nav_status(release: Release, previous: dict, collection: Collection | None) -> dict:
+    saved = {row["isin"]: row for row in previous.get("share_classes", [])}
+    latest = {
+        isin: entry["latest"]["date"]
+        for shard in release.shards.values()
+        for isin, entry in shard.items()
+    }
+    tracked = (
+        {isin: fund.stale_after_days for isin, fund in collection.funds.items()}
+        if collection is not None
+        else {
+            isin: row["stale_after_days"]
+            for isin, row in saved.items()
+            if row["tracking_status"] == "tracked"
+        }
+    )
+    attempted_at = (
+        collection.attempted_at.isoformat() if collection else previous["attempted_at"]
+    )
+    day = (
+        datetime.fromisoformat(attempted_at)
+        .astimezone(ZoneInfo("Europe/Stockholm"))
+        .date()
+    )
+    classes = []
+    for isin in sorted(latest.keys() | tracked.keys()):
+        old = saved.get(isin, {})
+        last_collected = old.get("last_collected_at")
+        outcome = old.get("last_attempt", "unknown")
+        if collection is not None and isin in tracked:
+            outcome = "success" if isin in collection.quotes else "failed"
+            if outcome == "success":
+                last_collected = attempted_at
+        valuation = latest.get(isin)
+        threshold = tracked.get(isin)
+        classes.append(
+            {
+                "isin": isin,
+                "tracking_status": "tracked" if threshold is not None else "archived",
+                "latest_date": valuation,
+                "last_collected_at": last_collected,
+                "last_attempt": outcome,
+                "stale_after_days": threshold,
+                "stale": (
+                    (day - date.fromisoformat(valuation)).days > threshold
+                    if valuation is not None and threshold is not None
+                    else None
+                ),
+            }
+        )
+    return {"attempted_at": attempted_at, "share_classes": classes}
+
+
 def publish(
-    store: Store, batches: Callable[[], Iterable[Batch]], *, fill_missing: bool = False
-) -> None:
+    store: Store,
+    batches: Callable[[], Iterable[Batch]],
+    *,
+    fill_missing: bool = False,
+    collection: Collection | None = None,
+) -> dict:
+    recorded_at = datetime.now(UTC).isoformat()
     for attempt in range(3):
         release = Release.load(store)
+        status_key = release.manifest.get("nav_status")
+        previous = json.loads(store.require(status_key)) if status_key else {}
+        if (
+            collection
+            and previous
+            and collection.attempted_at
+            <= datetime.fromisoformat(previous["attempted_at"])
+        ):
+            LOG.info("A newer NAV collection has already been published")
+            return previous
         changed_shards = set()
         changed_funds = 0
         seen = set()
         try:
-            update = partial(release.update, fill_missing=fill_missing)
+            update = partial(
+                release.update, fill_missing=fill_missing, recorded_at=recorded_at
+            )
             with ThreadPoolExecutor(max_workers=PARALLELISM) as executor:
                 for group in batched(
                     (batch for batch in batches() if batch[2]), PARALLELISM
@@ -259,12 +358,26 @@ def publish(
                             release.shards.setdefault(suffix, {})[isin] = entry
                             changed_shards.add(suffix)
                             changed_funds += 1
-            if changed_shards:
-                release.commit(changed_shards)
-            elif release.key is None:
+            if not changed_shards and release.key is None:
                 raise ValueError("Cannot initialize an empty NAV archive")
+            manifest = (
+                release.nav_manifest(changed_shards)
+                if changed_shards
+                else release.manifest
+            )
+            current = (
+                nav_status(release, previous, collection)
+                if collection or previous
+                else {}
+            )
+            if current != previous:
+                manifest = manifest | {
+                    "nav_status": release.write("nav-status.json", json_bytes(current))
+                }
+            if changed_shards or current != previous:
+                release.commit_manifest(manifest)
             LOG.info("Published %d changed share classes", changed_funds)
-            return
+            return current
         except Conflict:
             if attempt == 2:
                 raise
@@ -351,28 +464,56 @@ def verify(store: Store, archive: Path) -> None:
     LOG.info("Verified %d observations across %d share classes", count, len(expected))
 
 
-def prune(store: Store, now: datetime) -> int:
-    release = Release.load(store)
-    if release.key is None:
-        return 0
-    reachable = set()
-    for key in (release.key, release.previous):
-        if key is None:
+def release_objects(pointer: bytes, read: Callable[[str], bytes]) -> set[str]:
+    """Find immutable objects referenced by both releases in an active pointer."""
+    reachable: set[str] = set()
+    visited: set[str] = set()
+
+    def add(key: str) -> None:
+        if (
+            not isinstance(key, str)
+            or not key.startswith(OBJECTS)
+            or any(part in ("", ".", "..") for part in key.split("/"))
+        ):
+            raise ValueError(f"Invalid archive object key: {key!r}")
+        reachable.add(key)
+
+    def manifest(key: str) -> dict:
+        add(key)
+        if key in visited:
+            return {}
+        visited.add(key)
+        return json.loads(read(key))
+
+    active = json.loads(pointer)
+    for key in (active["current"], active.get("previous")):
+        if key is None or key in visited:
             continue
-        root = json.loads(store.require(key))
-        reachable.update((key, root["catalog"], root["latest"]))
+        root = manifest(key)
+        add(root["catalog"])
+        add(root["latest"])
+        if "nav_status" in root:
+            add(root["nav_status"])
         if fund_data := root.get("fund_data"):
-            reachable.add(fund_data["latest"])
-            reachable.update(fund_data["histories"].values())
-        for shard_key in root["shards"].values():
-            if shard_key in reachable:
-                continue
-            reachable.add(shard_key)
-            for entry in json.loads(store.require(shard_key)).values():
-                history = entry["history"]
-                if history not in reachable:
-                    reachable.add(history)
-                    reachable.update(json.loads(store.require(history)).values())
+            add(fund_data["latest"])
+            for history in fund_data["histories"].values():
+                add(history)
+        for shard in root["shards"].values():
+            for entry in manifest(shard).values():
+                for chunk in manifest(entry["history"]).values():
+                    add(chunk)
+                for journal in entry.get("corrections", {}).values():
+                    add(journal)
+    if active["current"] is None:
+        raise ValueError("Archive has no active release")
+    return reachable
+
+
+def prune(store: Store, now: datetime) -> int:
+    active = store.read(ACTIVE)
+    if active is None:
+        return 0
+    reachable = release_objects(active[0], store.require)
     cutoff = now - timedelta(days=7)
     retired = (
         item["Key"]
@@ -399,6 +540,14 @@ def main(argv: Sequence[str] | None = None) -> None:
         "--fill-missing", action="store_true", help="preserve any existing NAV by date"
     )
     commands.add_parser("verify").add_argument("archive", type=Path)
+    for command in ("backup", "restore"):
+        subparser = commands.add_parser(command)
+        subparser.add_argument("--s3-bucket", required=True)
+        subparser.add_argument("--s3-region", required=True)
+        if command == "restore":
+            subparser.add_argument("--target-bucket", required=True)
+            subparser.add_argument("--version-id")
+            subparser.add_argument("key")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     account = os.environ["CLOUDFLARE_ACCOUNT_ID"]
@@ -425,12 +574,28 @@ def main(argv: Sequence[str] | None = None) -> None:
             )
         case "prune":
             LOG.info("Removed %d unreachable objects", prune(store, datetime.now(UTC)))
+        case "backup":
+            from .backup import backup
+
+            backup(
+                store, boto3.client("s3", region_name=args.s3_region), args.s3_bucket
+            )
+        case "restore":
+            from .backup import restore
+
+            restore(
+                Store(client, args.target_bucket),
+                boto3.client("s3", region_name=args.s3_region),
+                args.s3_bucket,
+                args.key,
+                args.version_id,
+            )
         case "collect-fund-data":
             day = today()
             publish_fund_data(store, collect_fund_data(day), day)
         case "collect":
-            quotes = fetch_quotes()
-            publish(
+            collection = fetch_quotes()
+            status = publish(
                 store,
                 lambda: (
                     (
@@ -438,6 +603,29 @@ def main(argv: Sequence[str] | None = None) -> None:
                         {"name": name, "source_url": row["source_url"]},
                         {row["date"]: row},
                     )
-                    for isin, (name, row) in quotes.items()
+                    for isin, (name, row) in collection.quotes.items()
                 ),
+                collection=collection,
             )
+            stale = [row["isin"] for row in status["share_classes"] if row["stale"]]
+            summary = (
+                f"NAV collection: {len(collection.quotes)} succeeded, "
+                f"{len(collection.failures)} failed, {len(stale)} stale"
+            )
+            LOG.info(summary)
+            failed = [
+                f"{isin} ({provider})"
+                for isin, provider in sorted(collection.failures.items())
+            ]
+            details = [
+                summary,
+                f"Failed: {', '.join(failed) or 'none'}",
+                f"Stale: {', '.join(stale) or 'none'}",
+            ]
+            for line in details[1:]:
+                LOG.info(line)
+            if path := os.getenv("GITHUB_STEP_SUMMARY"):
+                with Path(path).open("a", encoding="utf-8") as handle:
+                    handle.write("\n".join(f"- {line}" for line in details) + "\n")
+            if collection.failures or stale:
+                parser.exit(1)

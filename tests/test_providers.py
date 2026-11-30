@@ -5,6 +5,7 @@ from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+from urllib.error import HTTPError
 
 from fondarkivet import collector
 from fondarkivet.funds import Fund
@@ -13,11 +14,65 @@ from fondarkivet.providers import (
     lansforsakringar,
     nordnet,
     plus,
+    spiltan,
     swedbank_robur,
 )
 
 
 class ProviderTest(unittest.TestCase):
+    def test_collection_keeps_valid_quotes_from_partial_provider_responses(self):
+        missing = Fund("SE0000000001", "Missing", slug="missing")
+        spiltan_fund = Fund("SE0000000002", "Spiltan", slug="valid")
+        timed_out = Fund("SE0000000003", "Unavailable", slug="unavailable")
+        quoted = Fund("SE0000000004", "PLUS", slug="valid")
+        html = b"""
+        <expandable-content><a href="/fonder/valid">Spiltan</a>
+          <span class="fund-table-cell-label">NAV-kurs</span><span>101,25 kr</span>
+          <span class="fund-table-cell-updated"><time datetime="2026-01-02"></time></span>
+        </expandable-content>
+        """
+        quote = (quoted.name, {"nav": "102.00"})
+        with (
+            patch.object(
+                collector,
+                "registry",
+                return_value={
+                    "spiltan": [missing, spiltan_fund],
+                    "plus": [timed_out, quoted],
+                },
+            ),
+            patch.object(spiltan, "open_url", return_value=BytesIO(html)) as fetch_page,
+            patch.object(
+                plus,
+                "_fetch_quote",
+                side_effect=[TimeoutError("timeout")] * 3 + [quote],
+            ) as fetch_fund,
+            patch.object(collector, "sleep") as pause,
+            self.assertLogs("fondarkivet.collector", level="WARNING"),
+        ):
+            result = collector.fetch_quotes()
+        fetch_page.assert_called_once()
+        self.assertEqual(fetch_fund.call_count, 4)
+        self.assertEqual(pause.call_count, 2)
+        self.assertEqual(
+            result.failures, {missing.isin: "spiltan", timed_out.isin: "plus"}
+        )
+        self.assertEqual(result.quotes[quoted.isin], quote)
+        self.assertEqual(result.quotes[spiltan_fund.isin][1]["nav"], "101.25")
+
+    def test_collection_retries_only_transient_http_errors(self):
+        error = HTTPError("https://example.org", 404, "Missing", None, None)
+        with (
+            patch.object(collector, "sleep") as pause,
+            self.assertRaises(HTTPError),
+        ):
+
+            def fetch():
+                raise error
+
+            collector.fetch_with_retry(fetch)
+        pause.assert_not_called()
+
     def test_fondlista_selects_the_requested_share_class(self):
         isin = "SE0004807097"
         fund = Fund(isin, "Storebrand FRN Företagsobligation A SEK H")
@@ -104,7 +159,7 @@ class ProviderTest(unittest.TestCase):
                 patch.object(collector, "REGISTRY", registry),
                 patch.object(plus, "open_url", return_value=BytesIO(data)) as urlopen,
             ):
-                quotes = collector.fetch_quotes()
+                quotes = collector.fetch_quotes().quotes
 
         urlopen.assert_called_once_with(
             "https://www.plusfonder.se/tools/GetCoursesChartData?pageId=123", timeout=30

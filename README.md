@@ -2,10 +2,10 @@
 
 Fondarkivet serves investors in Sweden and tracks selected fund share classes
 whose NAVs are published in Swedish kronor (SEK). ETFs are outside the archive's
-scope. Each nightly run records one quote per configured share class, using the
-fund's valuation date. Historical NAVs from Pensionsmyndigheten can extend
-coverage for some share classes. A missed refresh can leave a gap if a fund
-manager replaces a quote before the next successful run.
+scope. Each nightly run tries to record one quote per configured share class,
+using the fund's valuation date. Historical NAVs from Pensionsmyndigheten can
+extend coverage for some share classes. A missed refresh can leave a gap if a
+fund manager replaces a quote before the next successful run.
 
 ## API
 
@@ -20,6 +20,15 @@ without an API key.
 
 CSV columns are `isin,date,nav,currency,source_url`. Dates use ISO 8601 and NAVs
 use a decimal point. Each row links to its source.
+
+`/v1/nav/status.json` reports the latest NAV collection attempt and the status
+of registered and archived share classes. `latest_date` is the valuation date.
+`last_collected_at` is the last successful read from the source, including reads
+that returned a repeat quote. A tracked series is marked stale when its
+valuation date is older than its `stale_after_days` threshold at the time of the
+attempt. The default threshold is seven calendar days. Monthly Fokus and
+Microcap use 45 days. Dates and staleness can be null for classes awaiting their
+first quote. Archived classes retain their histories.
 
 ## Fund data API
 
@@ -151,3 +160,63 @@ deployment configuration changes.
 To publish a prepared backfill, run
 `uv run --locked fondarkivet-r2 import archive --fill-missing`. Existing R2
 observations take precedence for dates already in the archive.
+
+### Back up and restore production data
+
+Create a private S3 general purpose bucket in your AWS account. Use the
+Stockholm region (`eu-north-1`), Bucket owner enforced, Block all public access,
+and SSE-S3 encryption. Enable [S3 Object
+Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock-configure.html)
+and set default fixed retention to 30 days in Governance mode. Enabling Object
+Lock also enables versioning and is permanent for the bucket.
+
+Set [lifecycle
+rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-configuration-examples.html)
+to expire current versions after 30 days for `daily/` and 366 days for
+`monthly/`. Expire noncurrent versions after one day under both prefixes.
+
+Configure [GitHub OIDC in
+AWS](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)
+with audience `sts.amazonaws.com`. Restrict the backup role's trust to the
+subject `repo:jolars@13087841/fondarkivet@1472328181:ref:refs/heads/main`. Give
+the role these permissions.
+
+- `s3:PutObject` and `s3:GetObject` on the backup bucket's `daily/*` and
+  `monthly/*` objects. The uploader uses conditional writes and reads object
+  metadata to verify retries.
+- `s3:PutObjectRetention` on the bucket's `monthly/*` objects.
+- `cloudwatch:PutMetricData` with the `cloudwatch:namespace` condition set to
+  `Fondarkivet/Backup`.
+
+Set the repository variables `BACKUP_AWS_ROLE_ARN` and `BACKUP_AWS_REGION`.
+Create a bucket-scoped **Object Read Only** R2 token and store its keys as
+`R2_BACKUP_ACCESS_KEY_ID` and `R2_BACKUP_SECRET_ACCESS_KEY`. Set
+`BACKUP_S3_BUCKET` to the bucket name to enable backups.
+
+Run **Refresh NAVs** with **backup only** enabled to create the first snapshot.
+Use the same option after importing a backfill. Backups include the current and
+previous releases, NAVs, fund data, and any correction histories. The first
+verified backup each UTC month is also saved with a 366-day governance lock.
+
+In CloudWatch, create an SNS-backed alarm on `Fondarkivet/Backup` →
+`VerifiedSnapshot` in the backup region. Use an hourly sum and alert when 26 of
+26 periods have a sum below one. Treat missing data as breaching and confirm the
+SNS subscription.
+
+For a restore drill, create a disposable R2 bucket. Use an AWS identity with
+read access to the backup, including `s3:GetObjectVersion` when selecting a
+specific version, and an R2 token with read and write access to the restore
+bucket. Set `CLOUDFLARE_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, and
+`R2_SECRET_ACCESS_KEY` for that target.
+
+```sh
+uv run --locked fondarkivet-r2 restore \
+  --s3-bucket "$BACKUP_S3_BUCKET" --s3-region "$BACKUP_AWS_REGION" \
+  --target-bucket "$RESTORE_R2_BUCKET" "$BACKUP_OBJECT_KEY"
+```
+
+Take the object key and optional `--version-id` from the backup job log. The
+restore activates the release after checking the bundle and uploading its
+objects. Point a test Worker at the restored bucket and compare the catalog,
+latest NAVs, sampled histories, and fund-data responses with the captured
+release. Run this drill before relying on backups and repeat it quarterly.

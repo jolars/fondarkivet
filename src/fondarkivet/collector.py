@@ -1,7 +1,15 @@
 """Collect the latest NAVs from all configured providers."""
 
+import logging
 from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from decimal import InvalidOperation
+from functools import partial
+from http.client import HTTPException
 from pathlib import Path
+from time import sleep
+from urllib.error import HTTPError
 
 from .funds import Fund, LookupFields, load_funds
 from .providers import (
@@ -17,6 +25,16 @@ from .providers import (
 from .quotes import Quote
 
 REGISTRY = Path(__file__).with_name("fund_registry.json")
+LOG = logging.getLogger(__name__)
+SOURCE_ERRORS = (
+    OSError,
+    HTTPException,
+    ValueError,
+    TypeError,
+    KeyError,
+    AttributeError,
+    InvalidOperation,
+)
 PROVIDERS: dict[str, tuple[Callable[[list[Fund]], dict[str, Quote]], LookupFields]] = {
     "amf": (amf.fetch_quotes, {}),
     "handelsbanken": (
@@ -32,12 +50,70 @@ PROVIDERS: dict[str, tuple[Callable[[list[Fund]], dict[str, Quote]], LookupField
 }
 
 
-def fetch_quotes() -> dict[str, Quote]:
-    funds = load_funds(
+@dataclass
+class Collection:
+    attempted_at: datetime
+    funds: dict[str, Fund]
+    quotes: dict[str, Quote]
+    failures: dict[str, str]
+
+
+def fetch_with_retry[T](fetch: Callable[[], T]) -> T:
+    for attempt in range(1, 4):
+        try:
+            return fetch()
+        except (OSError, HTTPException) as error:
+            if (
+                isinstance(error, HTTPError)
+                and error.code not in (408, 429)
+                and not (500 <= error.code < 600)
+            ):
+                raise
+            if attempt == 3:
+                raise
+            sleep(2**attempt)
+    raise AssertionError("Unreachable retry attempt")
+
+
+def registry() -> dict[str, list[Fund]]:
+    return load_funds(
         REGISTRY, {name: fields for name, (_, fields) in PROVIDERS.items()}
     )
+
+
+def fetch_quotes() -> Collection:
+    attempted_at = datetime.now(UTC)
+    funds = registry()
     quotes = {}
+    failures = {}
     for provider, share_classes in funds.items():
         fetch_provider_quotes, _ = PROVIDERS[provider]
-        quotes.update(fetch_provider_quotes(share_classes))
-    return quotes
+        page = None
+        if provider == "spiltan":
+            try:
+                page = fetch_with_retry(spiltan.fetch_page)
+            except SOURCE_ERRORS as error:
+                LOG.warning("%s shared NAV page: %s", provider, error)
+                failures.update(
+                    dict.fromkeys((fund.isin for fund in share_classes), provider)
+                )
+                continue
+        for fund in share_classes:
+            try:
+                if page is not None:
+                    quote = spiltan.parse_quote(page, fund)
+                else:
+                    quote = fetch_with_retry(partial(fetch_provider_quotes, [fund]))[
+                        fund.isin
+                    ]
+            except SOURCE_ERRORS as error:
+                LOG.warning("%s NAV for %s: %s", provider, fund.isin, error)
+                failures[fund.isin] = provider
+            else:
+                quotes[fund.isin] = quote
+    return Collection(
+        attempted_at,
+        {fund.isin: fund for group in funds.values() for fund in group},
+        quotes,
+        failures,
+    )

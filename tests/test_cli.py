@@ -3,13 +3,14 @@ import json
 import tempfile
 import unittest
 from contextlib import redirect_stderr
-from datetime import date
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
 from fondarkivet.cli import main
+from fondarkivet.collector import Collection
 from fondarkivet.quotes import make_quote
 
 
@@ -53,7 +54,10 @@ class CollectorCliTest(unittest.TestCase):
                 encoding="utf-8",
             )
 
-            with patch("fondarkivet.cli.fetch_quotes", return_value=quotes):
+            with patch(
+                "fondarkivet.cli.fetch_quotes",
+                return_value=Collection(datetime.now(UTC), {}, quotes, {}),
+            ):
                 main([str(archive), str(site)])
                 main([str(archive), str(site)])
 
@@ -91,7 +95,10 @@ class CollectorCliTest(unittest.TestCase):
             site = root / "fresh-site"
             with patch(
                 "fondarkivet.cli.fetch_quotes",
-                side_effect=[{isin: first_quote}, {other_isin: other_quote}],
+                side_effect=[
+                    Collection(datetime.now(UTC), {}, {isin: first_quote}, {}),
+                    Collection(datetime.now(UTC), {}, {other_isin: other_quote}, {}),
+                ],
             ):
                 main([str(archive), str(root / "first-site")])
                 main([str(archive), str(site)])
@@ -130,7 +137,10 @@ class CollectorCliTest(unittest.TestCase):
                 f"{isin},2025-01-02,100.00,SEK,{source_url}\n",
                 encoding="utf-8",
             )
-            with patch("fondarkivet.cli.fetch_quotes", return_value={}):
+            with patch(
+                "fondarkivet.cli.fetch_quotes",
+                return_value=Collection(datetime.now(UTC), {}, {}, {}),
+            ):
                 main([str(archive), str(site)])
 
             nav = site / "v1" / "nav"

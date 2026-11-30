@@ -1,5 +1,6 @@
 """Command-line interface for collecting and archiving fund NAVs."""
 
+import logging
 from argparse import ArgumentParser
 from collections.abc import Sequence
 from pathlib import Path
@@ -14,5 +15,10 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument("site", type=Path, help="directory for the generated site")
     args = parser.parse_args(argv)
 
-    quotes = fetch_quotes()
-    build(quotes, args.archive, args.site)
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    collection = fetch_quotes()
+    build(collection.quotes, args.archive, args.site)
+    if collection.failures:
+        parser.exit(
+            1, f"NAV collection failed for {len(collection.failures)} share classes\n"
+        )

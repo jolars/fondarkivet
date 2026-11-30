@@ -2,12 +2,19 @@ import json
 import tempfile
 import unittest
 from datetime import UTC, datetime, timedelta
+from io import BytesIO
 from pathlib import Path
+from unittest.mock import Mock, patch
 
 import boto3
+from botocore.exceptions import ClientError
+from botocore.response import StreamingBody
 from botocore.stub import Stubber
 
+from fondarkivet.backup import backup, checksum, restore, restore_bundle, write_bundle
+from fondarkivet.collector import Collection
 from fondarkivet.fund_data import observation
+from fondarkivet.funds import Fund
 from fondarkivet.r2 import (
     ACTIVE,
     Conflict,
@@ -20,6 +27,7 @@ from fondarkivet.r2 import (
     publish,
     publish_fund_data,
     read_rows,
+    release_objects,
     verify,
 )
 
@@ -261,6 +269,170 @@ class R2ArchiveTest(unittest.TestCase):
             ],
             fee,
         )
+
+    def test_status_and_corrections_follow_the_committed_release(self):
+        first = datetime(2026, 11, 28, 4, tzinfo=UTC)
+        quotes = {
+            ISIN: (FUND["name"], row(ISIN, "2026-10-30")),
+            OTHER: (FUND["name"], row(OTHER, "2026-11-17")),
+        }
+        funds = {
+            ISIN: Fund(ISIN, FUND["name"], stale_after_days=45),
+            OTHER: Fund(OTHER, FUND["name"]),
+        }
+
+        def collect(report):
+            return publish(
+                self.store,
+                lambda: (
+                    (isin, FUND, {quote["date"]: quote})
+                    for isin, (_, quote) in report.quotes.items()
+                ),
+                collection=report,
+            )
+
+        initial = collect(Collection(first, funds, quotes, {}))
+        self.assertEqual(
+            [entry["stale"] for entry in initial["share_classes"]], [False, True]
+        )
+        next_day = first + timedelta(days=1)
+        later = Collection(next_day, funds, {ISIN: quotes[ISIN]}, {OTHER: "issuer"})
+        status = collect(later)
+        repeated, failed = status["share_classes"]
+        self.assertEqual(repeated["last_collected_at"], next_day.isoformat())
+        self.assertEqual(failed["last_collected_at"], first.isoformat())
+        self.assertEqual(failed["last_attempt"], "failed")
+        self.assertEqual(failed["latest_date"], "2026-11-17")
+        self.assertEqual(collect(Collection(first, funds, quotes, {})), status)
+
+        revised = row(ISIN, "2026-10-30", "101.51")
+        self.publish((ISIN, revised))
+        key = self.release().key
+        self.publish((ISIN, revised))
+        self.assertEqual(self.release().key, key)
+        audit = self.entry()["corrections"]["2026"]
+        changes = self.store.require(audit).splitlines()
+        self.assertEqual(len(changes), 1)
+        record = json.loads(changes[0])
+        self.assertEqual(record["previous"], quotes[ISIN][1])
+        self.assertEqual(record["replacement"], revised)
+
+        later = Collection(
+            next_day + timedelta(days=1), {ISIN: funds[ISIN]}, {}, {ISIN: "issuer"}
+        )
+        archived = collect(later)["share_classes"][1]
+        self.assertEqual(archived["tracking_status"], "archived")
+        self.assertIsNone(archived["stale"])
+        status_key = self.release().manifest["nav_status"]
+        prune(self.store, self.store.now + timedelta(days=30))
+        self.assertIn(audit, self.store.data)
+        self.assertIn(status_key, self.store.data)
+
+    def test_invalid_import_does_not_publish(self):
+        self.publish((ISIN, row(ISIN, "2026-11-25")))
+        key = self.release().key
+        quote = row(ISIN, "2026-11-26")
+        with tempfile.TemporaryDirectory() as directory:
+            archive = Path(directory)
+            csv = archive / f"{ISIN}.csv"
+            for rows, message in (
+                ([quote, quote], "Duplicate NAV date"),
+                ([quote | {"currency": "EUR"}], "Invalid observation"),
+            ):
+                with self.subTest(message=message):
+                    csv.write_bytes(csv_bytes(rows))
+                    with self.assertRaisesRegex(ValueError, message):
+                        publish(self.store, lambda: import_batches(archive))
+                    self.assertEqual(self.release().key, key)
+
+    def test_backup_and_restore_round_trip_with_retry(self):
+        self.publish((ISIN, row(ISIN, "2026-11-25")))
+        self.publish((ISIN, row(ISIN, "2026-11-25", "102.50")))
+        publish_fund_data(
+            self.store,
+            {
+                ISIN: {
+                    "fields": {
+                        "management_fee": [
+                            observation("management_fee", "0.4", SOURCE, "2026-11-26")
+                        ]
+                    },
+                    "events": [],
+                }
+            },
+            "2026-11-26",
+        )
+        s3 = Mock()
+        saved = {}
+
+        def put_object(**request):
+            self.assertEqual(request["IfNoneMatch"], "*")
+            self.assertEqual(request["ChecksumAlgorithm"], "SHA256")
+            key = request["Key"]
+            if key in saved:
+                raise ClientError(
+                    {"ResponseMetadata": {"HTTPStatusCode": 412}}, "PutObject"
+                )
+            content = request["Body"].read()
+            digest = checksum(BytesIO(content))
+            self.assertEqual(request["ChecksumSHA256"], digest)
+            saved[key] = content, digest
+            return {"ChecksumSHA256": digest, "VersionId": "version"}
+
+        s3.put_object.side_effect = put_object
+        s3.head_object.side_effect = lambda **request: {
+            "ChecksumSHA256": saved[request["Key"]][1],
+            "VersionId": "version",
+        }
+        now = datetime(2026, 11, 27, 4, tzinfo=UTC)
+        backup(self.store, s3, "s3-backups", now)
+        backup(self.store, s3, "s3-backups", now)
+        self.assertEqual(
+            set(saved),
+            {
+                f"daily/2026-11-27/{self.release().key.split('/')[1]}.tar.gz",
+                "monthly/2026-11.tar.gz",
+            },
+        )
+        request = s3.put_object.call_args.kwargs
+        self.assertEqual(
+            request["ObjectLockRetainUntilDate"], now + timedelta(days=366)
+        )
+
+        content, digest = saved["monthly/2026-11.tar.gz"]
+        s3.get_object.return_value = {
+            "Body": StreamingBody(BytesIO(content), len(content)),
+            "ChecksumSHA256": digest,
+        }
+        target = MemoryStore()
+        pointer = self.store.require(ACTIVE)
+        keys = sorted(release_objects(pointer, self.store.require))
+        with (
+            patch.object(target, "put", side_effect=[None, OSError("interrupted")]),
+            self.assertRaisesRegex(OSError, "interrupted"),
+        ):
+            restore_bundle(target, BytesIO(content))
+        self.assertNotIn(ACTIVE, target.data)
+        target.put(keys[0], self.store.require(keys[0]))
+        restore(target, s3, "s3-backups", "monthly/2026-11.tar.gz", "version")
+        self.assertEqual(s3.get_object.call_args.kwargs["VersionId"], "version")
+        self.assertEqual(set(target.data), set(keys) | {ACTIVE})
+        for key in target.data:
+            self.assertEqual(target.require(key), self.store.require(key))
+
+        empty = MemoryStore()
+        with self.assertRaises(OSError):
+            restore_bundle(empty, BytesIO(b"corrupt bundle"))
+        self.assertFalse(empty.data)
+
+        self.publish((ISIN, row(ISIN, "2026-11-28")))
+        backup(self.store, s3, "s3-backups", now + timedelta(days=1))
+        self.assertEqual(len(saved), 3)
+        self.assertEqual(saved["monthly/2026-11.tar.gz"], (content, digest))
+
+        del self.store.data[self.release().manifest["latest"]]
+        with self.assertRaises(KeyError):
+            write_bundle(self.store, BytesIO(), self.store.require(ACTIVE))
 
     def test_s3_adapter_uses_create_only_and_compare_and_swap(self):
         client = boto3.client(

@@ -83,7 +83,8 @@ export default {
     const fundData = FUND_DATA.exec(pathname);
     const isCatalog = pathname === "/v1/funds.json";
     const isLatest = pathname === "/v1/nav/latest.csv";
-    if (!history && !fundData && !isCatalog && !isLatest) return errorResponse("Not found", 404);
+    const isStatus = pathname === "/v1/nav/status.json";
+    if (!history && !fundData && !isCatalog && !isLatest && !isStatus) return errorResponse("Not found", 404);
     if (request.method !== "GET" && request.method !== "HEAD") {
       return errorResponse("Method not allowed", 405, { Allow: "GET, HEAD" });
     }
@@ -116,9 +117,9 @@ export default {
         ? (fundData[1] === "latest"
           ? release.fund_data?.latest
           : release.fund_data?.histories[fundData[1]])
-        : (isCatalog ? release.catalog : release.latest);
+        : (isStatus ? release.nav_status : isCatalog ? release.catalog : release.latest);
       if (!key) return errorResponse("Not found", 404);
-      const headers = headersFor(fundData || isCatalog ? "application/json" : "text/csv", key);
+      const headers = headersFor(isLatest ? "text/csv" : "application/json", key);
       if (notModified(request, headers)) return new Response(null, { status: 304, headers });
       if (request.method === "HEAD") return new Response(null, { headers });
       return new Response((await requireObject(bucket, key)).body, { headers });

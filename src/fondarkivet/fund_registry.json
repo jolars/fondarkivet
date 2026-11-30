@@ -1348,7 +1348,8 @@
   },
   "SE0011451772": {
     "name": "Swedbank Robur Fokus",
-    "provider": "swedbank_robur"
+    "provider": "swedbank_robur",
+    "stale_after_days": 45
   },
   "SE0000540601": {
     "name": "Swedbank Robur Folksam LO Obligation",
@@ -1456,7 +1457,8 @@
   },
   "SE0009806839": {
     "name": "Swedbank Robur Microcap",
-    "provider": "swedbank_robur"
+    "provider": "swedbank_robur",
+    "stale_after_days": 45
   },
   "SE0018768871": {
     "name": "Swedbank Robur Mix Balanserad",
