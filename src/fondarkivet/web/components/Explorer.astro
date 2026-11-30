@@ -24,7 +24,7 @@ const alternate = lang === "sv" ? "/en/funds/" : "/sv/fonder/";
       <ul id="fund-results" class="fund-results" aria-label={copy.catalog}></ul>
     </section>
 
-    <section aria-labelledby="fund-heading">
+    <section id="fund-details" aria-labelledby="fund-heading" hidden>
       <h2 id="fund-heading" tabindex="-1">{copy.historyTitle}</h2>
       <p id="history-status" role="status"></p>
       <button id="history-retry" type="button" hidden>{copy.retry}</button>
@@ -33,13 +33,23 @@ const alternate = lang === "sv" ? "/en/funds/" : "/sv/fonder/";
           <div><dt>{copy.latest}</dt><dd id="latest-nav"></dd></div>
           <div><dt>{copy.date}</dt><dd><time id="latest-date"></time></dd></div>
         </dl>
-        <div id="chart-panel" hidden>
-          <div class="chart-controls" role="group" aria-label={copy.range}>
-            <button type="button" data-range="all" aria-pressed="true">{copy.all}</button>
-            <button type="button" data-range="year" aria-pressed="false">{copy.year}</button>
-          </div>
-          <div id="nav-chart" role="img" aria-label={copy.nav}></div>
+        <div class="chart-controls" role="group" aria-label={copy.range}>
+          <button type="button" data-range="all" aria-pressed="true">{copy.all}</button>
+          <button type="button" data-range="year" aria-pressed="false">{copy.year}</button>
         </div>
+        <div id="nav-chart" role="img" aria-label={copy.nav} hidden></div>
+        <details id="history-table">
+          <summary>{copy.table}</summary>
+          <table aria-label={copy.historyTitle}>
+            <thead><tr><th scope="col">{copy.date}</th><th scope="col">{copy.nav}</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="table-status" role="status"></p>
+          <div id="table-controls" class="chart-controls">
+            <button type="button" id="table-newer">{copy.later}</button>
+            <button type="button" id="table-older">{copy.earlier}</button>
+          </div>
+        </details>
       </div>
       <p><a id="history-download" download hidden>{copy.download}</a></p>
     </section>
@@ -66,6 +76,7 @@ const alternate = lang === "sv" ? "/en/funds/" : "/sv/fonder/";
     font: inherit;
   }
   button { cursor: pointer; }
+  button[aria-disabled="true"] { cursor: default; color: var(--muted); }
   button[aria-pressed="true"] {
     background: var(--accent);
     border-color: var(--accent);
@@ -100,9 +111,33 @@ const alternate = lang === "sv" ? "/en/funds/" : "/sv/fonder/";
     margin-block: 0.75rem;
   }
   #nav-chart {
+    position: relative;
     height: clamp(17rem, 55vw, 22rem);
     overflow: hidden;
+    font-size: 0.75rem;
   }
+  #nav-chart :global(.nav-tooltip) {
+    position: absolute;
+    inset: 0 0 auto auto;
+    padding-inline: 0.375rem;
+    background: var(--background);
+    pointer-events: none;
+  }
+  summary { cursor: pointer; }
+  table {
+    width: 100%;
+    margin-block: 0.5rem;
+    border-collapse: collapse;
+    text-align: start;
+  }
+  th, tbody :global(td) {
+    padding: 0.375rem;
+    border-block-end: 1px solid var(--border);
+  }
+  th:last-child, tbody :global(td:last-child) {
+    text-align: end;
+  }
+  #table-controls[hidden] { display: none; }
   @media (min-width: 55rem) {
     :global(main):has(.explorer), :global(body):has(.explorer) :global(footer) {
       width: min(72rem, calc(100% - 3rem));

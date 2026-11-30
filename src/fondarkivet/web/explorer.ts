@@ -18,19 +18,26 @@ const navValue = new Intl.NumberFormat(locale, {
   currency: "SEK",
   maximumFractionDigits: 8,
 });
+const count = new Intl.NumberFormat(locale);
+const PAGE_SIZE = 25;
 const search = document.querySelector<HTMLInputElement>("#fund-search")!;
 const catalogStatus = document.querySelector("#catalog-status")!;
 const catalogRetry = document.querySelector<HTMLButtonElement>("#catalog-retry")!;
 const results = document.querySelector("#fund-results")!;
 const heading = document.querySelector<HTMLHeadingElement>("#fund-heading")!;
+const details = document.querySelector<HTMLElement>("#fund-details")!;
 const historyStatus = document.querySelector("#history-status")!;
 const historyRetry = document.querySelector<HTMLButtonElement>("#history-retry")!;
 const summary = document.querySelector<HTMLElement>("#fund-summary")!;
 const latestNav = document.querySelector("#latest-nav")!;
 const latestDate = document.querySelector<HTMLTimeElement>("#latest-date")!;
 const download = document.querySelector<HTMLAnchorElement>("#history-download")!;
-const chartPanel = document.querySelector<HTMLElement>("#chart-panel")!;
 const chartElement = document.querySelector<HTMLElement>("#nav-chart")!;
+const tableBody = document.querySelector("#history-table tbody")!;
+const tableStatus = document.querySelector("#table-status")!;
+const tableControls = document.querySelector<HTMLElement>("#table-controls")!;
+const newer = document.querySelector<HTMLButtonElement>("#table-newer")!;
+const older = document.querySelector<HTMLButtonElement>("#table-older")!;
 const rangeButtons = document.querySelectorAll<HTMLButtonElement>("[data-range]");
 const languageLink = document.querySelector<HTMLAnchorElement>(".language-link")!;
 
@@ -39,6 +46,8 @@ let catalogReady = false;
 let selectedIsin: string | null = null;
 let pending: AbortController | undefined;
 let history: Observation[] = [];
+let visibleHistory: Observation[] = [];
+let tableOffset = 0;
 let chart: ReturnType<typeof createChart> | undefined;
 
 function selectionUrl(base: string, isin: string | null) {
@@ -90,6 +99,7 @@ async function loadCatalog() {
   catalogReady = true;
   search.disabled = false;
   showResults();
+  details.hidden = false;
   void showSelection();
 }
 
@@ -109,16 +119,40 @@ function parseHistory(text: string): Observation[] {
   });
 }
 
+function renderTable() {
+  const total = visibleHistory.length;
+  const end = Math.min(tableOffset + PAGE_SIZE, total);
+  const rows = [];
+  for (let offset = tableOffset; offset < end; offset++) {
+    const [date, nav] = visibleHistory[total - offset - 1];
+    const row = document.createElement("tr");
+    const dateCell = row.insertCell();
+    const time = document.createElement("time");
+    time.dateTime = new Date(date).toISOString().slice(0, 10);
+    time.textContent = valuationDate.format(date);
+    dateCell.append(time);
+    row.insertCell().textContent = navValue.format(nav);
+    rows.push(row);
+  }
+  tableBody.replaceChildren(...rows);
+  tableStatus.textContent = copy.rows(count.format(tableOffset + 1), count.format(end), count.format(total));
+  tableControls.hidden = total <= PAGE_SIZE;
+  newer.setAttribute("aria-disabled", String(tableOffset === 0));
+  older.setAttribute("aria-disabled", String(end === total));
+}
+
 function drawRange(range: string) {
-  let visible = history;
+  visibleHistory = history;
   if (range === "year") {
     const cutoff = new Date(history.at(-1)![0]);
     const month = cutoff.getUTCMonth();
     cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 1);
     if (cutoff.getUTCMonth() !== month) cutoff.setUTCDate(0);
-    visible = history.filter(([date]) => date >= cutoff.getTime());
+    visibleHistory = history.filter(([date]) => date >= cutoff.getTime());
   }
-  chart?.draw(visible);
+  tableOffset = 0;
+  renderTable();
+  chart?.draw(visibleHistory);
   for (const button of rangeButtons) {
     button.setAttribute("aria-pressed", String(button.dataset.range === range));
   }
@@ -133,7 +167,7 @@ async function showSelection(focusDetails = false) {
   languageLink.href = selectionUrl(languageLink.href, selectedIsin).href;
   markSelection();
   heading.textContent = fund ? `${fund.name} · ${fund.isin}` : copy.historyTitle;
-  summary.hidden = chartPanel.hidden = download.hidden = historyRetry.hidden = true;
+  summary.hidden = chartElement.hidden = download.hidden = historyRetry.hidden = true;
   if (!fund) {
     historyStatus.textContent = isin ? copy.unknown : copy.choose;
     return;
@@ -144,37 +178,45 @@ async function showSelection(focusDetails = false) {
   const { signal } = pending;
   const url = `/v1/nav/${encodeURIComponent(fund.isin)}.csv`;
   historyStatus.textContent = copy.historyLoading;
+  let observations;
   try {
     const response = await fetch(url, { signal });
     if (!response.ok) throw new Error(`History returned ${response.status}`);
-    const observations = parseHistory(await response.text());
-    if (signal.aborted) return;
-    download.href = url;
-    download.hidden = false;
-    const latest = observations.at(-1);
-    if (!latest) {
-      historyStatus.textContent = copy.emptyHistory;
-      return;
-    }
-    const [date, value] = latest;
-    latestNav.textContent = navValue.format(value);
-    latestDate.dateTime = new Date(date).toISOString().slice(0, 10);
-    latestDate.textContent = valuationDate.format(date);
-    summary.hidden = false;
-
-    const { createChart } = await import("./nav-chart");
-    if (signal.aborted) return;
-    history = observations;
-    chartPanel.hidden = false;
-    chart ??= createChart(chartElement, copy.nav, locale);
-    chartElement.setAttribute("aria-label", `${copy.nav} · ${fund.name}`);
-    drawRange("all");
-    historyStatus.textContent = "";
+    observations = parseHistory(await response.text());
   } catch {
     if (signal.aborted) return;
-    chartPanel.hidden = true;
     historyStatus.textContent = copy.historyError;
     historyRetry.hidden = false;
+    return;
+  }
+  if (signal.aborted) return;
+  download.href = url;
+  download.hidden = false;
+  const latest = observations.at(-1);
+  if (!latest) {
+    historyStatus.textContent = copy.emptyHistory;
+    return;
+  }
+  const [date, value] = latest;
+  latestNav.textContent = navValue.format(value);
+  latestDate.dateTime = new Date(date).toISOString().slice(0, 10);
+  latestDate.textContent = valuationDate.format(date);
+  history = observations;
+  drawRange("all");
+  chartElement.hidden = false;
+  summary.hidden = false;
+  historyStatus.textContent = "";
+
+  try {
+    const { createChart } = await import("./nav-chart");
+    if (signal.aborted) return;
+    chart ??= createChart(chartElement, copy.nav, locale);
+    chartElement.setAttribute("aria-label", `${copy.nav} · ${fund.name}`);
+    chart.draw(visibleHistory);
+  } catch {
+    if (signal.aborted) return;
+    chartElement.hidden = true;
+    historyStatus.textContent = copy.chartError;
   }
 }
 
@@ -191,6 +233,13 @@ results.addEventListener("click", (event) => {
 });
 for (const button of rangeButtons) {
   button.addEventListener("click", () => drawRange(button.dataset.range!));
+}
+for (const [button, step] of [[newer, -PAGE_SIZE], [older, PAGE_SIZE]] as const) {
+  button.addEventListener("click", () => {
+    if (button.getAttribute("aria-disabled") === "true") return;
+    tableOffset += step;
+    renderTable();
+  });
 }
 
 explorer.hidden = false;

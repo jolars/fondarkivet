@@ -59,18 +59,22 @@ test("the Worker redirects the homepage according to the browser's language pref
   assert.equal(await head.text(), "");
 
   const pages = [
-    ["/en/", "en", "/en/funds/"],
-    ["/sv/", "sv", "/sv/fonder/"],
-    ["/en/funds/", "en", "/sv/fonder/"],
-    ["/sv/fonder/", "sv", "/en/funds/"],
+    ["/en/", "en", "/en/funds/", "/sv/"],
+    ["/sv/", "sv", "/sv/fonder/", "/en/"],
+    ["/en/funds/", "en", "/sv/fonder/", "/sv/fonder/"],
+    ["/sv/fonder/", "sv", "/en/funds/", "/en/funds/"],
   ];
-  for (const [path, lang, link] of pages) {
+  for (const [path, lang, link, alternate] of pages) {
     const response = await runtime.dispatchFetch(base + path, { redirect: "manual" });
     assert.equal(response.status, 200, path);
     const html = await response.text();
     assert.ok(html.includes(`<html lang="${lang}"`), path);
     assert.ok(html.includes(`href="${link}"`), path);
     assert.ok(html.includes('href="/style.css"'), path);
+    const otherLang = lang === "en" ? "sv" : "en";
+    assert.ok(html.includes(`rel="canonical" href="${base}${path}"`), path);
+    assert.ok(html.includes(`rel="alternate" href="${base}${path}" hreflang="${lang}"`), path);
+    assert.ok(html.includes(`rel="alternate" href="${base}${alternate}" hreflang="${otherLang}"`), path);
   }
 
   for (const path of ["/style.css", "/logo.png", "/site.webmanifest"]) {
