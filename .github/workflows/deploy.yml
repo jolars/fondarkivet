@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/deploy.yml
       - src/fondarkivet/web/**
+      - astro.config.mjs
       - package.json
       - package-lock.json
       - wrangler.jsonc

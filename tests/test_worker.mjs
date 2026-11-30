@@ -15,6 +15,12 @@ test("the Worker redirects the homepage according to the browser's language pref
     modules: true,
     scriptPath: fileURLToPath(new URL("../src/fondarkivet/web/worker.js", import.meta.url)),
     compatibilityDate: "2026-11-23",
+    assets: {
+      directory: fileURLToPath(new URL("../dist/worker/", import.meta.url)),
+      binding: "ASSETS",
+      run_worker_first: ["/", "/index.html", "/v1/*"],
+      routerConfig: { has_user_worker: true },
+    },
   }));
   t.after(() => runtime.dispose());
 
@@ -51,6 +57,35 @@ test("the Worker redirects the homepage according to the browser's language pref
   assert.equal(head.status, 302);
   assert.equal(head.headers.get("location"), "/sv/");
   assert.equal(await head.text(), "");
+
+  const pages = [
+    ["/en/", "en", "/en/funds/"],
+    ["/sv/", "sv", "/sv/fonder/"],
+    ["/en/funds/", "en", "/sv/fonder/"],
+    ["/sv/fonder/", "sv", "/en/funds/"],
+  ];
+  for (const [path, lang, link] of pages) {
+    const response = await runtime.dispatchFetch(base + path, { redirect: "manual" });
+    assert.equal(response.status, 200, path);
+    const html = await response.text();
+    assert.ok(html.includes(`<html lang="${lang}"`), path);
+    assert.ok(html.includes(`href="${link}"`), path);
+    assert.ok(html.includes('href="/style.css"'), path);
+  }
+
+  for (const path of ["/style.css", "/logo.png", "/site.webmanifest"]) {
+    const response = await runtime.dispatchFetch(base + path);
+    assert.equal(response.status, 200, path);
+    await response.body.cancel();
+  }
+
+  const robots = await runtime.dispatchFetch(base + "/robots.txt");
+  assert.ok((await robots.text()).includes(`Sitemap: ${base}/sitemap-index.xml`));
+  const index = await runtime.dispatchFetch(base + "/sitemap-index.xml");
+  assert.ok((await index.text()).includes(`<loc>${base}/sitemap-0.xml</loc>`));
+  const sitemap = await runtime.dispatchFetch(base + "/sitemap-0.xml");
+  const urls = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  assert.deepEqual(urls.sort(), pages.map(([path]) => base + path).sort());
 });
 
 test("the Worker streams a 50-year history and serves the matching snapshots", async (t) => {

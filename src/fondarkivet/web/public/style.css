@@ -59,6 +59,14 @@ dt { font-weight: 650; }
 dd { margin: 0; }
 code { overflow-wrap: anywhere; }
 a { color: var(--accent); text-underline-offset: 0.2em; }
+.browse-link a {
+  display: inline-block;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.25rem;
+  background: var(--accent);
+  color: var(--background);
+  font-weight: 650;
+}
 footer {
   border-block-start: 1px solid var(--border);
   margin-block: 1.25rem 2.5rem;

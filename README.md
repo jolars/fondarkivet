@@ -1,4 +1,4 @@
-# Fondarkivet <img src="https://raw.githubusercontent.com/jolars/fondarkivet/refs/heads/main/src/fondarkivet/web/logo.png" align="right" width="96" alt="A green archive box with a line chart" />
+# Fondarkivet <img src="https://raw.githubusercontent.com/jolars/fondarkivet/refs/heads/main/src/fondarkivet/web/public/logo.png" align="right" width="96" alt="A green archive box with a line chart" />
 
 Fondarkivet serves investors in Sweden and tracks selected fund share classes
 whose NAVs are published in Swedish kronor (SEK). ETFs are outside the archive's

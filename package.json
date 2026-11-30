@@ -2,13 +2,18 @@
   "name": "fondarkivet",
   "private": true,
   "scripts": {
-    "build": "mkdir -p dist/worker/en && cp -R src/fondarkivet/web/index.html src/fondarkivet/web/sv src/fondarkivet/web/style.css src/fondarkivet/web/_headers src/fondarkivet/web/logo.png src/fondarkivet/web/favicon.svg src/fondarkivet/web/favicon-96x96.png src/fondarkivet/web/favicon.ico src/fondarkivet/web/apple-touch-icon.png src/fondarkivet/web/web-app-manifest-192x192.png src/fondarkivet/web/web-app-manifest-512x512.png src/fondarkivet/web/site.webmanifest dist/worker/ && cp dist/worker/index.html dist/worker/en/index.html",
+    "build": "astro build",
     "preview": "npm run build && wrangler dev",
     "test": "node --test tests/test_worker.mjs",
     "deploy:check": "wrangler deploy --dry-run",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "preview:static": "npm run build && node scripts/preview-static.mjs"
   },
   "devDependencies": {
+    "@astrojs/sitemap": "3.7.6",
+    "astro": "7.4.13",
+    "d3-dsv": "3.0.2",
+    "echarts": "6.1.0",
     "miniflare": "5.20261123.1-beta",
     "wrangler": "4.168.0"
   }

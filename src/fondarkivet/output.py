@@ -3,13 +3,11 @@
 import csv
 import json
 from pathlib import Path
-from shutil import copyfile
 from tempfile import NamedTemporaryFile
 
 from .quotes import Quote
 
 FIELDS = ("isin", "date", "nav", "currency", "source_url")
-WEB = Path(__file__).with_name("web")
 
 
 def _write_csv(path: Path, rows: list[dict[str, str]]) -> None:
@@ -95,22 +93,3 @@ def build(
     (output.parent / "funds.json").write_text(
         json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    for name in (
-        "index.html",
-        "sv/index.html",
-        "style.css",
-        "_headers",
-        "logo.png",
-        "favicon.svg",
-        "favicon-96x96.png",
-        "favicon.ico",
-        "apple-touch-icon.png",
-        "web-app-manifest-192x192.png",
-        "web-app-manifest-512x512.png",
-        "site.webmanifest",
-    ):
-        destination = site / name
-        destination.parent.mkdir(exist_ok=True)
-        copyfile(WEB / name, destination)
-    (site / "en").mkdir(exist_ok=True)
-    copyfile(site / "index.html", site / "en" / "index.html")

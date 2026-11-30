@@ -1,0 +1,42 @@
+---
+interface Props {
+  lang: "en" | "sv";
+  title: string;
+  description: string;
+  alternate: string;
+}
+
+const { lang, title, description, alternate } = Astro.props;
+const swedish = lang === "sv";
+const otherLang = swedish ? "en" : "sv";
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content={description}>
+    <title>{title}</title>
+    <link rel="alternate" href={alternate} hreflang={otherLang}>
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-title" content="Fondarkivet">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main>
+      <a class="language-link" href={alternate} lang={otherLang} hreflang={otherLang}>
+        {swedish ? "English" : "Svenska"}
+      </a>
+      <slot />
+    </main>
+    <footer>
+      <a href="https://github.com/jolars/fondarkivet">
+        {swedish ? "Källkod på GitHub" : "Source on GitHub"}
+      </a>
+    </footer>
+  </body>
+</html>

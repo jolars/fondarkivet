@@ -1,0 +1,117 @@
+---
+import { catalogPath, explorerCopy } from "../explorer-copy";
+import Layout from "./Layout.astro";
+
+interface Props {
+  lang: keyof typeof explorerCopy;
+}
+
+const { lang } = Astro.props;
+const copy = explorerCopy[lang];
+const alternate = lang === "sv" ? "/en/funds/" : "/sv/fonder/";
+---
+<Layout lang={lang} title={`${copy.title} | Fondarkivet`} description={copy.description} alternate={alternate}>
+  <a href={`/${lang}/`}>{copy.home}</a>
+  <h1>{copy.title}</h1>
+
+  <noscript><p><a href={catalogPath}>{copy.noScript}</a></p></noscript>
+  <div id="explorer" class="explorer" data-lang={lang} hidden>
+    <section aria-label={copy.catalog}>
+      <label for="fund-search">{copy.search}</label>
+      <input id="fund-search" type="search" autocomplete="off" disabled>
+      <p id="catalog-status" role="status"></p>
+      <button id="catalog-retry" type="button" hidden>{copy.retry}</button>
+      <ul id="fund-results" class="fund-results" aria-label={copy.catalog}></ul>
+    </section>
+
+    <section aria-labelledby="fund-heading">
+      <h2 id="fund-heading" tabindex="-1">{copy.historyTitle}</h2>
+      <p id="history-status" role="status"></p>
+      <button id="history-retry" type="button" hidden>{copy.retry}</button>
+      <div id="fund-summary" hidden>
+        <dl>
+          <div><dt>{copy.latest}</dt><dd id="latest-nav"></dd></div>
+          <div><dt>{copy.date}</dt><dd><time id="latest-date"></time></dd></div>
+        </dl>
+        <div id="chart-panel" hidden>
+          <div class="chart-controls" role="group" aria-label={copy.range}>
+            <button type="button" data-range="all" aria-pressed="true">{copy.all}</button>
+            <button type="button" data-range="year" aria-pressed="false">{copy.year}</button>
+          </div>
+          <div id="nav-chart" role="img" aria-label={copy.nav}></div>
+        </div>
+      </div>
+      <p><a id="history-download" download hidden>{copy.download}</a></p>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  import "../explorer";
+</script>
+
+<style>
+  #fund-search {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin-block-start: 0.375rem;
+  }
+  input, button {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
+    background: var(--background);
+    color: var(--text);
+    font: inherit;
+  }
+  button { cursor: pointer; }
+  button[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--background);
+  }
+  .fund-results {
+    max-height: 20rem;
+    overflow: auto;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fund-results:empty { display: none; }
+  .fund-results :global(a) {
+    display: block;
+    padding: 0.375rem 0.625rem;
+    border-block-start: 1px solid var(--border);
+    overflow-wrap: anywhere;
+  }
+  .fund-results :global(a:focus-visible) { outline-offset: -2px; }
+  .fund-results :global(a[aria-current="true"]) {
+    border-inline-start: 0.25rem solid var(--accent);
+    font-weight: bold;
+  }
+  #catalog-status:empty, #history-status:empty { margin: 0; }
+  #fund-heading { overflow-wrap: anywhere; }
+  #history-download { margin-block: 0.25rem; }
+  .chart-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block: 0.75rem;
+  }
+  #nav-chart {
+    height: clamp(17rem, 55vw, 22rem);
+    overflow: hidden;
+  }
+  @media (min-width: 55rem) {
+    :global(main):has(.explorer), :global(body):has(.explorer) :global(footer) {
+      width: min(72rem, calc(100% - 3rem));
+    }
+    .explorer:not([hidden]) {
+      display: grid;
+      grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr);
+      gap: 2rem;
+    }
+    .fund-results { max-height: 32rem; }
+  }
+</style>

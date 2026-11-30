@@ -9,10 +9,10 @@ published in Swedish kronor (SEK). Keep ETFs out of the fund registry.
 
 - `src/fondarkivet/` contains the collector, provider adapters, and static API
   builder. `pyproject.toml` declares dependencies, and `uv.lock` pins them.
-- `src/fondarkivet/web/` contains the landing page and static asset headers.
+- `src/fondarkivet/web/` contains the Astro site and the Worker.
   `wrangler.jsonc` configures the Cloudflare Workers deployment.
-- `archive/` holds one CSV per share-class ISIN. `site/` holds the generated
-  site, including `v1/funds.json` and `v1/nav/`. Both directories are ignored in
+- `archive/` holds one CSV per share-class ISIN. `site/` holds the static API
+  export, including `v1/funds.json` and `v1/nav/`. Both directories are ignored in
   the source checkout. Production keeps NAV history and API snapshots in R2.
 - `.github/workflows/ci.yml` runs quality checks. `.github/workflows/nav.yml`
   collects quotes nightly and publishes them when `PUBLISH_NAV` is enabled.
@@ -23,11 +23,12 @@ published in Swedish kronor (SEK). Keep ETFs out of the fund registry.
 - Run `devenv shell` for Python 3.13 and the project tools. Run
   `uv sync --locked` to install the project and its development dependencies.
 - Run `uv run --locked fondarkivet archive site` to fetch live quotes, update
-  the local archive, and build the site. Pass fresh directories to keep an
+  the local archive, and export the API files. Pass fresh directories to keep an
   existing local archive intact during a smoke test.
-- Run `npm ci` to install Wrangler. Run `npm run preview` to serve the Worker
-  with local R2, or `npm run build && npm run deploy:check` for a deployment dry
-  run.
+- Run `npm ci` to install Astro and Wrangler. Run `npm run preview:static` to
+  preview the site with a local API export, or `npm run preview` to serve the
+  Worker with local R2. Run `npm run build && npm run deploy:check` for a
+  deployment dry run.
 - Run `ruff check` and `ruff format --check` in devenv. CI runs both commands
   through `uv run --locked`. Use `actionlint` for workflow changes and
   `panache format --check README.md` to check Markdown formatting.

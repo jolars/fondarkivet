@@ -29,8 +29,8 @@ To collect fund data and generate the JSON endpoints locally, run:
 uv run --locked fondarkivet-fund-data archive site
 ```
 
-The collector keeps observations in `archive` and generates the website in
-`site`. Run `uv build` to create a wheel and source distribution in `dist/`.
+The collector keeps observations in `archive` and exports API files to
+`site/v1/`. Run `uv build` to create a wheel and source distribution in `dist/`.
 
 To fill missing dates using Pensionsmyndigheten's annual price files, run
 `uv run --locked fondarkivet-ppm-backfill archive site 2024 2025`. The command
@@ -38,10 +38,10 @@ uses SEK-listed share classes that match by ISIN. It compares overlapping quotes
 with issuer NAVs and imports dates where the reported buy and sell prices agree.
 Existing archive rows take precedence. The agency's annual files begin in 2000.
 
-Serve the CSV-backed site locally with
-`uv run python -m http.server --directory site`. To preview the Cloudflare
-Worker with Node.js 24, run `npm ci` and `npm run preview`. The Worker uses a
-local R2 bucket during preview. Run `npm run build` followed by
+With Node.js 24, run `npm ci` and then `npm run preview:static` to serve the
+Astro site alongside your local API export at
+[http://127.0.0.1:8000](http://127.0.0.1:8000). Run `npm run preview` to preview
+the Cloudflare Worker with a local R2 bucket. Run `npm run build` followed by
 `npm run deploy:check` to validate the deployment without publishing.
 
 ## Publish

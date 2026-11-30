@@ -12,7 +12,7 @@ from .output import build
 def main(argv: Sequence[str] | None = None) -> None:
     parser = ArgumentParser(description="Collect fund NAVs and build the static API.")
     parser.add_argument("archive", type=Path, help="directory for historical NAV CSVs")
-    parser.add_argument("site", type=Path, help="directory for the generated site")
+    parser.add_argument("site", type=Path, help="directory for the static API files")
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(message)s")
