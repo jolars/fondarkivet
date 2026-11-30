@@ -9,6 +9,50 @@ const base = "https://fondarkivet.se";
 const csvUrl = `${base}/v1/nav/${isin}.csv`;
 const catalog = [{ isin, name: "Example fund", latest_date: "2025-09-07" }];
 
+test("the Worker redirects the homepage according to the browser's language preferences", async (t) => {
+  const runtime = new Miniflare(convertV4MiniflareOptions({
+    name: "fondarkivet",
+    modules: true,
+    scriptPath: fileURLToPath(new URL("../src/fondarkivet/web/worker.js", import.meta.url)),
+    compatibilityDate: "2026-11-23",
+  }));
+  t.after(() => runtime.dispose());
+
+  const cases = [
+    ["sv", "/sv/"],
+    ["SV-se, en;q=0.8", "/sv/"],
+    ["sv-FI;q=0.9, en;q=0.8", "/sv/"],
+    ["sv;q=0.5, en-GB", "/en/"],
+    ["sv, en", "/sv/"],
+    ["en, sv", "/en/"],
+    ["sv;q=0", "/en/"],
+    ["sv;q=invalid, sv-FI;q=1.1, *", "/en/"],
+    ["de, fi;q=0.8", "/en/"],
+    ["de, sv;q=0.8", "/sv/"],
+    [null, "/en/"],
+  ];
+  for (const [preference, destination] of cases) {
+    const response = await runtime.dispatchFetch(`${base}/?ref=example`, {
+      redirect: "manual",
+      headers: preference === null ? {} : { "Accept-Language": preference },
+    });
+    assert.equal(response.status, 302, preference);
+    assert.equal(response.headers.get("location"), `${destination}?ref=example`, preference);
+    assert.equal(response.headers.get("vary"), "Accept-Language");
+    assert.equal(response.headers.get("cache-control"), "no-store");
+    assert.equal(response.headers.get("set-cookie"), null);
+  }
+
+  const head = await runtime.dispatchFetch(`${base}/index.html`, {
+    method: "HEAD",
+    redirect: "manual",
+    headers: { "Accept-Language": "sv-SE" },
+  });
+  assert.equal(head.status, 302);
+  assert.equal(head.headers.get("location"), "/sv/");
+  assert.equal(await head.text(), "");
+});
+
 test("the Worker streams a 50-year history and serves the matching snapshots", async (t) => {
   const runtime = new Miniflare(convertV4MiniflareOptions({
     name: "fondarkivet",

@@ -3,6 +3,24 @@ const HISTORY = /^\/v1\/nav\/([A-Z]{2}[A-Z0-9]{9}[0-9])\.csv$/;
 
 const FUND_DATA = /^\/v1\/fund-data\/(latest|[A-Z]{2}[A-Z0-9]{9}[0-9])\.json$/;
 
+const LANGUAGE_PREFERENCE = /^(sv|en)(?:-[a-z0-9]{1,8})*(?:\s*;\s*q=(0(?:\.\d{0,3})?|1(?:\.0{0,3})?))?$/i;
+
+function preferredLanguage(header) {
+  let preferred = "en";
+  let highestWeight = 0;
+  for (const preference of (header ?? "").split(",")) {
+    const match = LANGUAGE_PREFERENCE.exec(preference.trim());
+    if (!match) continue;
+    const [, language, quality = "1"] = match;
+    const weight = Number(quality);
+    if (weight > highestWeight) {
+      preferred = language.toLowerCase();
+      highestWeight = weight;
+    }
+  }
+  return preferred;
+}
+
 async function requireObject(bucket, key) {
   const object = await bucket.get(key);
   if (!object) throw new Error(`Missing archive object: ${key}`);
@@ -76,7 +94,21 @@ function errorResponse(message, status, extra = {}) {
 
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
+    const { pathname, search } = new URL(request.url);
+    if (
+      (pathname === "/" || pathname === "/index.html") &&
+      (request.method === "GET" || request.method === "HEAD")
+    ) {
+      const language = preferredLanguage(request.headers.get("Accept-Language"));
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: `/${language}/${search}`,
+          Vary: "Accept-Language",
+          "Cache-Control": "no-store",
+        },
+      });
+    }
     if (!pathname.startsWith("/v1/")) return env.ASSETS.fetch(request);
 
     const history = HISTORY.exec(pathname);

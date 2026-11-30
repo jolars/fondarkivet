@@ -97,6 +97,8 @@ def build(
     )
     for name in (
         "index.html",
+        "sv/index.html",
+        "style.css",
         "_headers",
         "logo.png",
         "favicon.svg",
@@ -107,4 +109,8 @@ def build(
         "web-app-manifest-512x512.png",
         "site.webmanifest",
     ):
-        copyfile(WEB / name, site / name)
+        destination = site / name
+        destination.parent.mkdir(exist_ok=True)
+        copyfile(WEB / name, destination)
+    (site / "en").mkdir(exist_ok=True)
+    copyfile(site / "index.html", site / "en" / "index.html")

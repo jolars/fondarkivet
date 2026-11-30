@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ett öppet arkiv över svenska fonders andelskurser.">
+    <title>Fondarkivet</title>
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Fondarkivet" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main>
+      <a class="language-link" href="/en/" lang="en" hreflang="en">English</a>
+      <div class="brand">
+        <h1>Fondarkivet</h1>
+        <img src="/logo.png" width="320" height="213" alt="">
+      </div>
+      <p>
+        Ett öppet arkiv över svenska fonders andelskurser (NAV).
+        Arkivet uppdateras varje natt och sparar kurserna per värderingsdatum.
+      </p>
+
+      <section aria-labelledby="api">
+        <h2 id="api">API</h2>
+        <p>Ladda ner data utan API-nyckel.</p>
+        <dl>
+          <div>
+            <dt><a href="/v1/funds.json">Fondkatalog (JSON)</a></dt>
+            <dd>Fondnamn, andelsklassernas ISIN-koder, valutor och senaste kursdatum.</dd>
+          </div>
+          <div>
+            <dt><a href="/v1/nav/latest.csv">Senaste fondkurserna (CSV)</a></dt>
+            <dd>En rad per andelsklass i arkivet.</dd>
+          </div>
+          <div>
+            <dt>Historiska fondkurser (CSV)</dt>
+            <dd>Leta upp en andelsklass i fondkatalogen och använd dess ISIN-kod i <code>/v1/nav/{isin}.csv</code>.</dd>
+          </div>
+        </dl>
+      </section>
+    </main>
+    <footer>
+      <a href="https://github.com/jolars/fondarkivet">Källkod på GitHub</a>
+    </footer>
+  </body>
+</html>

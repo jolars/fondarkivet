@@ -11,6 +11,7 @@ from unittest.mock import patch
 
 from fondarkivet.cli import main
 from fondarkivet.collector import Collection
+from fondarkivet.output import build
 from fondarkivet.quotes import make_quote
 
 
@@ -20,6 +21,21 @@ def read_csv(path: Path) -> list[dict[str, str]]:
 
 
 class CollectorCliTest(unittest.TestCase):
+    def test_static_export_includes_both_landing_pages(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            site = root / "site"
+            build({}, root / "archive", site)
+
+            english = (site / "en" / "index.html").read_text(encoding="utf-8")
+            swedish = (site / "sv" / "index.html").read_text(encoding="utf-8")
+            self.assertEqual((site / "index.html").read_text(encoding="utf-8"), english)
+            self.assertIn('<html lang="en">', english)
+            self.assertIn('<html lang="sv">', swedish)
+            self.assertIn('href="/sv/"', english)
+            self.assertIn('href="/en/"', swedish)
+            self.assertTrue((site / "style.css").is_file())
+
     def test_replaces_existing_observation_and_keeps_newer_nav(self):
         isin = "SE0004297927"
         other_isin = "SE0001184961"
