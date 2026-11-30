@@ -65,6 +65,7 @@ website](https://www.pensionsmyndigheten.se/statistik-och-rapporter/statistik/st
 ## NAV sources
 
 - [AMF Fonder](https://www.amf.se/spara-hos-amf/fonder/fondutbud/)
+- [DNB Asset Management](https://dnbam.com/se/vara-fonder/fonder)
 - [Handelsbanken
   Fonder](https://www.handelsbanken.se/sv/om-oss/svenska-dotterbolag/handelsbanken-fonder/fondlista-komplett)
 - [Länsförsäkringar](https://lf.fondlista.se/sv/1)

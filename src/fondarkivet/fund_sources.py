@@ -5,17 +5,19 @@ import logging
 import re
 from collections.abc import Iterable
 from decimal import Decimal, InvalidOperation
+from functools import partial
 from http.client import HTTPException
 from pathlib import Path
 
 from bs4 import BeautifulSoup
 
 from . import ppm
-from .collector import PROVIDERS, REGISTRY
+from .collector import PROVIDERS, REGISTRY, SOURCE_ERRORS, fetch_with_retry
 from .fund_data import event_record, observation
 from .funds import Fund, load_funds
 from .providers import (
     amf,
+    dnb,
     handelsbanken,
     lansforsakringar,
     nordnet,
@@ -68,6 +70,26 @@ def _amf_values(details: dict) -> Values:
 def _amf_fetch(fund: Fund) -> tuple[str, Values]:
     url = amf.source_url(fund)
     return url, _amf_values(fetch_details(fund, url))
+
+
+def _dnb_fetch(share_classes: dict[str, dict], fund: Fund) -> tuple[str, Values]:
+    details = share_classes[fund.isin]
+    management_fee = details.get("managementFee")
+    distribution = {
+        "Ackumulativ": "accumulating",
+        "Accumulating": "accumulating",
+        "Distributing": "distributing",
+    }.get(details.get("income"))
+    return dnb.LIST_URL, (
+        (
+            "management_fee",
+            management_fee * 100 if management_fee is not None else None,
+            "share_class",
+        ),
+        ("risk_indicator", details.get("sri"), "share_class"),
+        ("distribution_policy", distribution, "share_class"),
+        ("category", details.get("category"), "fund"),
+    )
 
 
 def _handelsbanken_fetch(fund: Fund) -> tuple[str, Values]:
@@ -385,8 +407,17 @@ def collect(observed_on: str) -> dict[str, dict]:
     curated = _load_curated()
     tracked = {fund.isin for share_classes in funds.values() for fund in share_classes}
     failed = 0
-    for provider, fetch in SOURCES.items():
-        for fund in funds.get(provider, []):
+    for provider, share_classes in funds.items():
+        if provider == "dnb":
+            try:
+                fetch = partial(_dnb_fetch, fetch_with_retry(dnb.fetch_share_classes))
+            except SOURCE_ERRORS as error:
+                failed += len(share_classes)
+                LOG.warning("Could not collect DNB fund data: %s", error)
+                continue
+        elif (fetch := SOURCES.get(provider)) is None:
+            continue
+        for fund in share_classes:
             try:
                 url, fetched = fetch(fund)
                 values = list(fetched)

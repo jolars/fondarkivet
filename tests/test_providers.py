@@ -1,6 +1,7 @@
 import json
 import unittest
 from dataclasses import replace
+from decimal import Decimal
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -8,8 +9,10 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 
 from fondarkivet import collector
+from fondarkivet.fund_sources import _dnb_fetch
 from fondarkivet.funds import Fund
 from fondarkivet.providers import (
+    dnb,
     fondlista,
     lansforsakringar,
     nordnet,
@@ -73,6 +76,83 @@ class ProviderTest(unittest.TestCase):
 
             collector.fetch_with_retry(fetch)
         pause.assert_not_called()
+
+    def test_dnb_collects_share_classes_from_one_swedish_fund_list(self):
+        fund = Fund("NO0010827819", "DNB Teknologi S SEK")
+        other_currency = Fund("NO0010337678", "DNB Teknologi A")
+        undated = Fund("NO0012740127", "DNB Europe Index S SEK")
+        details = {
+            "isin": fund.isin,
+            "currency": "SEK",
+            "markets": ["SE"],
+            "date": "2026-01-01T23:00:00+00:00",
+            "fundNav": 268.0005,
+            "managementFee": 0.012,
+            "sri": 4,
+            "income": "Ackumulativ",
+        }
+        props = {
+            "types": [{"id": "1", "title": "Equity fund"}],
+            "funds": [
+                {
+                    "market": "SE",
+                    "type": "1",
+                    "fundUmbrella": "DNB UCITS",
+                    "classes": [
+                        details,
+                        details | {"isin": other_currency.isin, "currency": "NOK"},
+                        details | {"isin": undated.isin, "date": None},
+                    ],
+                }
+            ],
+        }
+        data = '4:I[123,[],""]\n5:' + json.dumps(
+            ["$", "$L4", None, props], separators=(",", ":")
+        )
+        with (
+            patch.object(
+                collector,
+                "registry",
+                return_value={"dnb": [fund, other_currency, undated]},
+            ),
+            patch.object(dnb, "open_url", return_value=BytesIO(data.encode())) as fetch,
+            self.assertLogs("fondarkivet.collector", level="WARNING"),
+        ):
+            result = collector.fetch_quotes()
+
+        fetch.assert_called_once()
+        request = fetch.call_args.args[0]
+        self.assertEqual(request.full_url, dnb.LIST_URL)
+        self.assertEqual(request.get_header("Rsc"), "1")
+        self.assertEqual(request.get_header("Cookie"), dnb.MARKET_COOKIE)
+        self.assertEqual(
+            result.failures, {other_currency.isin: "dnb", undated.isin: "dnb"}
+        )
+        self.assertEqual(
+            result.quotes[fund.isin],
+            (
+                fund.name,
+                {
+                    "isin": fund.isin,
+                    "date": "2026-01-02",
+                    "nav": "268.0005",
+                    "currency": "SEK",
+                    "source_url": dnb.LIST_URL,
+                },
+            ),
+        )
+
+        with patch.object(dnb, "open_url", return_value=BytesIO(data.encode())):
+            _, values = _dnb_fetch(dnb.fetch_share_classes(), fund)
+        self.assertEqual(
+            {field: value for field, value, _ in values},
+            {
+                "management_fee": Decimal("1.2"),
+                "risk_indicator": 4,
+                "distribution_policy": "accumulating",
+                "category": "Equity fund",
+            },
+        )
 
     def test_seb_requires_the_registered_share_class_and_a_dated_sek_nav(self):
         fund = Fund("SE0000775298", "SEB Sverigefond")

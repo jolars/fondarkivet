@@ -55,6 +55,202 @@
     "name": "AMF Strategifond Global",
     "provider": "amf"
   },
+  "NO0012727223": {
+    "name": "DNB Bioteknologi S",
+    "provider": "dnb"
+  },
+  "NO0011001869": {
+    "name": "DNB Climate Index S SEK",
+    "provider": "dnb"
+  },
+  "NO0013741975": {
+    "name": "DNB Critical Materials A SEK",
+    "provider": "dnb"
+  },
+  "NO0013752667": {
+    "name": "DNB Critical Materials H SEK",
+    "provider": "dnb"
+  },
+  "NO0013741942": {
+    "name": "DNB Critical Materials S SEK",
+    "provider": "dnb"
+  },
+  "NO0012740150": {
+    "name": "DNB Emerging Markets Index S SEK",
+    "provider": "dnb"
+  },
+  "NO0013754713": {
+    "name": "DNB Europe Enhanced S SEK",
+    "provider": "dnb"
+  },
+  "NO0012740127": {
+    "name": "DNB Europe Index S SEK",
+    "provider": "dnb"
+  },
+  "NO0013528349": {
+    "name": "DNB European Defence S SEK",
+    "provider": "dnb"
+  },
+  "NO0012740135": {
+    "name": "DNB Finans S SEK",
+    "provider": "dnb"
+  },
+  "LU2085662703": {
+    "name": "DNB Fund Disruptive Opportunities A (ACC) SEK",
+    "provider": "dnb"
+  },
+  "LU2553958237": {
+    "name": "DNB Fund EM Tech & Innovation A (ACC) SEK",
+    "provider": "dnb"
+  },
+  "LU3443183283": {
+    "name": "DNB Fund European Energy Security A (ACC) SEK",
+    "provider": "dnb"
+  },
+  "LU2553958401": {
+    "name": "DNB Fund India A (ACC) SEK",
+    "provider": "dnb"
+  },
+  "LU2553958740": {
+    "name": "DNB Fund Listed Private Equity A (DIST) SEK",
+    "provider": "dnb"
+  },
+  "LU3400620194": {
+    "name": "DNB Fund Low Volatility Equities A (ACC) SEK",
+    "provider": "dnb"
+  },
+  "LU2553958666": {
+    "name": "DNB Fund Nordic Equities A (ACC) SEK",
+    "provider": "dnb"
+  },
+  "LU2077710585": {
+    "name": "DNB Fund Nordic High Yield A (ACC) SEK",
+    "provider": "dnb"
+  },
+  "LU2336364109": {
+    "name": "DNB Fund Nordic High Yield D1 (ACC) SEK",
+    "provider": "dnb"
+  },
+  "LU2085661721": {
+    "name": "DNB Fund Nordic Small Cap A (ACC) SEK",
+    "provider": "dnb"
+  },
+  "LU2553958823": {
+    "name": "DNB Fund Renewable Energy A (ACC) SEK",
+    "provider": "dnb"
+  },
+  "LU3085608563": {
+    "name": "DNB Fund Stable Alpha C1 (ACC) SEK",
+    "provider": "dnb"
+  },
+  "LU0547714872": {
+    "name": "DNB Fund TMT Long/Short Equities A (ACC) SEK",
+    "provider": "dnb"
+  },
+  "LU1706376156": {
+    "name": "DNB Fund TMT Long/Short Equities N (ACC) SEK",
+    "provider": "dnb"
+  },
+  "LU2553959045": {
+    "name": "DNB Fund Technology A (ACC) SEK",
+    "provider": "dnb"
+  },
+  "LU3443187276": {
+    "name": "DNB Fund Women's Health A (ACC) SEK",
+    "provider": "dnb"
+  },
+  "NO0013275792": {
+    "name": "DNB Global S SEK",
+    "provider": "dnb"
+  },
+  "NO0012740143": {
+    "name": "DNB Global Emerging Markets S",
+    "provider": "dnb"
+  },
+  "NO0013752113": {
+    "name": "DNB Global Enhanced Index H SEK",
+    "provider": "dnb"
+  },
+  "NO0013466607": {
+    "name": "DNB Global Enhanced Small Cap S SEK",
+    "provider": "dnb"
+  },
+  "NO0010827280": {
+    "name": "DNB Global Index S SEK",
+    "provider": "dnb"
+  },
+  "NO0013740860": {
+    "name": "DNB Global Index H SEK",
+    "provider": "dnb"
+  },
+  "NO0012740168": {
+    "name": "DNB Global Klima Faktor S",
+    "provider": "dnb"
+  },
+  "NO0010875438": {
+    "name": "DNB Grønt Skifte Norden S",
+    "provider": "dnb"
+  },
+  "NO0010827330": {
+    "name": "DNB Health Care S SEK",
+    "provider": "dnb"
+  },
+  "NO0013726182": {
+    "name": "DNB Norden S SEK",
+    "provider": "dnb"
+  },
+  "NO0012740176": {
+    "name": "DNB Norden Indeks S",
+    "provider": "dnb"
+  },
+  "NO0013754317": {
+    "name": "DNB Nordisk Utbytte A SEK",
+    "provider": "dnb"
+  },
+  "NO0013754358": {
+    "name": "DNB Nordisk Utbytte D SEK",
+    "provider": "dnb"
+  },
+  "NO0013633040": {
+    "name": "DNB Nordisk Utbytte S SEK",
+    "provider": "dnb"
+  },
+  "NO0013466649": {
+    "name": "DNB Nuclear Energy S SEK",
+    "provider": "dnb"
+  },
+  "NO0013753103": {
+    "name": "DNB Nuclear Energy D SEK",
+    "provider": "dnb"
+  },
+  "NO0012740184": {
+    "name": "DNB SMB S",
+    "provider": "dnb"
+  },
+  "NO0013683334": {
+    "name": "DNB Sport & Entertainment A SEK",
+    "provider": "dnb"
+  },
+  "NO0013683342": {
+    "name": "DNB Sport & Entertainment S SEK",
+    "provider": "dnb"
+  },
+  "NO0010827819": {
+    "name": "DNB Teknologi S SEK",
+    "provider": "dnb"
+  },
+  "NO0012740192": {
+    "name": "DNB Telecom S",
+    "provider": "dnb"
+  },
+  "NO0012740200": {
+    "name": "DNB USA Index S SEK",
+    "provider": "dnb"
+  },
+  "NO0013739490": {
+    "name": "Montrose Global",
+    "provider": "dnb"
+  },
   "SE0000624421": {
     "name": "Handelsbanken Europa Index Criteria (A1 SEK)",
     "provider": "handelsbanken",

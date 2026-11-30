@@ -14,6 +14,7 @@ from urllib.error import HTTPError
 from .funds import Fund, LookupFields, load_funds
 from .providers import (
     amf,
+    dnb,
     handelsbanken,
     lansforsakringar,
     nordnet,
@@ -38,6 +39,7 @@ SOURCE_ERRORS = (
 )
 PROVIDERS: dict[str, tuple[Callable[[list[Fund]], dict[str, Quote]], LookupFields]] = {
     "amf": (amf.fetch_quotes, {}),
+    "dnb": (dnb.fetch_quotes, {}),
     "handelsbanken": (
         handelsbanken.fetch_quotes,
         {"security_id": str, "share_class": str},
@@ -88,12 +90,17 @@ def fetch_quotes() -> Collection:
     funds = registry()
     quotes = {}
     failures = {}
+    shared_sources = {
+        "dnb": (dnb.fetch_share_classes, dnb.parse_quote),
+        "spiltan": (spiltan.fetch_page, spiltan.parse_quote),
+    }
     for provider, share_classes in funds.items():
         fetch_provider_quotes, _ = PROVIDERS[provider]
-        page = None
-        if provider == "spiltan":
+        shared = shared_sources.get(provider)
+        if shared is not None:
+            fetch_shared, parse_quote = shared
             try:
-                page = fetch_with_retry(spiltan.fetch_page)
+                data = fetch_with_retry(fetch_shared)
             except SOURCE_ERRORS as error:
                 LOG.warning("%s shared NAV page: %s", provider, error)
                 failures.update(
@@ -102,8 +109,8 @@ def fetch_quotes() -> Collection:
                 continue
         for fund in share_classes:
             try:
-                if page is not None:
-                    quote = spiltan.parse_quote(page, fund)
+                if shared is not None:
+                    quote = parse_quote(data, fund)
                 else:
                     quote = fetch_with_retry(partial(fetch_provider_quotes, [fund]))[
                         fund.isin
