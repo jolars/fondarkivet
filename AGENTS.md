@@ -12,8 +12,8 @@ published in Swedish kronor (SEK). Keep ETFs out of the fund registry.
 - `src/fondarkivet/web/` contains the Astro site and the Worker.
   `wrangler.jsonc` configures the Cloudflare Workers deployment.
 - `archive/` holds one CSV per share-class ISIN. `site/` holds the static API
-  export, including `v1/funds.json` and `v1/nav/`. Both directories are ignored in
-  the source checkout. Production keeps NAV history and API snapshots in R2.
+  export, including `v1/funds.json` and `v1/nav/`. Both directories are ignored
+  in the source checkout. Production keeps NAV history and API snapshots in R2.
 - `.github/workflows/ci.yml` runs quality checks. `.github/workflows/nav.yml`
   collects quotes nightly and publishes them when `PUBLISH_NAV` is enabled.
   `.github/workflows/deploy.yml` deploys the Worker separately.
