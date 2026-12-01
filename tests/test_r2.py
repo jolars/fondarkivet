@@ -1,8 +1,10 @@
 import json
+import os
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from datetime import UTC, datetime, timedelta
-from io import BytesIO
+from io import BytesIO, StringIO
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -23,6 +25,7 @@ from fondarkivet.r2 import (
     csv_bytes,
     import_batches,
     json_bytes,
+    main,
     prune,
     publish,
     publish_fund_data,
@@ -327,6 +330,54 @@ class R2ArchiveTest(unittest.TestCase):
         prune(self.store, self.store.now + timedelta(days=30))
         self.assertIn(audit, self.store.data)
         self.assertIn(status_key, self.store.data)
+
+    def test_collection_can_warn_about_stale_quotes_and_still_fail_on_fetch_errors(
+        self,
+    ):
+        day = datetime(2026, 12, 1, 4, tzinfo=UTC)
+        quotes = {ISIN: (FUND["name"], row(ISIN, "2026-11-06"))}
+        funds = {ISIN: Fund(ISIN, FUND["name"])}
+        with tempfile.TemporaryDirectory() as directory:
+            summary_path = Path(directory) / "summary.md"
+            env = {
+                "CLOUDFLARE_ACCOUNT_ID": "test",
+                "R2_ACCESS_KEY_ID": "test",
+                "R2_SECRET_ACCESS_KEY": "test",
+                "GITHUB_STEP_SUMMARY": str(summary_path),
+            }
+            output = StringIO()
+            with (
+                patch.dict(os.environ, env),
+                patch("fondarkivet.r2.boto3.client"),
+                patch("fondarkivet.r2.Store", return_value=self.store),
+                patch("fondarkivet.r2.fetch_quotes") as fetch,
+                redirect_stdout(output),
+            ):
+                fetch.return_value = Collection(day, funds, quotes, {})
+                with self.assertRaises(SystemExit) as strict:
+                    main(["collect"])
+                self.assertEqual(strict.exception.code, 1)
+
+                fetch.return_value = Collection(
+                    day + timedelta(days=1), funds, quotes, {}
+                )
+                main(["collect", "--warn-stale"])
+                status = json.loads(
+                    self.store.require(self.release().manifest["nav_status"])
+                )
+                self.assertTrue(status["share_classes"][0]["stale"])
+                self.assertIn(
+                    f"::warning title=Stale NAVs::Stale: {ISIN}", output.getvalue()
+                )
+
+                fetch.return_value = Collection(
+                    day + timedelta(days=2), funds, {}, {ISIN: "issuer"}
+                )
+                with self.assertRaises(SystemExit) as failed:
+                    main(["collect", "--warn-stale"])
+                self.assertEqual(failed.exception.code, 1)
+
+            self.assertIn(f"Failed: {ISIN} (issuer)", summary_path.read_text())
 
     def test_invalid_import_does_not_publish(self):
         self.publish((ISIN, row(ISIN, "2026-11-25")))

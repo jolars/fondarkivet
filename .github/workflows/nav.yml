@@ -35,7 +35,7 @@ jobs:
         run: uv run --locked --no-dev fondarkivet archive site
       - name: Update R2 archive
         if: env.PUBLISH_NAV == 'true' && github.event.schedule != '47 4 * * 0'
-        run: uv run --locked --no-dev fondarkivet-r2 collect
+        run: uv run --locked --no-dev fondarkivet-r2 collect --warn-stale
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}

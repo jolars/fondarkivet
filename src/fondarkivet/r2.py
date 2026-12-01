@@ -530,7 +530,12 @@ def prune(store: Store, now: datetime) -> int:
 def main(argv: Sequence[str] | None = None) -> None:
     parser = ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("collect")
+    collect_parser = commands.add_parser("collect")
+    collect_parser.add_argument(
+        "--warn-stale",
+        action="store_true",
+        help="warn about stale valuations without failing collection",
+    )
     commands.add_parser("collect-fund-data")
     commands.add_parser("prune")
     commands.add_parser("status")
@@ -617,15 +622,15 @@ def main(argv: Sequence[str] | None = None) -> None:
                 f"{isin} ({provider})"
                 for isin, provider in sorted(collection.failures.items())
             ]
-            details = [
-                summary,
-                f"Failed: {', '.join(failed) or 'none'}",
-                f"Stale: {', '.join(stale) or 'none'}",
-            ]
-            for line in details[1:]:
-                LOG.info(line)
+            failed_detail = f"Failed: {', '.join(failed) or 'none'}"
+            stale_detail = f"Stale: {', '.join(stale) or 'none'}"
+            LOG.info(failed_detail)
+            LOG.log(logging.WARNING if stale else logging.INFO, stale_detail)
             if path := os.getenv("GITHUB_STEP_SUMMARY"):
+                details = (summary, failed_detail, stale_detail)
                 with Path(path).open("a", encoding="utf-8") as handle:
                     handle.write("\n".join(f"- {line}" for line in details) + "\n")
-            if collection.failures or stale:
+                if stale and args.warn_stale:
+                    print(f"::warning title=Stale NAVs::{stale_detail}")
+            if collection.failures or (stale and not args.warn_stale):
                 parser.exit(1)
