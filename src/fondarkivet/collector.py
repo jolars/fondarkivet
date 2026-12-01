@@ -2,6 +2,7 @@
 
 import logging
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from decimal import InvalidOperation
@@ -32,6 +33,7 @@ from .quotes import Quote
 
 REGISTRY = Path(__file__).with_name("fund_registry.json")
 LOG = logging.getLogger(__name__)
+MAX_PROVIDER_WORKERS = 4
 SOURCE_ERRORS = (
     OSError,
     HTTPException,
@@ -93,9 +95,9 @@ def registry() -> dict[str, list[Fund]]:
     )
 
 
-def fetch_quotes() -> Collection:
-    attempted_at = datetime.now(UTC)
-    funds = registry()
+def _fetch_provider(
+    provider: str, share_classes: list[Fund]
+) -> tuple[dict[str, Quote], dict[str, str]]:
     quotes = {}
     failures = {}
     shared_sources = {
@@ -104,32 +106,44 @@ def fetch_quotes() -> Collection:
         "dnb": (dnb.fetch_share_classes, dnb.parse_quote),
         "spiltan": (spiltan.fetch_page, spiltan.parse_quote),
     }
-    for provider, share_classes in funds.items():
-        fetch_provider_quotes, _ = PROVIDERS[provider]
-        shared = shared_sources.get(provider)
-        if shared is not None:
-            fetch_shared, parse_quote = shared
-            try:
-                data = fetch_with_retry(fetch_shared)
-            except SOURCE_ERRORS as error:
-                LOG.warning("%s shared NAV page: %s", provider, error)
-                failures.update(
-                    dict.fromkeys((fund.isin for fund in share_classes), provider)
-                )
-                continue
-        for fund in share_classes:
-            try:
-                if shared is not None:
-                    quote = parse_quote(data, fund)
-                else:
-                    quote = fetch_with_retry(partial(fetch_provider_quotes, [fund]))[
-                        fund.isin
-                    ]
-            except SOURCE_ERRORS as error:
-                LOG.warning("%s NAV for %s: %s", provider, fund.isin, error)
-                failures[fund.isin] = provider
+    fetch_provider_quotes, _ = PROVIDERS[provider]
+    shared = shared_sources.get(provider)
+    if shared is not None:
+        fetch_shared, parse_quote = shared
+        try:
+            data = fetch_with_retry(fetch_shared)
+        except SOURCE_ERRORS as error:
+            LOG.warning("%s shared NAV page: %s", provider, error)
+            return quotes, dict.fromkeys(
+                (fund.isin for fund in share_classes), provider
+            )
+    for fund in share_classes:
+        try:
+            if shared is not None:
+                quote = parse_quote(data, fund)
             else:
-                quotes[fund.isin] = quote
+                quote = fetch_with_retry(partial(fetch_provider_quotes, [fund]))[
+                    fund.isin
+                ]
+        except SOURCE_ERRORS as error:
+            LOG.warning("%s NAV for %s: %s", provider, fund.isin, error)
+            failures[fund.isin] = provider
+        else:
+            quotes[fund.isin] = quote
+    return quotes, failures
+
+
+def fetch_quotes() -> Collection:
+    attempted_at = datetime.now(UTC)
+    funds = registry()
+    quotes = {}
+    failures = {}
+    with ThreadPoolExecutor(max_workers=MAX_PROVIDER_WORKERS) as executor:
+        for provider_quotes, provider_failures in executor.map(
+            _fetch_provider, funds, funds.values()
+        ):
+            quotes.update(provider_quotes)
+            failures.update(provider_failures)
     return Collection(
         attempted_at,
         {fund.isin: fund for group in funds.values() for fund in group},

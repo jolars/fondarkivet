@@ -5,6 +5,7 @@ from decimal import Decimal
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Barrier
 from unittest.mock import patch
 from urllib.error import HTTPError
 
@@ -27,6 +28,26 @@ from fondarkivet.providers import (
 
 
 class ProviderTest(unittest.TestCase):
+    def test_nav_collection_fetches_providers_concurrently(self):
+        funds = {
+            "amf": [Fund("SE0000000001", "AMF test fund")],
+            "seb": [Fund("SE0000000002", "SEB test fund")],
+        }
+        both_started = Barrier(2, timeout=5)
+
+        def fetch(share_classes):
+            both_started.wait()
+            return {fund.isin: (fund.name, {}) for fund in share_classes}
+
+        with (
+            patch.object(collector, "registry", return_value=funds),
+            patch.dict(collector.PROVIDERS, {name: (fetch, {}) for name in funds}),
+        ):
+            result = collector.fetch_quotes()
+
+        self.assertEqual(list(result.quotes), ["SE0000000001", "SE0000000002"])
+        self.assertEqual(result.failures, {})
+
     def test_danske_invest_collects_dated_sek_navs_from_swedish_lists(self):
         funds = [
             Fund("LU1349997640", "Danske Invest SICAV Aktiv Förmögenhetsförvaltning"),
