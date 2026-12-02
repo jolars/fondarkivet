@@ -19,6 +19,7 @@
   );
   packages = with pkgs; [
     actionlint
+    go-task
     panache
     ruff
     uv

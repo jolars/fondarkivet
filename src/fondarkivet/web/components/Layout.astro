@@ -1,14 +1,16 @@
 ---
+import Navbar from "./Navbar.astro";
+
 interface Props {
   lang: "en" | "sv";
   title: string;
   description: string;
   alternate: string;
+  wide?: boolean;
 }
 
-const { lang, title, description, alternate } = Astro.props;
-const swedish = lang === "sv";
-const otherLang = swedish ? "en" : "sv";
+const { lang, title, description, alternate, wide = false } = Astro.props;
+const otherLang = lang === "sv" ? "en" : "sv";
 const path = Astro.url.pathname === "/" ? "/en/" : Astro.url.pathname;
 const canonical = new URL(path, Astro.site);
 const alternateUrl = new URL(alternate, Astro.site);
@@ -29,19 +31,43 @@ const alternateUrl = new URL(alternate, Astro.site);
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta name="apple-mobile-web-app-title" content="Fondarkivet">
     <link rel="manifest" href="/site.webmanifest">
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const key = "fondarkivet-theme";
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        try {
+          const saved = localStorage.getItem(key);
+          if (saved === "dark" || saved === "light") root.dataset.theme = saved;
+        } catch {
+          // Use the system preference when storage is unavailable.
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+          const button = document.querySelector("[data-theme-switch]");
+          const isDark = () => (root.dataset.theme ?? (system.matches ? "dark" : "light")) === "dark";
+          const update = () => button.setAttribute("aria-checked", String(isDark()));
+          button.addEventListener("click", () => {
+            root.dataset.theme = isDark() ? "light" : "dark";
+            update();
+            try {
+              localStorage.setItem(key, root.dataset.theme);
+            } catch {
+              // Keep the selected theme on this page even without storage.
+            }
+          });
+          system.addEventListener("change", update);
+          update();
+          button.hidden = false;
+        });
+      })();
+    </script>
     <link rel="stylesheet" href="/style.css">
   </head>
   <body>
-    <main>
-      <a class="language-link" href={alternate} lang={otherLang} hreflang={otherLang}>
-        {swedish ? "English" : "Svenska"}
-      </a>
+    <Navbar lang={lang} path={path} alternate={alternate} />
+    <main class:list={["site-container", { reading: !wide }]}>
       <slot />
     </main>
-    <footer>
-      <a href="https://github.com/jolars/fondarkivet">
-        {swedish ? "Källkod på GitHub" : "Source on GitHub"}
-      </a>
-    </footer>
   </body>
 </html>

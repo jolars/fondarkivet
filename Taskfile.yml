@@ -1,0 +1,7 @@
+version: "3"
+
+tasks:
+  preview:
+    desc: Serve the website and reload it when files change.
+    cmds:
+      - npm run dev -- {{.CLI_ARGS}}

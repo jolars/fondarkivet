@@ -1,0 +1,127 @@
+---
+import { detailPath, explorerCopy, fundsPath } from "../explorer-copy";
+import Layout from "./Layout.astro";
+
+interface Props {
+  lang: keyof typeof explorerCopy;
+}
+
+const { lang } = Astro.props;
+const copy = explorerCopy[lang];
+const alternate = detailPath(lang === "sv" ? "en" : "sv");
+---
+<Layout lang={lang} title={`${copy.historyTitle} | Fondarkivet`} description={copy.description} alternate={alternate} wide>
+  <a class="back-link" href={fundsPath(lang)}>{copy.back}</a>
+  <h1 id="fund-heading">{copy.historyTitle}</h1>
+  <p id="fund-isin" hidden></p>
+  <noscript><p>{copy.detailNoScript}</p></noscript>
+  <div id="fund-details" data-lang={lang} hidden>
+    <p id="history-status" role="status"></p>
+    <button id="history-retry" type="button" hidden>{copy.retry}</button>
+    <div id="fund-summary" hidden>
+      <dl>
+        <div><dt>{copy.latest}</dt><dd id="latest-nav"></dd></div>
+        <div><dt>{copy.date}</dt><dd><time id="latest-date"></time></dd></div>
+      </dl>
+      <div class="chart-controls" role="group" aria-label={copy.range}>
+        <button type="button" data-range="all" aria-pressed="true">{copy.all}</button>
+        <button type="button" data-range="year" aria-pressed="false">{copy.year}</button>
+      </div>
+      <div id="nav-chart" role="img" aria-label={copy.nav} hidden></div>
+      <details id="history-table">
+        <summary>{copy.table}</summary>
+        <table aria-label={copy.historyTitle}>
+          <thead><tr><th scope="col">{copy.date}</th><th scope="col">{copy.nav}</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="table-status" role="status"></p>
+        <div id="table-controls" class="chart-controls">
+          <button type="button" id="table-newer">{copy.later}</button>
+          <button type="button" id="table-older">{copy.earlier}</button>
+        </div>
+      </details>
+    </div>
+    <p><a id="history-download" download hidden>{copy.download}</a></p>
+  </div>
+</Layout>
+
+<script>
+  import "../fund-detail";
+</script>
+
+<style>
+  .back-link {
+    display: inline-block;
+    margin-block-end: 1.25rem;
+  }
+  #fund-heading {
+    max-width: 32ch;
+    overflow-wrap: anywhere;
+  }
+  #fund-isin {
+    margin-block: 0.5rem 1rem;
+    font-variant-numeric: tabular-nums;
+  }
+  button {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: var(--background);
+    color: var(--text);
+    font: inherit;
+  }
+  button { cursor: pointer; }
+  button[aria-disabled="true"] { cursor: default; color: var(--muted); }
+  button[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--background);
+  }
+  #history-status:empty { margin: 0; }
+  #fund-summary dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--accent) 4%, var(--background));
+  }
+  #fund-summary dl div { border: 0; padding: 0; }
+  #latest-nav, #latest-date { color: var(--text); font-weight: 650; }
+  #history-download { margin-block: 0.25rem; }
+  .chart-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block: 0.75rem;
+  }
+  #nav-chart {
+    position: relative;
+    height: clamp(17rem, 55vw, 22rem);
+    overflow: hidden;
+    font-size: 0.75rem;
+  }
+  #nav-chart :global(.nav-tooltip) {
+    position: absolute;
+    inset: 0 0 auto auto;
+    padding-inline: 0.375rem;
+    background: var(--background);
+    pointer-events: none;
+  }
+  summary { cursor: pointer; }
+  table {
+    width: 100%;
+    margin-block: 0.5rem;
+    border-collapse: collapse;
+    text-align: start;
+  }
+  th, tbody :global(td) {
+    padding: 0.375rem;
+    border-block-end: 1px solid var(--border);
+  }
+  th:last-child, tbody :global(td:last-child) {
+    text-align: end;
+  }
+  #table-controls[hidden] { display: none; }
+</style>

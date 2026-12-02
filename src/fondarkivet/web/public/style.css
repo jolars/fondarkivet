@@ -1,19 +1,17 @@
 :root {
   color-scheme: light dark;
-  --background: #f8faf9;
-  --text: #182e26;
-  --muted: #465c52;
-  --border: #cbd9d2;
-  --accent: #176244;
+  --background: light-dark(#f8faf9, #14211c);
+  --text: light-dark(#182e26, #edf4ef);
+  --muted: light-dark(#465c52, #b4c9bd);
+  --border: light-dark(#cbd9d2, #40574c);
+  --accent: light-dark(#176244, #9ae2b7);
+  --layout-width: 96rem;
+  --page-gutter: 2rem;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #14211c;
-    --text: #edf4ef;
-    --muted: #b4c9bd;
-    --border: #40574c;
-    --accent: #9ae2b7;
-  }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (width <= 760px) {
+  :root { --page-gutter: 1rem; }
 }
 body {
   margin: 0;
@@ -21,29 +19,22 @@ body {
   color: var(--text);
   font: 1rem/1.6 system-ui, sans-serif;
 }
-main, footer {
-  width: min(40rem, calc(100% - 3rem));
+.site-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--layout-width);
   margin-inline: auto;
+  padding-inline: var(--page-gutter);
 }
-main { padding-block-start: clamp(2.5rem, 10vw, 6rem); }
-.language-link {
-  display: block;
-  width: fit-content;
-  margin: 0 0 0.75rem auto;
+main {
+  padding-block: clamp(2rem, 6vw, 4rem) 2.5rem;
 }
-.brand {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: clamp(0.5rem, 2vw, 1.25rem);
-}
-.brand img {
-  width: clamp(3.25rem, 17vw, 8rem);
-  height: auto;
+main.reading {
+  max-width: calc(40rem + 2 * var(--page-gutter));
 }
 h1 {
   margin: 0;
-  font-size: clamp(2.5rem, 9vw, 4rem);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
   line-height: 1.1;
   letter-spacing: -0.05em;
 }
@@ -59,16 +50,3 @@ dt { font-weight: 650; }
 dd { margin: 0; }
 code { overflow-wrap: anywhere; }
 a { color: var(--accent); text-underline-offset: 0.2em; }
-.browse-link a {
-  display: inline-block;
-  padding: 0.5rem 0.9rem;
-  border-radius: 0.25rem;
-  background: var(--accent);
-  color: var(--background);
-  font-weight: 650;
-}
-footer {
-  border-block-start: 1px solid var(--border);
-  margin-block: 1.25rem 2.5rem;
-  padding-block-start: 1rem;
-}

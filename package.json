@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "build": "astro build",
+    "dev": "astro dev",
     "preview": "npm run build && wrangler dev",
     "test": "node --test tests/test_worker.mjs",
     "deploy:check": "wrangler deploy --dry-run",

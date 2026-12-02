@@ -1,246 +1,278 @@
-import { csvParseRows } from "d3-dsv";
-import { catalogPath, explorerCopy } from "./explorer-copy";
-import type { createChart, Observation } from "./nav-chart";
-
-interface Fund {
-  isin: string;
-  name: string;
-}
+import { csvParse } from "d3-dsv";
+import { catalogPath, detailPath, explorerCopy, type Fund, type SortColumn } from "./explorer-copy";
 
 const explorer = document.querySelector<HTMLElement>("#explorer")!;
 const lang = explorer.dataset.lang as keyof typeof explorerCopy;
 const copy = explorerCopy[lang];
 const locale = lang === "sv" ? "sv-SE" : "en";
-const byName = new Intl.Collator(locale);
+const byName = new Intl.Collator(locale, { numeric: true });
 const valuationDate = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
-const navValue = new Intl.NumberFormat(locale, {
-  style: "currency",
-  currency: "SEK",
-  maximumFractionDigits: 8,
-});
+const navValue = new Intl.NumberFormat(locale, { maximumFractionDigits: 8 });
+const feeValue = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 4 });
 const count = new Intl.NumberFormat(locale);
-const PAGE_SIZE = 25;
+const PAGE_SIZE = 30;
+
 const search = document.querySelector<HTMLInputElement>("#fund-search")!;
+const maximumFee = document.querySelector<HTMLInputElement>("#maximum-fee")!;
+const maximumFeeValue = document.querySelector<HTMLOutputElement>("#maximum-fee-value")!;
 const catalogStatus = document.querySelector("#catalog-status")!;
 const catalogRetry = document.querySelector<HTMLButtonElement>("#catalog-retry")!;
+const table = document.querySelector<HTMLElement>("#catalog-table")!;
 const results = document.querySelector("#fund-results")!;
-const heading = document.querySelector<HTMLHeadingElement>("#fund-heading")!;
-const details = document.querySelector<HTMLElement>("#fund-details")!;
-const historyStatus = document.querySelector("#history-status")!;
-const historyRetry = document.querySelector<HTMLButtonElement>("#history-retry")!;
-const summary = document.querySelector<HTMLElement>("#fund-summary")!;
-const latestNav = document.querySelector("#latest-nav")!;
-const latestDate = document.querySelector<HTMLTimeElement>("#latest-date")!;
-const download = document.querySelector<HTMLAnchorElement>("#history-download")!;
-const chartElement = document.querySelector<HTMLElement>("#nav-chart")!;
-const tableBody = document.querySelector("#history-table tbody")!;
-const tableStatus = document.querySelector("#table-status")!;
-const tableControls = document.querySelector<HTMLElement>("#table-controls")!;
-const newer = document.querySelector<HTMLButtonElement>("#table-newer")!;
-const older = document.querySelector<HTMLButtonElement>("#table-older")!;
-const rangeButtons = document.querySelectorAll<HTMLButtonElement>("[data-range]");
-const languageLink = document.querySelector<HTMLAnchorElement>(".language-link")!;
+const sortButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-sort]"));
+const pagination = document.querySelector<HTMLElement>("#catalog-pages")!;
+const pageRange = document.querySelector("#catalog-range")!;
+const previous = document.querySelector<HTMLButtonElement>("#catalog-previous")!;
+const next = document.querySelector<HTMLButtonElement>("#catalog-next")!;
+const companyFilter = document.querySelector<HTMLDetailsElement>("#company-filter")!;
+const companyOptions = document.querySelector<HTMLElement>("#company-options")!;
+const companyCount = document.querySelector<HTMLElement>("#company-count")!;
+const companyClear = document.querySelector<HTMLButtonElement>("#company-clear")!;
 
-let catalog: Fund[] = [];
-let catalogReady = false;
-let selectedIsin: string | null = null;
-let pending: AbortController | undefined;
-let history: Observation[] = [];
-let visibleHistory: Observation[] = [];
-let tableOffset = 0;
-let chart: ReturnType<typeof createChart> | undefined;
+const companiesByHost = new Map([
+  ["amf.fondlista.se", "AMF"],
+  ["carnegiefonder.se", "Carnegie Fonder"],
+  ["danskeinvest.se", "Danske Invest"],
+  ["dnbam.com", "DNB"],
+  ["shb-be.fondlista.se", "Handelsbanken"],
+  ["lf.fondlista.se", "Länsförsäkringar"],
+  ["nordeafunds.com", "Nordea"],
+  ["nordnet.se", "Nordnet"],
+  ["plusfonder.se", "PLUSfonder"],
+  ["seb.se", "SEB"],
+  ["spiltanfonder.se", "Spiltan Fonder"],
+  ["storebrand.fondlista.se", "Storebrand"],
+  ["swedbankrobur.fondlista.se", "Swedbank Robur"],
+]);
 
-function selectionUrl(base: string, isin: string | null) {
-  const url = new URL(base, location.href);
-  if (isin) url.searchParams.set("isin", isin);
-  else url.searchParams.delete("isin");
-  return url;
+let catalog: Array<Fund & { nav: number | null; fee: number | null; company: string }> = [];
+const saved = history.state?.fundsBrowser;
+const selectedCompanies = new Set<string>(saved?.companies ?? []);
+let sort: SortColumn = saved?.sort ?? "name";
+let ascending: boolean = saved?.ascending ?? true;
+let page: number = saved?.page ?? 0;
+search.value = saved?.query ?? "";
+
+function fundCompany(fund: Fund) {
+  // Some archive sources distribute data on behalf of a different company.
+  if (fund.isin === "SE0004544823") return "IKC";
+  if (fund.name.startsWith("Skandia ")) return "Skandia";
+  const host = URL.parse(fund.source_url ?? "")?.hostname.replace(/^www\./, "");
+  return (host && companiesByHost.get(host)) || copy.otherCompany;
 }
 
-function markSelection() {
-  for (const link of results.querySelectorAll<HTMLAnchorElement>("a")) {
-    if (link.dataset.isin === selectedIsin) link.setAttribute("aria-current", "true");
-    else link.removeAttribute("aria-current");
+function renderCompanies() {
+  const companies = [...new Set(catalog.map((fund) => fund.company))].sort(byName.compare);
+  for (const company of selectedCompanies) {
+    if (!companies.includes(company)) selectedCompanies.delete(company);
   }
+  companyOptions.replaceChildren(...companies.map((company) => {
+    const label = document.createElement("label");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.value = company;
+    checkbox.checked = selectedCompanies.has(company);
+    label.append(checkbox, company);
+    return label;
+  }));
+  companyFilter.hidden = companies.length === 0;
+}
+
+async function readLatestNavs() {
+  const response = await fetch("/v1/nav/latest.csv");
+  if (!response.ok) throw new Error(`Latest NAVs returned ${response.status}`);
+  const rows = new Map<string, { nav: number; date: string }>();
+  for (const { isin, date, nav } of csvParse(await response.text())) {
+    const value = Number(nav);
+    if (isin && date && nav?.trim() && Number.isFinite(value)) rows.set(isin, { nav: value, date });
+  }
+  return rows;
+}
+
+type FeeFields = Partial<Record<"ongoing_charges" | "transaction_costs" | "performance_fee", { value: string } | null>>;
+
+async function readTotalFees() {
+  const response = await fetch("/v1/fund-data/latest.json");
+  if (!response.ok) throw new Error(`Fund data returned ${response.status}`);
+  const funds: Array<{ isin: string; fields: FeeFields }> = await response.json();
+  const fees = new Map<string, number>();
+  for (const { isin, fields } of funds) {
+    const ongoing = fields.ongoing_charges?.value;
+    const transactions = fields.transaction_costs?.value;
+    const performance = fields.performance_fee?.value ?? "0";
+    if (!ongoing?.trim() || !transactions?.trim() || !performance.trim()) continue;
+    const total = Number(ongoing) + Number(transactions) + Number(performance);
+    if (Number.isFinite(total)) fees.set(isin, total);
+  }
+  return fees;
+}
+
+function renderRow(fund: (typeof catalog)[number]) {
+  const row = document.createElement("tr");
+  const name = document.createElement("th");
+  name.scope = "row";
+  const link = document.createElement("a");
+  link.href = detailPath(lang, fund.isin);
+  link.textContent = fund.name;
+  name.append(link);
+  row.append(name);
+  const nav = row.insertCell();
+  nav.className = "numeric";
+  nav.textContent = fund.nav === null ? "—" : navValue.format(fund.nav);
+  const fee = row.insertCell();
+  fee.className = "numeric";
+  fee.textContent = fund.fee === null ? "—" : feeValue.format(fund.fee / 100);
+  const dateCell = row.insertCell();
+  if (fund.latest_date) {
+    const date = document.createElement("time");
+    date.dateTime = fund.latest_date;
+    date.textContent = valuationDate.format(new Date(fund.latest_date));
+    dateCell.append(date);
+  } else {
+    dateCell.textContent = "—";
+  }
+  row.insertCell().textContent = fund.isin;
+  return row;
 }
 
 function showResults() {
   const query = search.value.trim().toLocaleLowerCase(locale);
-  const matches = catalog.filter(({ name, isin }) =>
-    name.toLocaleLowerCase(locale).includes(query) || isin.toLowerCase().includes(query),
+  const feeLimit = maximumFee.valueAsNumber;
+  const anyFee = maximumFee.value === maximumFee.max;
+  const feeLabel = anyFee ? copy.anyFee : `≤ ${feeValue.format(feeLimit / 100)}`;
+  maximumFeeValue.value = feeLabel;
+  maximumFee.setAttribute("aria-valuetext", feeLabel);
+  const matches = catalog.filter(({ name, isin, company, fee }) =>
+    (!selectedCompanies.size || selectedCompanies.has(company))
+      && (anyFee || (fee !== null && fee <= feeLimit + Number.EPSILON * Math.max(1, feeLimit)))
+      && (name.toLocaleLowerCase(locale).includes(query) || isin.toLowerCase().includes(query)),
   );
-  const items = matches.map(({ isin, name }) => {
-    const link = document.createElement("a");
-    link.href = selectionUrl(location.href, isin).href;
-    link.dataset.isin = isin;
-    link.textContent = `${name} · ${isin}`;
-    const item = document.createElement("li");
-    item.append(link);
-    return item;
+  matches.sort((a, b) => {
+    const left = a[sort];
+    const right = b[sort];
+    if (left == null || right == null) {
+      if (left != null) return -1;
+      if (right != null) return 1;
+    }
+    const order = typeof left === "number" && typeof right === "number"
+      ? left - right
+      : byName.compare(String(left), String(right));
+    return (ascending ? order : -order) || byName.compare(a.name, b.name) || byName.compare(a.isin, b.isin);
   });
-  results.replaceChildren(...items);
-  catalogStatus.textContent = catalog.length === 0 ? copy.emptyCatalog : matches.length ? "" : copy.noMatches;
-  markSelection();
+
+  page = Math.min(page, Math.max(0, Math.ceil(matches.length / PAGE_SIZE) - 1));
+  const start = page * PAGE_SIZE;
+  const end = Math.min(start + PAGE_SIZE, matches.length);
+  results.replaceChildren(...matches.slice(start, end).map(renderRow));
+  table.hidden = matches.length === 0;
+  catalogStatus.textContent = catalog.length === 0 ? copy.emptyCatalog
+    : copy.matches(matches.length, count.format(matches.length));
+  pagination.hidden = matches.length <= PAGE_SIZE;
+  pageRange.textContent = pagination.hidden ? "" : copy.pageRange(count.format(start + 1), count.format(end), count.format(matches.length));
+  previous.setAttribute("aria-disabled", String(page === 0));
+  next.setAttribute("aria-disabled", String(end === matches.length));
+
+  for (const button of sortButtons) {
+    const header = button.closest("th")!;
+    if (button.dataset.sort === sort) header.setAttribute("aria-sort", ascending ? "ascending" : "descending");
+    else header.removeAttribute("aria-sort");
+  }
+  companyCount.hidden = selectedCompanies.size === 0;
+  companyCount.textContent = `(${count.format(selectedCompanies.size)})`;
+  companyClear.disabled = selectedCompanies.size === 0;
+  history.replaceState({
+    ...history.state,
+    fundsBrowser: {
+      query: search.value, sort, ascending, page,
+      companies: [...selectedCompanies], maximumFee: anyFee ? null : maximumFee.value,
+    },
+  }, "");
 }
 
 async function loadCatalog() {
   catalogStatus.textContent = copy.catalogLoading;
   catalogRetry.hidden = true;
   try {
-    const response = await fetch(catalogPath);
+    const [response, latest, fees] = await Promise.all([
+      fetch(catalogPath),
+      readLatestNavs().catch(() => undefined),
+      readTotalFees().catch(() => undefined),
+    ]);
     if (!response.ok) throw new Error(`Catalog returned ${response.status}`);
     const funds: Fund[] = await response.json();
-    catalog = funds.sort((a, b) => byName.compare(a.name, b.name) || a.isin.localeCompare(b.isin));
+    catalog = funds.map((fund) => {
+      const row = latest?.get(fund.isin);
+      return {
+        ...fund,
+        nav: row && row.date === fund.latest_date ? row.nav : null,
+        fee: fees?.get(fund.isin) ?? null,
+        company: fundCompany(fund),
+      };
+    });
   } catch {
     catalogStatus.textContent = copy.catalogError;
     catalogRetry.hidden = false;
     return;
   }
-  catalogReady = true;
   search.disabled = false;
+  const highestFee = catalog.reduce((highest, fund) => Math.max(highest, fund.fee ?? 0), 0);
+  maximumFee.max = String((Math.ceil(highestFee * 100) + 1) / 100);
+  maximumFee.value = saved?.maximumFee ?? maximumFee.max;
+  maximumFee.disabled = !catalog.some((fund) => fund.fee !== null);
+  renderCompanies();
   showResults();
-  details.hidden = false;
-  void showSelection();
 }
 
-function parseHistory(text: string): Observation[] {
-  const [columns, ...rows] = csvParseRows(text);
-  const dateColumn = columns?.indexOf("date") ?? -1;
-  const navColumn = columns?.indexOf("nav") ?? -1;
-  if (dateColumn < 0 || navColumn < 0) throw new Error("History is missing required columns");
-
-  return rows.map((row): Observation => {
-    const timestamp = Date.parse(row[dateColumn]);
-    const value = Number(row[navColumn]);
-    if (!Number.isFinite(timestamp) || !row[navColumn]?.trim() || !Number.isFinite(value)) {
-      throw new Error("Invalid NAV observation");
-    }
-    return [timestamp, value];
+const legacyIsin = new URLSearchParams(location.search).get("isin");
+if (legacyIsin) {
+  location.replace(detailPath(lang, legacyIsin));
+} else {
+  for (const input of [search, maximumFee]) {
+    input.addEventListener("input", () => {
+      page = 0;
+      showResults();
+    });
+  }
+  catalogRetry.addEventListener("click", () => void loadCatalog());
+  companyOptions.addEventListener("change", (event) => {
+    if (!(event.target instanceof HTMLInputElement)) return;
+    const { checked, value } = event.target;
+    if (checked) selectedCompanies.add(value);
+    else selectedCompanies.delete(value);
+    page = 0;
+    showResults();
   });
-}
-
-function renderTable() {
-  const total = visibleHistory.length;
-  const end = Math.min(tableOffset + PAGE_SIZE, total);
-  const rows = [];
-  for (let offset = tableOffset; offset < end; offset++) {
-    const [date, nav] = visibleHistory[total - offset - 1];
-    const row = document.createElement("tr");
-    const dateCell = row.insertCell();
-    const time = document.createElement("time");
-    time.dateTime = new Date(date).toISOString().slice(0, 10);
-    time.textContent = valuationDate.format(date);
-    dateCell.append(time);
-    row.insertCell().textContent = navValue.format(nav);
-    rows.push(row);
-  }
-  tableBody.replaceChildren(...rows);
-  tableStatus.textContent = copy.rows(count.format(tableOffset + 1), count.format(end), count.format(total));
-  tableControls.hidden = total <= PAGE_SIZE;
-  newer.setAttribute("aria-disabled", String(tableOffset === 0));
-  older.setAttribute("aria-disabled", String(end === total));
-}
-
-function drawRange(range: string) {
-  visibleHistory = history;
-  if (range === "year") {
-    const cutoff = new Date(history.at(-1)![0]);
-    const month = cutoff.getUTCMonth();
-    cutoff.setUTCFullYear(cutoff.getUTCFullYear() - 1);
-    if (cutoff.getUTCMonth() !== month) cutoff.setUTCDate(0);
-    visibleHistory = history.filter(([date]) => date >= cutoff.getTime());
-  }
-  tableOffset = 0;
-  renderTable();
-  chart?.draw(visibleHistory);
-  for (const button of rangeButtons) {
-    button.setAttribute("aria-pressed", String(button.dataset.range === range));
-  }
-}
-
-async function showSelection(focusDetails = false) {
-  if (!catalogReady) return;
-  pending?.abort();
-  const isin = new URLSearchParams(location.search).get("isin")?.trim().toUpperCase();
-  const fund = catalog.find((entry) => entry.isin === isin);
-  selectedIsin = fund?.isin ?? null;
-  languageLink.href = selectionUrl(languageLink.href, selectedIsin).href;
-  markSelection();
-  heading.textContent = fund ? `${fund.name} · ${fund.isin}` : copy.historyTitle;
-  summary.hidden = chartElement.hidden = download.hidden = historyRetry.hidden = true;
-  if (!fund) {
-    historyStatus.textContent = isin ? copy.unknown : copy.choose;
-    return;
-  }
-
-  if (focusDetails) heading.focus();
-  pending = new AbortController();
-  const { signal } = pending;
-  const url = `/v1/nav/${encodeURIComponent(fund.isin)}.csv`;
-  historyStatus.textContent = copy.historyLoading;
-  let observations;
-  try {
-    const response = await fetch(url, { signal });
-    if (!response.ok) throw new Error(`History returned ${response.status}`);
-    observations = parseHistory(await response.text());
-  } catch {
-    if (signal.aborted) return;
-    historyStatus.textContent = copy.historyError;
-    historyRetry.hidden = false;
-    return;
-  }
-  if (signal.aborted) return;
-  download.href = url;
-  download.hidden = false;
-  const latest = observations.at(-1);
-  if (!latest) {
-    historyStatus.textContent = copy.emptyHistory;
-    return;
-  }
-  const [date, value] = latest;
-  latestNav.textContent = navValue.format(value);
-  latestDate.dateTime = new Date(date).toISOString().slice(0, 10);
-  latestDate.textContent = valuationDate.format(date);
-  history = observations;
-  drawRange("all");
-  chartElement.hidden = false;
-  summary.hidden = false;
-  historyStatus.textContent = "";
-
-  try {
-    const { createChart } = await import("./nav-chart");
-    if (signal.aborted) return;
-    chart ??= createChart(chartElement, copy.nav, locale);
-    chartElement.setAttribute("aria-label", `${copy.nav} · ${fund.name}`);
-    chart.draw(visibleHistory);
-  } catch {
-    if (signal.aborted) return;
-    chartElement.hidden = true;
-    historyStatus.textContent = copy.chartError;
-  }
-}
-
-search.addEventListener("input", showResults);
-catalogRetry.addEventListener("click", () => void loadCatalog());
-historyRetry.addEventListener("click", () => void showSelection());
-window.addEventListener("popstate", () => void showSelection());
-results.addEventListener("click", (event) => {
-  const link = (event.target as Element).closest<HTMLAnchorElement>("a[data-isin]");
-  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  if (link.href !== location.href) window.history.pushState(null, "", link.href);
-  void showSelection(matchMedia("(max-width: 54.99rem)").matches);
-});
-for (const button of rangeButtons) {
-  button.addEventListener("click", () => drawRange(button.dataset.range!));
-}
-for (const [button, step] of [[newer, -PAGE_SIZE], [older, PAGE_SIZE]] as const) {
-  button.addEventListener("click", () => {
-    if (button.getAttribute("aria-disabled") === "true") return;
-    tableOffset += step;
-    renderTable();
+  companyClear.addEventListener("click", () => {
+    selectedCompanies.clear();
+    for (const checkbox of companyOptions.querySelectorAll("input")) checkbox.checked = false;
+    page = 0;
+    showResults();
+    companyFilter.querySelector("summary")?.focus();
   });
+  companyFilter.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !companyFilter.open) return;
+    companyFilter.open = false;
+    companyFilter.querySelector("summary")?.focus();
+  });
+  document.addEventListener("click", (event) => {
+    if (!event.composedPath().includes(companyFilter)) companyFilter.open = false;
+  });
+  for (const button of sortButtons) {
+    button.addEventListener("click", () => {
+      const column = button.dataset.sort as SortColumn;
+      ascending = sort === column ? !ascending : column !== "nav" && column !== "latest_date";
+      sort = column;
+      page = 0;
+      showResults();
+    });
+  }
+  for (const [button, step] of [[previous, -1], [next, 1]] as const) {
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-disabled") === "true") return;
+      page += step;
+      showResults();
+    });
+  }
+  explorer.hidden = false;
+  void loadCatalog();
 }
-
-explorer.hidden = false;
-void loadCatalog();

@@ -1,0 +1,185 @@
+---
+import { Code } from "astro:components";
+import Layout from "./Layout.astro";
+
+interface Props {
+  lang: "en" | "sv";
+}
+
+const { lang } = Astro.props;
+const swedish = lang === "sv";
+const historyExample = swedish ? "Hämta en fonds kurshistorik" : "Get a fund’s NAV history";
+const statusTitle = swedish ? "Insamlingsstatus (JSON)" : "NAV collection status (JSON)";
+const fundDataTitle = swedish ? "Senaste fonddata (JSON)" : "Latest fund data (JSON)";
+const fundDataHistoryTitle = swedish ? "Historiska fonddata (JSON)" : "Fund data history (JSON)";
+const historyUrl = "https://fondarkivet.se/v1/nav/SE0000739187.csv";
+const examples = [
+  ["curl", "bash", `curl --fail --location --output history.csv \\\n  ${historyUrl}`],
+  ["Python", "python", `import csv
+from urllib.request import urlopen
+
+url = "${historyUrl}"
+with urlopen(url) as response:
+    history = list(csv.DictReader(response.read().decode("utf-8").splitlines()))
+
+print(history[-5:])`],
+  ["R", "r", `url <- "${historyUrl}"
+history <- read.csv(url)
+tail(history)`],
+  ["JavaScript", "javascript", `const url = "${historyUrl}";
+const response = await fetch(url);
+if (!response.ok) throw new Error(\`HTTP \${response.status}\`);
+const csv = await response.text();
+console.log(csv);`],
+];
+const copy = swedish ? {
+  download: "Ladda ner fondkatalogen och andelskurserna utan API-nyckel.",
+  catalog: "Fondkatalog (JSON)",
+  catalogDescription: "Fondnamn, andelsklassernas ISIN-koder, valutor och senaste kursdatum.",
+  latest: "Senaste fondkurserna (CSV)",
+  latestDescription: "En rad per andelsklass i arkivet.",
+  history: "Historiska fondkurser (CSV)",
+  historyDescription: "Leta upp en andelsklass i fondkatalogen och använd dess ISIN-kod i",
+} : {
+  download: "Download the fund catalog and NAVs without an API key.",
+  catalog: "Fund catalog (JSON)",
+  catalogDescription: "Fund names, share-class ISINs, currencies, and latest quote dates.",
+  latest: "Latest NAVs (CSV)",
+  latestDescription: "One row per archived share class.",
+  history: "NAV history (CSV)",
+  historyDescription: "Find a share class in the catalog and use its ISIN in",
+};
+---
+<Layout lang={lang} title="API | Fondarkivet" description={copy.download} alternate={swedish ? "/en/api/" : "/sv/api/"}>
+  <h1>API</h1>
+  <p>{copy.download}</p>
+  <section aria-labelledby="catalog">
+    <h2 id="catalog">{copy.catalog}</h2>
+    <p><a href="/v1/funds.json"><code>/v1/funds.json</code></a></p>
+    <p>{copy.catalogDescription}</p>
+  </section>
+  <section aria-labelledby="latest-nav">
+    <h2 id="latest-nav">{copy.latest}</h2>
+    <p><a href="/v1/nav/latest.csv"><code>/v1/nav/latest.csv</code></a></p>
+    <p>{copy.latestDescription}</p>
+  </section>
+  <section aria-labelledby="nav-history">
+    <h2 id="nav-history">{copy.history}</h2>
+    <p>{copy.historyDescription} <code>/v1/nav/&#123;isin&#125;.csv</code>.</p>
+    <h3 id="history-example">{historyExample}</h3>
+    <p>
+      {swedish ? "Exemplet hämtar kurshistoriken för AMF Räntefond Lång (SE0000739187)." : "This example retrieves the NAV history for AMF Räntefond Lång (SE0000739187)."}
+      <a href={historyUrl}>{swedish ? "Öppna CSV-filen" : "Open the CSV file"}</a>.
+    </p>
+    <div id="history-tabs" role="tablist" aria-label={swedish ? "Kodexempel" : "Code examples"} hidden>
+      {examples.map(([name], index) => (
+        <button type="button" role="tab" id={`history-tab-${index}`} aria-controls={`history-panel-${index}`} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1}>
+          <span class="tab-logo" aria-hidden="true" style={`--logo: url("/icons/${name.toLowerCase()}.svg")`}></span>
+          {name}
+        </button>
+      ))}
+    </div>
+    {examples.map(([name, language, code], index) => (
+      <div id={`history-panel-${index}`} class="history-panel">
+        <h4>{name}</h4>
+        <Code lang={language} code={code} themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} wrap tabindex={0} />
+      </div>
+    ))}
+  </section>
+  <section aria-labelledby="nav-status">
+    <h2 id="nav-status">{statusTitle}</h2>
+    <p><a href="/v1/nav/status.json"><code>/v1/nav/status.json</code></a></p>
+    <p>{swedish ? "Visar det senaste insamlingsförsöket och vilka andelskurser som behöver uppdateras." : "Reports the latest collection attempt and which NAVs are overdue for an update."}</p>
+  </section>
+  <section aria-labelledby="latest-fund-data">
+    <h2 id="latest-fund-data">{fundDataTitle}</h2>
+    <p><a href="/v1/fund-data/latest.json"><code>/v1/fund-data/latest.json</code></a></p>
+    <p>{swedish ? "Senast kända avgifter och fondinformation per ISIN." : "Returns the latest known fees and fund profile data by ISIN."}</p>
+  </section>
+  <section aria-labelledby="fund-data-history">
+    <h2 id="fund-data-history">{fundDataHistoryTitle}</h2>
+    <p><code>/v1/fund-data/&#123;isin&#125;.json</code></p>
+    <p>{swedish ? "Visar tidigare avgifter, fondinformation och händelser som utdelningar och fusioner för ett ISIN." : "Returns fee and profile history and events such as distributions and mergers for one ISIN."}</p>
+  </section>
+</Layout>
+
+<script>
+  const tablist = document.querySelector<HTMLElement>("#history-tabs")!;
+  const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")!)!);
+
+  function select(index: number) {
+    tabs.forEach((tab, position) => {
+      const active = position === index;
+      tab.tabIndex = active ? 0 : -1;
+      tab.setAttribute("aria-selected", String(active));
+      panels[position].hidden = !active;
+    });
+  }
+
+  tabs.forEach((tab, index) => {
+    panels[index].setAttribute("role", "tabpanel");
+    panels[index].setAttribute("aria-labelledby", tab.id);
+    panels[index].querySelector("h4")!.hidden = true;
+    tab.addEventListener("click", () => select(index));
+    tab.addEventListener("keydown", (event) => {
+      const target = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      select(target);
+      tabs[target].focus();
+    });
+  });
+  select(0);
+  tablist.hidden = false;
+</script>
+
+<style>
+  #history-tabs:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    border-block-end: 1px solid var(--border);
+  }
+  [role="tab"] {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border: 0;
+    border-block-end: 2px solid transparent;
+    padding: 0.5rem 0.75rem;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+  }
+  .tab-logo {
+    width: 1rem;
+    height: 1rem;
+    background: currentColor;
+    mask: var(--logo) center / contain no-repeat;
+  }
+  [role="tab"][aria-selected="true"] {
+    border-block-end-color: var(--accent);
+    color: var(--accent);
+    font-weight: 650;
+  }
+  :focus-visible, .history-panel :global(pre:focus-visible) { outline: 2px solid var(--accent); }
+  .history-panel :global(pre) {
+    margin-block: 0.75rem 1.25rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: light-dark(var(--shiki-light-bg), var(--shiki-dark-bg));
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .history-panel :global(pre), .history-panel :global(pre span) {
+    color: light-dark(var(--shiki-light), var(--shiki-dark));
+  }
+</style>

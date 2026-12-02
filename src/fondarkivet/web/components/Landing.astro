@@ -8,53 +8,140 @@ interface Props {
 const { lang } = Astro.props;
 const swedish = lang === "sv";
 const copy = swedish ? {
-  description: "Ett öppet arkiv över svenska fonders andelskurser.",
-  introduction: "Ett öppet arkiv över svenska fonders andelskurser (NAV). Arkivet uppdateras varje natt och sparar kurserna per värderingsdatum.",
+  heading: "Historiska fondkurser",
+  description: "Ett öppet arkiv över fonders andelskurser i svenska kronor.",
+  introduction: "Utforska andelskurser i svenska kronor. Det öppna arkivet uppdateras varje natt och sparar kurser per värderingsdatum.",
   browse: "Utforska fonder",
-  download: "Ladda ner data utan API-nyckel.",
-  catalog: "Fondkatalog (JSON)",
-  catalogDescription: "Fondnamn, andelsklassernas ISIN-koder, valutor och senaste kursdatum.",
-  latest: "Senaste fondkurserna (CSV)",
-  latestDescription: "En rad per andelsklass i arkivet.",
-  history: "Historiska fondkurser (CSV)",
-  historyDescription: "Leta upp en andelsklass i fondkatalogen och använd dess ISIN-kod i",
+  source: "Källkod på GitHub",
+  features: [
+    { title: "Många fonder", description: "Utforska och hämta data för över 1\u00a0000 fonder." },
+    { title: "Följ kurshistoriken", description: "Visa det senaste året eller hela den tillgängliga kurshistoriken i ett diagram." },
+    { title: "Använd öppna data", description: "Hämta fondkatalogen som JSON och andelskurserna som CSV utan API-nyckel." },
+  ],
 } : {
-  description: "A public archive of net asset values for Swedish funds.",
-  introduction: "A public archive of net asset values (NAVs) for Swedish funds. The archive refreshes nightly and records quotes by valuation date.",
+  heading: "Historical fund prices",
+  description: "A public archive of fund net asset values in Swedish kronor.",
+  introduction: "Explore fund net asset values (NAVs) in Swedish kronor. The public archive updates nightly and records quotes by valuation date.",
   browse: "Explore funds",
-  download: "Download the data without an API key.",
-  catalog: "Fund catalog (JSON)",
-  catalogDescription: "Fund names, share-class ISINs, currencies, and latest quote dates.",
-  latest: "Latest NAVs (CSV)",
-  latestDescription: "One row per archived share class.",
-  history: "NAV history (CSV)",
-  historyDescription: "Find a share class in the catalog and use its ISIN in",
+  source: "Source on GitHub",
+  features: [
+    { title: "Lots of funds", description: "Explore and download data for over 1,000 mutual funds." },
+    { title: "Explore NAV history", description: "Chart the past year or the full available history for a fund." },
+    { title: "Use open data", description: "Get the fund catalog as JSON and NAVs as CSV without an API key." },
+  ],
 };
 ---
-<Layout lang={lang} title="Fondarkivet" description={copy.description} alternate={swedish ? "/en/" : "/sv/"}>
-  <div class="brand">
-    <h1>Fondarkivet</h1>
-    <img src="/logo.png" width="320" height="213" alt="">
+<Layout lang={lang} title="Fondarkivet" description={copy.description} alternate={swedish ? "/en/" : "/sv/"} wide>
+  <div class="hero">
+    <div>
+      <h1>{copy.heading}</h1>
+      <p>{copy.introduction}</p>
+      <div class="hero-actions">
+        <a class="primary" href={swedish ? "/sv/fonder/" : "/en/funds/"}>{copy.browse}</a>
+        <a href={`/${lang}/api/`}>API</a>
+        <a href="https://github.com/jolars/fondarkivet">{copy.source}</a>
+      </div>
+    </div>
+    <img class="hero-artwork" src="/logo.png" width="320" height="213" alt="">
   </div>
-  <p>{copy.introduction}</p>
-  <p class="browse-link"><a href={swedish ? "/sv/fonder/" : "/en/funds/"}>{copy.browse}</a></p>
-
-  <section aria-labelledby="api">
-    <h2 id="api">API</h2>
-    <p>{copy.download}</p>
-    <dl>
-      <div>
-        <dt><a href="/v1/funds.json">{copy.catalog}</a></dt>
-        <dd>{copy.catalogDescription}</dd>
-      </div>
-      <div>
-        <dt><a href="/v1/nav/latest.csv">{copy.latest}</a></dt>
-        <dd>{copy.latestDescription}</dd>
-      </div>
-      <div>
-        <dt>{copy.history}</dt>
-        <dd>{copy.historyDescription} <code>/v1/nav/&#123;isin&#125;.csv</code>.</dd>
-      </div>
-    </dl>
-  </section>
+  <ul class="features">
+    {copy.features.map(({ title, description }) => (
+      <li>
+        <h2>{title}</h2>
+        <p>{description}</p>
+      </li>
+    ))}
+  </ul>
 </Layout>
+
+<style>
+  :global(main):has(.hero) {
+    padding-block-start: clamp(2.5rem, 8vw, 7rem);
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+  h1 {
+    font-size: clamp(2.75rem, 5.5vw, 4.75rem);
+    text-wrap: balance;
+  }
+  p {
+    max-width: 34rem;
+    margin-block: 1.25rem 0;
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    text-wrap: pretty;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block-start: 1.75rem;
+  }
+  .hero-actions a {
+    padding: 0.625rem 1.125rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 0.9375rem;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .hero-actions a:hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--background));
+  }
+  .hero-actions .primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--background);
+  }
+  .hero-actions .primary:hover {
+    background: color-mix(in srgb, var(--accent) 86%, var(--text));
+  }
+  .hero-actions a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .hero-artwork {
+    width: min(100%, 20rem);
+    height: auto;
+    justify-self: center;
+  }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1rem;
+    margin: clamp(2.5rem, 6vw, 4.5rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .features li {
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--accent) 5%, var(--background));
+  }
+  .features h2 {
+    font-size: 1.0625rem;
+  }
+  .features p {
+    margin-block-start: 0.5rem;
+    font-size: 0.9375rem;
+  }
+  @media (width > 760px) {
+    :global(main):has(.hero) {
+      max-width: min(76rem, calc(100% - 2 * var(--page-gutter)));
+    }
+  }
+  @media (max-width: 47rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero-artwork {
+      width: min(60%, 14rem);
+    }
+  }
+</style>

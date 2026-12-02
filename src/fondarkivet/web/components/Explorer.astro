@@ -1,5 +1,5 @@
 ---
-import { catalogPath, explorerCopy } from "../explorer-copy";
+import { catalogPath, explorerCopy, fundsPath, sortColumns } from "../explorer-copy";
 import Layout from "./Layout.astro";
 
 interface Props {
@@ -8,51 +8,61 @@ interface Props {
 
 const { lang } = Astro.props;
 const copy = explorerCopy[lang];
-const alternate = lang === "sv" ? "/en/funds/" : "/sv/fonder/";
+const alternate = fundsPath(lang === "sv" ? "en" : "sv");
 ---
-<Layout lang={lang} title={`${copy.title} | Fondarkivet`} description={copy.description} alternate={alternate}>
-  <a href={`/${lang}/`}>{copy.home}</a>
+<Layout lang={lang} title={`${copy.title} | Fondarkivet`} description={copy.description} alternate={alternate} wide>
   <h1>{copy.title}</h1>
+  <p>{copy.description}</p>
 
   <noscript><p><a href={catalogPath}>{copy.noScript}</a></p></noscript>
-  <div id="explorer" class="explorer" data-lang={lang} hidden>
-    <section aria-label={copy.catalog}>
-      <label for="fund-search">{copy.search}</label>
-      <input id="fund-search" type="search" autocomplete="off" disabled>
+  <div id="explorer" data-lang={lang} hidden>
+    <div class="catalog-toolbar">
+      <div class="search-control">
+        <label for="fund-search">{copy.search}</label>
+        <input id="fund-search" type="search" autocomplete="off" disabled>
+      </div>
+      <details id="company-filter" hidden>
+        <summary>{copy.company} <span id="company-count" hidden></span></summary>
+        <div class="company-menu">
+          <div id="company-options" role="group" aria-label={copy.company}></div>
+          <button type="button" id="company-clear">{copy.clearCompanies}</button>
+        </div>
+      </details>
+      <div class="fee-control">
+        <label for="maximum-fee">{copy.maximumFee}</label>
+        <output id="maximum-fee-value" for="maximum-fee" aria-hidden="true">{copy.anyFee}</output>
+        <input id="maximum-fee" type="range" min="0" max="1" value="1" step="0.01" aria-valuetext={copy.anyFee} disabled>
+      </div>
       <p id="catalog-status" role="status"></p>
       <button id="catalog-retry" type="button" hidden>{copy.retry}</button>
-      <ul id="fund-results" class="fund-results" aria-label={copy.catalog}></ul>
-    </section>
+    </div>
 
-    <section id="fund-details" aria-labelledby="fund-heading" hidden>
-      <h2 id="fund-heading" tabindex="-1">{copy.historyTitle}</h2>
-      <p id="history-status" role="status"></p>
-      <button id="history-retry" type="button" hidden>{copy.retry}</button>
-      <div id="fund-summary" hidden>
-        <dl>
-          <div><dt>{copy.latest}</dt><dd id="latest-nav"></dd></div>
-          <div><dt>{copy.date}</dt><dd><time id="latest-date"></time></dd></div>
-        </dl>
-        <div class="chart-controls" role="group" aria-label={copy.range}>
-          <button type="button" data-range="all" aria-pressed="true">{copy.all}</button>
-          <button type="button" data-range="year" aria-pressed="false">{copy.year}</button>
-        </div>
-        <div id="nav-chart" role="img" aria-label={copy.nav} hidden></div>
-        <details id="history-table">
-          <summary>{copy.table}</summary>
-          <table aria-label={copy.historyTitle}>
-            <thead><tr><th scope="col">{copy.date}</th><th scope="col">{copy.nav}</th></tr></thead>
-            <tbody></tbody>
-          </table>
-          <p id="table-status" role="status"></p>
-          <div id="table-controls" class="chart-controls">
-            <button type="button" id="table-newer">{copy.later}</button>
-            <button type="button" id="table-older">{copy.earlier}</button>
-          </div>
-        </details>
-      </div>
-      <p><a id="history-download" download hidden>{copy.download}</a></p>
-    </section>
+    <div id="catalog-table" class="table-scroll" role="region" aria-label={copy.catalog} tabindex="0" hidden>
+      <table aria-label={copy.catalog}>
+        <colgroup>
+          {sortColumns.map((column) => <col class={`column-${column}`} />)}
+        </colgroup>
+        <thead>
+          <tr>
+            {sortColumns.map((column) => (
+              <th scope="col" aria-sort={column === "name" ? "ascending" : undefined}>
+                <button type="button" data-sort={column} title={column === "fee" ? copy.feeDescription : undefined}>
+                  {copy.columns[column]}
+                  <span class="sort-indicator" aria-hidden="true"></span>
+                </button>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody id="fund-results"></tbody>
+      </table>
+    </div>
+
+    <div id="catalog-pages" class="pagination" role="group" aria-label={copy.catalog} hidden>
+      <p id="catalog-range" role="status"></p>
+      <button type="button" id="catalog-previous">{copy.previousPage}</button>
+      <button type="button" id="catalog-next">{copy.nextPage}</button>
+    </div>
   </div>
 </Layout>
 
@@ -61,92 +71,184 @@ const alternate = lang === "sv" ? "/en/funds/" : "/sv/fonder/";
 </script>
 
 <style>
-  #fund-search {
+  :global(html:has(#explorer)) { scrollbar-gutter: stable; }
+  #explorer {
+    margin-block-start: 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.875rem;
+  }
+  .catalog-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem 1rem;
+    padding: 1rem 1.25rem;
+  }
+  .search-control {
+    flex: 1 1 18rem;
+    max-width: 26rem;
+    min-width: 0;
+  }
+  .fee-control {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 0.5rem;
+    flex: 0 0 min(15rem, 100%);
+    min-width: 0;
+  }
+  .fee-control output {
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-align: end;
+    white-space: nowrap;
+  }
+  #maximum-fee {
+    grid-column: 1 / -1;
+    min-height: 1.75rem;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--accent);
+  }
+  label {
     display: block;
-    box-sizing: border-box;
-    width: 100%;
-    margin-block-start: 0.375rem;
+    margin-block-end: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 650;
   }
   input, button {
-    padding: 0.5rem 0.75rem;
     border: 1px solid var(--border);
-    border-radius: 0.25rem;
+    border-radius: 0.375rem;
+    padding: 0.5rem 0.75rem;
     background: var(--background);
     color: var(--text);
     font: inherit;
   }
-  button { cursor: pointer; }
-  button[aria-disabled="true"] { cursor: default; color: var(--muted); }
-  button[aria-pressed="true"] {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--background);
-  }
-  .fund-results {
-    max-height: 20rem;
-    overflow: auto;
-    margin: 0.75rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .fund-results:empty { display: none; }
-  .fund-results :global(a) {
-    display: block;
-    padding: 0.375rem 0.625rem;
-    border-block-start: 1px solid var(--border);
-    overflow-wrap: anywhere;
-  }
-  .fund-results :global(a:focus-visible) { outline-offset: -2px; }
-  .fund-results :global(a[aria-current="true"]) {
-    border-inline-start: 0.25rem solid var(--accent);
-    font-weight: bold;
-  }
-  #catalog-status:empty, #history-status:empty { margin: 0; }
-  #fund-heading { overflow-wrap: anywhere; }
-  #history-download { margin-block: 0.25rem; }
-  .chart-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-block: 0.75rem;
-  }
-  #nav-chart {
-    position: relative;
-    height: clamp(17rem, 55vw, 22rem);
-    overflow: hidden;
-    font-size: 0.75rem;
-  }
-  #nav-chart :global(.nav-tooltip) {
-    position: absolute;
-    inset: 0 0 auto auto;
-    padding-inline: 0.375rem;
-    background: var(--background);
-    pointer-events: none;
-  }
-  summary { cursor: pointer; }
-  table {
+  input {
     width: 100%;
-    margin-block: 0.5rem;
-    border-collapse: collapse;
-    text-align: start;
+    box-sizing: border-box;
+    background: color-mix(in srgb, var(--accent) 4%, var(--background));
   }
-  th, tbody :global(td) {
-    padding: 0.375rem;
-    border-block-end: 1px solid var(--border);
+  #company-filter { position: relative; }
+  #company-filter summary {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    cursor: pointer;
   }
-  th:last-child, tbody :global(td:last-child) {
+  .company-menu {
+    position: absolute;
+    inset: calc(100% + 0.25rem) auto auto 0;
+    z-index: 1;
+    min-width: 13rem;
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: var(--background);
+  }
+  #company-options {
+    max-height: min(16rem, 45vh);
+    overflow-y: auto;
+  }
+  #company-options :global(label) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2rem;
+    padding-inline: 0.375rem;
+    cursor: pointer;
+  }
+  #company-options :global(input) { accent-color: var(--accent); }
+  #company-clear { margin-block-start: 0.375rem; }
+  button { cursor: pointer; }
+  button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+  button:hover:not([aria-disabled="true"]) { color: var(--accent); }
+  #catalog-status {
+    flex: 0 0 100%;
+    min-height: 1.4rem;
+    margin: 0;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
     text-align: end;
   }
-  #table-controls[hidden] { display: none; }
-  @media (min-width: 55rem) {
-    :global(main):has(.explorer), :global(body):has(.explorer) :global(footer) {
-      width: min(72rem, calc(100% - 3rem));
-    }
-    .explorer:not([hidden]) {
-      display: grid;
-      grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr);
-      gap: 2rem;
-    }
-    .fund-results { max-height: 32rem; }
+  .table-scroll {
+    overflow-x: auto;
+    border-block-start: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    min-width: 46rem;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: start;
+    font-size: 0.9375rem;
+  }
+  .column-nav { width: 10.5rem; }
+  .column-fee { width: 8.5rem; }
+  .column-latest_date { width: 11rem; }
+  .column-isin { width: 9.5rem; }
+  th {
+    padding: 0;
+    background: color-mix(in srgb, var(--accent) 7%, var(--background));
+    border-block-end: 1px solid var(--border);
+    text-align: start;
+  }
+  th button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.625rem 1.25rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 0.875rem;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  th button:focus-visible, .table-scroll:focus-visible { outline-offset: -2px; }
+  th[aria-sort] button { color: var(--accent); }
+  .sort-indicator::after { content: "↕"; }
+  th[aria-sort="ascending"] .sort-indicator::after { content: "↑"; }
+  th[aria-sort="descending"] .sort-indicator::after { content: "↓"; }
+  tbody { font-size: 0.875rem; }
+  tbody :global(tr + tr) { border-block-start: 1px solid var(--border); }
+  tbody :global(tr:hover), tbody :global(tr:focus-within) {
+    background: color-mix(in srgb, var(--accent) 5%, var(--background));
+  }
+  tbody :global(td) {
+    padding: 0.5rem 1.25rem;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  tbody :global(th) {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: start;
+  }
+  tbody :global(a) {
+    display: block;
+    padding: 0.5rem 1.25rem;
+    font-weight: 650;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  tbody :global(a:hover) { text-decoration: underline; }
+  tbody :global(a:focus-visible) { outline-offset: -2px; }
+  [data-sort="nav"], [data-sort="fee"] { justify-content: flex-end; }
+  tbody :global(td.numeric) { text-align: end; }
+  .pagination:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    border-block-start: 1px solid var(--border);
+    font-size: 0.875rem;
+  }
+  #catalog-range { margin: 0 auto 0 0; }
+  @media (width <= 760px) {
+    .search-control { flex-basis: 100%; }
+    th button, tbody :global(td), tbody :global(a) { padding-inline: 0.75rem; }
   }
 </style>

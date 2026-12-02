@@ -63,6 +63,10 @@ test("the Worker redirects the homepage according to the browser's language pref
     ["/sv/", "sv", "/sv/fonder/", "/en/"],
     ["/en/funds/", "en", "/sv/fonder/", "/sv/fonder/"],
     ["/sv/fonder/", "sv", "/en/funds/", "/en/funds/"],
+    ["/en/funds/detail/", "en", "/en/funds/", "/sv/fonder/detail/"],
+    ["/sv/fonder/detail/", "sv", "/sv/fonder/", "/en/funds/detail/"],
+    ["/en/api/", "en", "/v1/funds.json", "/sv/api/"],
+    ["/sv/api/", "sv", "/v1/funds.json", "/en/api/"],
   ];
   for (const [path, lang, link, alternate] of pages) {
     const response = await runtime.dispatchFetch(base + path, { redirect: "manual" });
