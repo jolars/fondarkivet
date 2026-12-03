@@ -72,11 +72,15 @@ class Collection:
     failures: dict[str, str]
 
 
-def fetch_with_retry[T](fetch: Callable[[], T]) -> T:
+def fetch_with_retry[T](
+    fetch: Callable[[], T], *, retry_missing_fields: bool = False
+) -> T:
     for attempt in range(1, 4):
         try:
             return fetch()
-        except (OSError, HTTPException) as error:
+        except (OSError, HTTPException, KeyError) as error:
+            if isinstance(error, KeyError) and not retry_missing_fields:
+                raise
             if (
                 isinstance(error, HTTPError)
                 and error.code not in (408, 429)
@@ -122,9 +126,10 @@ def _fetch_provider(
             if shared is not None:
                 quote = parse_quote(data, fund)
             else:
-                quote = fetch_with_retry(partial(fetch_provider_quotes, [fund]))[
-                    fund.isin
-                ]
+                quote = fetch_with_retry(
+                    partial(fetch_provider_quotes, [fund]),
+                    retry_missing_fields=provider == "seb",
+                )[fund.isin]
         except SOURCE_ERRORS as error:
             LOG.warning("%s NAV for %s: %s", provider, fund.isin, error)
             failures[fund.isin] = provider

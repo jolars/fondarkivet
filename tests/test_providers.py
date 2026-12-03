@@ -345,6 +345,36 @@ class ProviderTest(unittest.TestCase):
             with self.assertRaises(KeyError):
                 seb.fetch_quotes([fund])
 
+    def test_seb_collection_retries_an_incomplete_response(self):
+        fund = Fund("SE0000775298", "SEB Sverigefond")
+        incomplete = {"isin": fund.isin, "currency": "SEK"}
+        complete = {
+            **incomplete,
+            "issuer": {"companyName": "SEB Funds AB"},
+            "price": {
+                "lastUpdated": "2026-01-02T00:00:00.000Z",
+                "nav": 58.5603,
+                "currency": "SEK",
+            },
+        }
+        with (
+            patch.object(collector, "registry", return_value={"seb": [fund]}),
+            patch.object(
+                seb,
+                "open_url",
+                side_effect=[
+                    BytesIO(json.dumps(payload).encode())
+                    for payload in (incomplete, complete)
+                ],
+            ) as fetch,
+            patch.object(collector, "sleep") as pause,
+        ):
+            result = collector.fetch_quotes()
+        self.assertEqual(fetch.call_count, 2)
+        pause.assert_called_once_with(2)
+        self.assertEqual(result.failures, {})
+        self.assertEqual(result.quotes[fund.isin][1]["date"], "2026-01-02")
+
     def test_skandia_requires_a_dated_sek_nav_for_the_registered_class(self):
         fund = Fund("SE0000810855", "Skandia Idéer För Livet")
         html = b"""
