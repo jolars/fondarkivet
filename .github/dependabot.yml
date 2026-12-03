@@ -6,12 +6,18 @@ updates:
       interval: weekly
     groups:
       github-actions:
-        patterns: ['*']
+        patterns: ["*"]
   - package-ecosystem: uv
     directory: /
     schedule:
       interval: weekly
+    groups:
+      uv:
+        patterns: ["*"]
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
+    groups:
+      npm:
+        patterns: ["*"]
