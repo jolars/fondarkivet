@@ -16,6 +16,6 @@
     "d3-dsv": "3.0.2",
     "d3-scale": "4.0.3",
     "miniflare": "5.20261123.1-beta",
-    "wrangler": "4.168.0"
+    "wrangler": "4.169.1"
   }
 }
