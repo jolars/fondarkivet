@@ -8,9 +8,7 @@ interface Props {
 const { lang } = Astro.props;
 const swedish = lang === "sv";
 const copy = swedish ? {
-  heading: "Historiska fondkurser",
-  description: "Ett öppet arkiv över fonders andelskurser i svenska kronor.",
-  introduction: "Utforska andelskurser i svenska kronor. Det öppna arkivet uppdateras varje natt och sparar kurser per värderingsdatum.",
+  description: "Ett öppet arkiv med fondkurser i svenska kronor, avgifter och utdelningar.",
   browse: "Utforska fonder",
   source: "Källkod på GitHub",
   features: [
@@ -19,9 +17,7 @@ const copy = swedish ? {
     { title: "Använd öppna data", description: "Hämta fondkatalogen som JSON och andelskurserna som CSV utan API-nyckel." },
   ],
 } : {
-  heading: "Historical fund prices",
-  description: "A public archive of fund net asset values in Swedish kronor.",
-  introduction: "Explore fund net asset values (NAVs) in Swedish kronor. The public archive updates nightly and records quotes by valuation date.",
+  description: "An open archive of fund prices in SEK, fees, and distributions.",
   browse: "Explore funds",
   source: "Source on GitHub",
   features: [
@@ -34,8 +30,8 @@ const copy = swedish ? {
 <Layout lang={lang} title="Fondarkivet" description={copy.description} alternate={swedish ? "/en/" : "/sv/"} wide>
   <div class="hero">
     <div>
-      <h1>{copy.heading}</h1>
-      <p>{copy.introduction}</p>
+      <h1>Fondarkivet</h1>
+      <p>{copy.description}</p>
       <div class="hero-actions">
         <a class="primary" href={swedish ? "/sv/fonder/" : "/en/funds/"}>{copy.browse}</a>
         <a href={`/${lang}/api/`}>API</a>
@@ -136,12 +132,21 @@ const copy = swedish ? {
       max-width: min(76rem, calc(100% - 2 * var(--page-gutter)));
     }
   }
-  @media (max-width: 47rem) {
+  @media (width <= 47rem) {
     .hero {
       grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      text-align: center;
     }
     .hero-artwork {
+      grid-row: 1;
       width: min(60%, 14rem);
+    }
+    .hero p {
+      margin-inline: auto;
+    }
+    .hero-actions {
+      justify-content: center;
     }
   }
 </style>
