@@ -379,6 +379,68 @@ class R2ArchiveTest(unittest.TestCase):
 
             self.assertIn(f"Failed: {ISIN} (issuer)", summary_path.read_text())
 
+    def test_partial_collection_warns_when_archived_navs_cover_misses(self):
+        day = datetime(2026, 12, 4, 4, tzinfo=UTC)
+        new_isin = "NO0013741975"
+        previous = row(OTHER, "2026-11-26")
+        self.publish((OTHER, previous))
+        funds = {isin: Fund(isin, FUND["name"]) for isin in (ISIN, OTHER)}
+        quotes = {ISIN: (FUND["name"], row(ISIN, "2026-12-03"))}
+        command = ["collect", "--warn-stale", "--warn-partial"]
+        with tempfile.TemporaryDirectory() as directory:
+            summary_path = Path(directory) / "summary.md"
+            env = {
+                "CLOUDFLARE_ACCOUNT_ID": "test",
+                "R2_ACCESS_KEY_ID": "test",
+                "R2_SECRET_ACCESS_KEY": "test",
+                "GITHUB_STEP_SUMMARY": str(summary_path),
+            }
+            output = StringIO()
+            with (
+                patch.dict(os.environ, env),
+                patch("fondarkivet.r2.boto3.client"),
+                patch("fondarkivet.r2.Store", return_value=self.store),
+                patch("fondarkivet.r2.fetch_quotes") as fetch,
+                redirect_stdout(output),
+            ):
+                fetch.return_value = Collection(day, funds, quotes, {OTHER: "dnb"})
+                main(command)
+                self.assertEqual(self.entry(OTHER)["latest"], previous)
+                self.assertEqual(self.entry()["latest"], quotes[ISIN][1])
+                status = json.loads(
+                    self.store.require(self.release().manifest["nav_status"])
+                )
+                missed = next(
+                    row for row in status["share_classes"] if row["isin"] == OTHER
+                )
+                self.assertEqual(missed["last_attempt"], "failed")
+                self.assertTrue(missed["stale"])
+                self.assertIn(
+                    f"::warning title=Missed NAVs::Failed: {OTHER} (dnb)",
+                    output.getvalue(),
+                )
+
+                fetch.return_value = Collection(
+                    day + timedelta(days=1), funds, quotes, {OTHER: "dnb"}, {"dnb"}
+                )
+                with self.assertRaises(SystemExit) as outage:
+                    main(command)
+                self.assertEqual(outage.exception.code, 1)
+
+                fetch.return_value = Collection(
+                    day + timedelta(days=2),
+                    funds | {new_isin: Fund(new_isin, FUND["name"])},
+                    quotes,
+                    {new_isin: "dnb"},
+                )
+                with self.assertRaises(SystemExit) as missing:
+                    main(command)
+                self.assertEqual(missing.exception.code, 1)
+
+            summary = summary_path.read_text()
+            self.assertIn("Providers with no NAVs collected: dnb", summary)
+            self.assertIn(f"Missing archived NAVs: {new_isin}", summary)
+
     def test_invalid_import_does_not_publish(self):
         self.publish((ISIN, row(ISIN, "2026-11-25")))
         key = self.release().key

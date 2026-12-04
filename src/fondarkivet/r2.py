@@ -536,6 +536,11 @@ def main(argv: Sequence[str] | None = None) -> None:
         action="store_true",
         help="warn about stale valuations without failing collection",
     )
+    collect_parser.add_argument(
+        "--warn-partial",
+        action="store_true",
+        help="warn about missed share classes with archived NAVs when every provider returns quotes",
+    )
     commands.add_parser("collect-fund-data")
     commands.add_parser("prune")
     commands.add_parser("status")
@@ -624,13 +629,39 @@ def main(argv: Sequence[str] | None = None) -> None:
             ]
             failed_detail = f"Failed: {', '.join(failed) or 'none'}"
             stale_detail = f"Stale: {', '.join(stale) or 'none'}"
-            LOG.info(failed_detail)
+            available = {
+                row["isin"]
+                for row in status["share_classes"]
+                if row["latest_date"] is not None
+            }
+            missing = collection.failures.keys() - available
+            failure_details = []
+            if collection.failed_providers:
+                providers = ", ".join(sorted(collection.failed_providers))
+                failure_details.append(f"Providers with no NAVs collected: {providers}")
+            if missing:
+                failure_details.append(
+                    f"Missing archived NAVs: {', '.join(sorted(missing))}"
+                )
+            warn_partial = (
+                args.warn_partial
+                and bool(collection.failures)
+                and bool(collection.quotes)
+                and not failure_details
+            )
+            LOG.log(logging.WARNING if warn_partial else logging.INFO, failed_detail)
             LOG.log(logging.WARNING if stale else logging.INFO, stale_detail)
+            for detail in failure_details:
+                LOG.error(detail)
             if path := os.getenv("GITHUB_STEP_SUMMARY"):
-                details = (summary, failed_detail, stale_detail)
+                details = (summary, failed_detail, stale_detail, *failure_details)
                 with Path(path).open("a", encoding="utf-8") as handle:
                     handle.write("\n".join(f"- {line}" for line in details) + "\n")
                 if stale and args.warn_stale:
                     print(f"::warning title=Stale NAVs::{stale_detail}")
-            if collection.failures or (stale and not args.warn_stale):
+                if warn_partial:
+                    print(f"::warning title=Missed NAVs::{failed_detail}")
+            if (collection.failures and not warn_partial) or (
+                stale and not args.warn_stale
+            ):
                 parser.exit(1)

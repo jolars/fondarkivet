@@ -182,6 +182,7 @@ class ProviderTest(unittest.TestCase):
         spiltan_fund = Fund("SE0000000002", "Spiltan", slug="valid")
         timed_out = Fund("SE0000000003", "Unavailable", slug="unavailable")
         quoted = Fund("SE0000000004", "PLUS", slug="valid")
+        unavailable = Fund("SE0000000005", "AMF")
         html = b"""
         <expandable-content><a href="/fonder/valid">Spiltan</a>
           <span class="fund-table-cell-label">NAV-kurs</span><span>101,25 kr</span>
@@ -196,8 +197,10 @@ class ProviderTest(unittest.TestCase):
                 return_value={
                     "spiltan": [missing, spiltan_fund],
                     "plus": [timed_out, quoted],
+                    "amf": [unavailable],
                 },
             ),
+            patch.dict(collector.PROVIDERS, {"amf": (lambda _: {}, {})}),
             patch.object(spiltan, "open_url", return_value=BytesIO(html)) as fetch_page,
             patch.object(
                 plus,
@@ -212,8 +215,10 @@ class ProviderTest(unittest.TestCase):
         self.assertEqual(fetch_fund.call_count, 4)
         self.assertEqual(pause.call_count, 2)
         self.assertEqual(
-            result.failures, {missing.isin: "spiltan", timed_out.isin: "plus"}
+            result.failures,
+            {missing.isin: "spiltan", timed_out.isin: "plus", unavailable.isin: "amf"},
         )
+        self.assertEqual(result.failed_providers, {"amf"})
         self.assertEqual(result.quotes[quoted.isin], quote)
         self.assertEqual(result.quotes[spiltan_fund.isin][1]["nav"], "101.25")
 

@@ -3,7 +3,7 @@
 import logging
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from decimal import InvalidOperation
 from functools import partial
@@ -70,6 +70,7 @@ class Collection:
     funds: dict[str, Fund]
     quotes: dict[str, Quote]
     failures: dict[str, str]
+    failed_providers: set[str] = field(default_factory=set)
 
 
 def fetch_with_retry[T](
@@ -143,15 +144,20 @@ def fetch_quotes() -> Collection:
     funds = registry()
     quotes = {}
     failures = {}
+    failed_providers = set()
     with ThreadPoolExecutor(max_workers=MAX_PROVIDER_WORKERS) as executor:
-        for provider_quotes, provider_failures in executor.map(
-            _fetch_provider, funds, funds.values()
+        results = executor.map(_fetch_provider, funds, funds.values())
+        for provider, (provider_quotes, provider_failures) in zip(
+            funds, results, strict=True
         ):
             quotes.update(provider_quotes)
             failures.update(provider_failures)
+            if provider_failures and not provider_quotes:
+                failed_providers.add(provider)
     return Collection(
         attempted_at,
         {fund.isin: fund for group in funds.values() for fund in group},
         quotes,
         failures,
+        failed_providers,
     )
