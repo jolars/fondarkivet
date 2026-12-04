@@ -8,7 +8,7 @@ interface Props {
 const { lang } = Astro.props;
 const swedish = lang === "sv";
 const copy = swedish ? {
-  description: "Ett öppet arkiv med fondkurser i svenska kronor, avgifter och utdelningar.",
+  description: "Ett öppet arkiv över svenska fonder.",
   browse: "Utforska fonder",
   source: "Källkod på GitHub",
   features: [
@@ -17,7 +17,7 @@ const copy = swedish ? {
     { title: "Använd öppna data", description: "Hämta fondkatalogen som JSON och andelskurserna som CSV utan API-nyckel." },
   ],
 } : {
-  description: "An open archive of fund prices in SEK, fees, and distributions.",
+  description: "An open archive of Swedish mutual funds.",
   browse: "Explore funds",
   source: "Source on GitHub",
   features: [
