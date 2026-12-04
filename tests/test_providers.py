@@ -235,6 +235,31 @@ class ProviderTest(unittest.TestCase):
             collector.fetch_with_retry(fetch)
         pause.assert_not_called()
 
+    def test_second_pass_retries_only_missed_share_classes(self):
+        quoted = Fund("SE0000000001", "Quoted")
+        missed = Fund("SE0000000002", "Missed")
+        first_quote = (quoted.name, {"nav": "10"})
+        second_quote = (missed.name, {"nav": "20"})
+        with (
+            patch.object(collector, "registry", return_value={"amf": [quoted, missed]}),
+            patch.object(
+                collector,
+                "_fetch_provider",
+                side_effect=[
+                    ({quoted.isin: first_quote}, {missed.isin: "amf"}),
+                    ({missed.isin: second_quote}, {}),
+                ],
+            ) as fetch,
+            patch.object(collector, "sleep") as pause,
+        ):
+            result = collector.fetch_quotes(retry_misses=True)
+        pause.assert_called_once_with(collector.MISSED_NAV_RETRY_DELAY)
+        fetch.assert_called_with("amf", [missed])
+        self.assertEqual(
+            result.quotes, {quoted.isin: first_quote, missed.isin: second_quote}
+        )
+        self.assertEqual(result.failures, {})
+
     def test_dnb_collects_share_classes_from_one_swedish_fund_list(self):
         fund = Fund("NO0010827819", "DNB Teknologi S SEK")
         other_currency = Fund("NO0010337678", "DNB Teknologi A")

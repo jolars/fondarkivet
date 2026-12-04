@@ -40,6 +40,19 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      - name: Recover missed NAVs from Pensionsmyndigheten
+        if: ${{ !cancelled() && env.PUBLISH_NAV == 'true' }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          HISTORICAL_RECOVERY: ${{ github.event.schedule == '47 4 * * 0' }}
+        run: |
+          if [[ "$HISTORICAL_RECOVERY" == true ]]; then
+            uv run --locked --no-dev fondarkivet-r2 recover-navs --historical
+          else
+            uv run --locked --no-dev fondarkivet-r2 recover-navs
+          fi
       - name: Check fund data without publishing
         if: ${{ !cancelled() && env.PUBLISH_NAV != 'true' && github.event.schedule != '47 4 * * 0' }}
         run: uv run --locked --no-dev fondarkivet-fund-data archive site

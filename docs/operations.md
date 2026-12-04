@@ -80,9 +80,16 @@ Production keeps the archive in a private Cloudflare R2 bucket. Set up
    current observations.
 
 **Refresh NAVs** runs at 03:17 UTC each night. It updates the affected NAV
-histories and refreshes fund data in a separate step. It also prunes
-unreferenced objects weekly. **Deploy Worker** runs when the Worker or its
-deployment configuration changes.
+histories, retries missed quotes once, and refreshes fund data in a separate
+step. It checks Pensionsmyndigheten's daily prices for unresolved NAVs and
+checks the historical workbooks during weekly maintenance. Recovery adds
+verified missing observations and preserves existing quotes. The workflow keeps
+unresolved cases in the archive and includes them in backups.
+
+Run `uv run --locked fondarkivet-r2 status --recovery` to see open cases.
+
+The weekly run also prunes unreferenced objects. **Deploy Worker** runs when the
+Worker or its deployment configuration changes.
 
 To publish a prepared backfill, run
 `uv run --locked fondarkivet-r2 import archive --fill-missing`. Existing R2

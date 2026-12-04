@@ -34,6 +34,7 @@ from .quotes import Quote
 REGISTRY = Path(__file__).with_name("fund_registry.json")
 LOG = logging.getLogger(__name__)
 MAX_PROVIDER_WORKERS = 4
+MISSED_NAV_RETRY_DELAY = 60
 SOURCE_ERRORS = (
     OSError,
     HTTPException,
@@ -139,17 +140,33 @@ def _fetch_provider(
     return quotes, failures
 
 
-def fetch_quotes() -> Collection:
+def fetch_quotes(*, retry_misses: bool = False) -> Collection:
     attempted_at = datetime.now(UTC)
     funds = registry()
     quotes = {}
     failures = {}
     failed_providers = set()
     with ThreadPoolExecutor(max_workers=MAX_PROVIDER_WORKERS) as executor:
-        results = executor.map(_fetch_provider, funds, funds.values())
-        for provider, (provider_quotes, provider_failures) in zip(
-            funds, results, strict=True
-        ):
+        results = dict(
+            zip(
+                funds, executor.map(_fetch_provider, funds, funds.values()), strict=True
+            )
+        )
+        misses = {
+            provider: [fund for fund in funds[provider] if fund.isin in failed]
+            for provider, (_, failed) in results.items()
+            if failed
+        }
+        if retry_misses and misses:
+            LOG.info("Retrying %d missed NAVs", sum(map(len, misses.values())))
+            sleep(MISSED_NAV_RETRY_DELAY)
+            retried = executor.map(_fetch_provider, misses, misses.values())
+            for provider, (recovered, still_failed) in zip(
+                misses, retried, strict=True
+            ):
+                initial_quotes, _ = results[provider]
+                results[provider] = (initial_quotes | recovered, still_failed)
+        for provider, (provider_quotes, provider_failures) in results.items():
             quotes.update(provider_quotes)
             failures.update(provider_failures)
             if provider_failures and not provider_quotes:

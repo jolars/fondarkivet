@@ -6,7 +6,7 @@ from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
 
-from fondarkivet import fund_sources, ppm
+from fondarkivet import fund_sources, ppm, ppm_backfill
 from fondarkivet.fund_data import event_record, merge_history, observation, snapshot
 from fondarkivet.fund_data_cli import build
 from fondarkivet.fund_sources import _amf_values, _load_curated, _spiltan_values
@@ -33,8 +33,38 @@ class FundDataTest(unittest.TestCase):
             "123679\t2005-01-06\t1\t1\t100,6\t100,6\n"
         )
         with patch.object(ppm, "download", return_value=source.encode("latin-1")):
-            prices = ppm.historical_prices(f"{SOURCE}/prices.txt", {"123679"})
+            prices, rejected = ppm.historical_series(f"{SOURCE}/prices.txt", {"123679"})
         self.assertEqual(prices, {("123679", "2005-01-03"): Decimal("100.5")})
+        self.assertEqual(rejected, {("123679", f"2005-01-0{day}") for day in (4, 5, 6)})
+
+    def test_local_backfill_does_not_confirm_ppm_prices_with_ppm_daily_rows(self):
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            patch.object(ppm, "files", return_value=(SOURCE, {2025: SOURCE})),
+            patch.object(
+                ppm,
+                "fund_list",
+                return_value=[
+                    {"fund_number": "123679", "isin": ISIN, "currency": "SEK"}
+                ],
+            ),
+            patch.object(
+                ppm,
+                "historical_prices",
+                return_value={
+                    ("123679", "2025-01-03"): Decimal(99),
+                    ("123679", "2025-01-04"): Decimal(100),
+                },
+            ),
+            patch.object(ppm, "daily_prices", return_value={}),
+        ):
+            archive = Path(directory)
+            (archive / f"{ISIN}.csv").write_text(
+                "isin,date,nav,currency,source_url\n"
+                f"{ISIN},2025-01-04,100,SEK,{ppm.DAILY_PRICES}\n"
+                f"{ISIN},2025-01-05,101,SEK,{SOURCE}\n"
+            )
+            self.assertEqual(ppm_backfill.collect(archive, {2025}), {})
 
     def test_ppm_only_history_preserves_listings_and_fee_observations(self):
         listing = {

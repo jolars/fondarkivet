@@ -42,7 +42,7 @@ def collect(archive: Path, years: set[int]) -> dict[str, dict[str, dict[str, str
                     row["date"]: Decimal(row["nav"])
                     for row in csv.DictReader(handle)
                     if row["currency"] == "SEK"
-                    and not row["source_url"].startswith(f"{ppm.ORIGIN}/")
+                    and not ppm.is_price_source(row["source_url"])
                 }
     mapping = {number: isin for number, isin in mapping.items() if issuer.get(isin)}
     if not mapping:
@@ -57,8 +57,6 @@ def collect(archive: Path, years: set[int]) -> dict[str, dict[str, dict[str, str
                 excluded.add(key)
             prices[key] = price, url
 
-    matched = set()
-    conflicted = set()
     evidence = [
         (key, price) for key, (price, _) in prices.items() if key not in excluded
     ]
@@ -68,10 +66,7 @@ def collect(archive: Path, years: set[int]) -> dict[str, dict[str, dict[str, str
         LOG.warning(
             "Could not check quotes against the daily PPM price list: %s", error
         )
-    for (number, day), price in evidence:
-        isin = mapping.get(number)
-        if isin is not None and day in issuer[isin]:
-            (matched if issuer[isin][day] == price else conflicted).add(number)
+    corroborated = ppm.corroborated_numbers(mapping, evidence, issuer)
 
     latest = {isin: max(days) for isin, days in issuer.items() if days}
     result = defaultdict(dict)
@@ -81,8 +76,7 @@ def collect(archive: Path, years: set[int]) -> dict[str, dict[str, dict[str, str
         isin = mapping[number]
         if (
             key in excluded
-            or number not in matched
-            or number in conflicted
+            or number not in corroborated
             or day in issuer[isin]
             or day >= latest[isin]
         ):

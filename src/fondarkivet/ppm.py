@@ -9,10 +9,13 @@ from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from io import BytesIO, StringIO
 from urllib.parse import quote, unquote, urljoin
+from xml.etree.ElementTree import ParseError
+from zipfile import BadZipFile
 
 import xlrd
 from bs4 import BeautifulSoup
 from openpyxl import load_workbook
+from openpyxl.utils.exceptions import InvalidFileException
 
 from .fund_data import decimal_string
 from .providers.http import open_url
@@ -21,6 +24,7 @@ from .quotes import ISIN
 ORIGIN = "https://www.pensionsmyndigheten.se"
 STATISTICS = f"{ORIGIN}/statistik-och-rapporter/statistik/statistik-for-premiepension"
 DAILY_PRICES = "https://static.pensionsmyndigheten.se/fond/kurser.csv"
+WORKBOOK_ERRORS = (BadZipFile, InvalidFileException, ParseError, xlrd.XLRDError)
 
 
 def download(url: str) -> bytes:
@@ -168,6 +172,13 @@ def _column_name(value: object) -> str:
 
 
 def historical_prices(url: str, numbers: set[str]) -> dict[tuple[str, str], Decimal]:
+    prices, _ = historical_series(url, numbers)
+    return prices
+
+
+def historical_series(
+    url: str, numbers: set[str]
+) -> tuple[dict[tuple[str, str], Decimal], set[tuple[str, str]]]:
     prices = {}
     ambiguous = set()
     found_header = False
@@ -208,25 +219,40 @@ def historical_prices(url: str, numbers: set[str]) -> dict[tuple[str, str], Deci
                     valuation = xlrd.xldate_as_datetime(raw_day, datemode).date()
                 else:
                     valuation = date.fromisoformat(str(raw_day).strip())
+            except (InvalidOperation, ValueError):
+                continue
+            key = fund_number, valuation.isoformat()
+            try:
                 buy_price, sell_price, buy_rate, sell_rate = (
                     Decimal(str(row[i]).strip().replace(",", "."))
                     for i in (buy, sell, buy_fx, sell_fx)
                 )
             except (InvalidOperation, ValueError):
+                ambiguous.add(key)
                 continue
-            key = fund_number, valuation.isoformat()
             if (
-                buy_rate != 1
+                not buy_price.is_finite()
+                or not sell_price.is_finite()
+                or not buy_rate.is_finite()
+                or not sell_rate.is_finite()
+                or buy_price <= 0
+                or buy_rate != 1
                 or sell_rate != 1
                 or buy_price != sell_price
                 or (key in prices and prices[key] != buy_price)
             ):
                 ambiguous.add(key)
-            elif buy_price > 0:
+            else:
                 prices[key] = buy_price
     if not found_header:
         raise ValueError(f"No fund price table found in {url}")
-    return {key: value for key, value in prices.items() if key not in ambiguous}
+    return {
+        key: value for key, value in prices.items() if key not in ambiguous
+    }, ambiguous
+
+
+def is_price_source(url: str) -> bool:
+    return url == DAILY_PRICES or url.startswith(f"{ORIGIN}/")
 
 
 def native_sek_mapping(records: list[dict], tracked: set[str]) -> dict[str, str]:
@@ -240,3 +266,17 @@ def native_sek_mapping(records: list[dict], tracked: set[str]) -> dict[str, str]
         for isin, currency in matches
         if isin in tracked and currency == "SEK"
     }
+
+
+def corroborated_numbers(
+    mapping: dict[str, str],
+    prices: Iterable[tuple[tuple[str, str], Decimal]],
+    issuer: dict[str, dict[str, Decimal]],
+) -> set[str]:
+    matched = set()
+    conflicted = set()
+    for (number, day), price in prices:
+        isin = mapping.get(number)
+        if isin is not None and day in issuer.get(isin, {}):
+            (matched if issuer[isin][day] == price else conflicted).add(number)
+    return matched - conflicted

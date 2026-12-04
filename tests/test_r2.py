@@ -4,15 +4,18 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 from io import BytesIO, StringIO
 from pathlib import Path
 from unittest.mock import Mock, patch
+from zipfile import BadZipFile
 
 import boto3
 from botocore.exceptions import ClientError
 from botocore.response import StreamingBody
 from botocore.stub import Stubber
 
+from fondarkivet import nav_recovery, ppm
 from fondarkivet.backup import backup, checksum, restore, restore_bundle, write_bundle
 from fondarkivet.collector import Collection
 from fondarkivet.fund_data import observation
@@ -457,6 +460,246 @@ class R2ArchiveTest(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError, message):
                         publish(self.store, lambda: import_batches(archive))
                     self.assertEqual(self.release().key, key)
+
+    def test_nav_recovery_survives_repeat_quotes_and_backfills_from_ppm(self):
+        day = datetime(2026, 9, 21, 4, tzinfo=UTC)
+        first = row(ISIN, "2026-09-18")
+        latest = row(ISIN, "2026-09-23", "102.50")
+        funds = {ISIN: Fund(ISIN, FUND["name"])}
+        number = "123456"
+        workbook = f"{ppm.ORIGIN}/2026.xlsx"
+
+        def collect(days_later, quote=None):
+            batch = [(ISIN, FUND, {quote["date"]: quote})] if quote else []
+            collection = Collection(
+                day + timedelta(days=days_later),
+                funds,
+                {ISIN: (FUND["name"], quote)} if quote else {},
+                {} if quote else {ISIN: "issuer"},
+            )
+            publish(self.store, lambda: batch, collection=collection)
+
+        def pending():
+            return json.loads(
+                self.store.require(self.release().manifest["nav_recovery"])
+            )
+
+        collect(0, first)
+        collect(1)
+        collect(2, first)
+        self.assertIsNone(pending()[0]["before"])
+        collect(3, latest)
+        self.assertEqual(pending()[0]["before"], latest["date"])
+        key = self.release().manifest["nav_recovery"]
+        self.assertIn(
+            key, release_objects(self.store.require(ACTIVE), self.store.require)
+        )
+        target = MemoryStore()
+        bundle = BytesIO()
+        write_bundle(self.store, bundle, self.store.require(ACTIVE))
+        bundle.seek(0)
+        restore_bundle(target, bundle)
+        self.assertEqual(target.require(key), self.store.require(key))
+
+        with (
+            patch.object(ppm, "files", return_value=(SOURCE, {2026: workbook})),
+            patch.object(
+                ppm,
+                "fund_list",
+                return_value=[{"fund_number": number, "isin": ISIN, "currency": "SEK"}],
+            ),
+            patch.object(ppm, "daily_prices") as daily,
+            patch.object(ppm, "historical_series") as historical,
+        ):
+            daily.return_value = {(number, "2026-09-21"): Decimal("101.75")}
+            publish(self.store, lambda: (), fill_missing=True, recovery="daily")
+            unmatched = json.loads(self.store.require(self.entry()["history"]))
+            self.assertNotIn(
+                "2026-09-21", read_rows(self.store.require(unmatched["2026"]))
+            )
+            daily.return_value = {(number, latest["date"]): Decimal(latest["nav"])}
+            publish(self.store, lambda: (), fill_missing=True, recovery="daily")
+            self.assertIsNotNone(pending()[0]["last_checked_at"])
+
+            historical_prices = {
+                (number, first["date"]): Decimal(first["nav"]),
+                (number, "2026-09-21"): Decimal("101.75"),
+                (number, "2026-09-22"): Decimal("101.88"),
+                (number, latest["date"]): Decimal(latest["nav"]),
+            }
+            historical.return_value = historical_prices, {(number, "2026-09-20")}
+            publish(self.store, lambda: (), fill_missing=True, recovery="historical")
+            self.assertEqual(len(pending()), 1)
+
+            historical.return_value = historical_prices, set()
+            publish(self.store, lambda: (), fill_missing=True, recovery="historical")
+            self.assertEqual(pending(), [])
+            release_key = self.release().key
+            publish(self.store, lambda: (), fill_missing=True, recovery="historical")
+            self.assertEqual(self.release().key, release_key)
+
+        chunks = json.loads(self.store.require(self.entry()["history"]))
+        rows = read_rows(self.store.require(chunks["2026"]))
+        self.assertEqual(
+            list(rows), ["2026-09-18", "2026-09-21", "2026-09-22", "2026-09-23"]
+        )
+        self.assertEqual(rows["2026-09-21"]["source_url"], ppm.DAILY_PRICES)
+        self.assertEqual(rows["2026-09-22"]["source_url"], workbook)
+        self.assertEqual(self.entry()["latest"], latest)
+        manifest = self.release().manifest
+        self.assertEqual(
+            read_rows(self.store.require(manifest["latest"])), {latest["date"]: latest}
+        )
+        catalog = json.loads(self.store.require(manifest["catalog"]))
+        self.assertEqual(
+            [(fund["isin"], fund["latest_date"]) for fund in catalog],
+            [(ISIN, latest["date"])],
+        )
+
+    def test_skipped_refresh_creates_a_recovery_window_on_next_publication(self):
+        funds = {ISIN: Fund(ISIN, FUND["name"])}
+        for day in (18, 22):
+            quote = row(ISIN, f"2026-09-{day}")
+            collection = Collection(
+                datetime(2026, 9, day, 4, tzinfo=UTC),
+                funds,
+                {ISIN: (FUND["name"], quote)},
+                {},
+            )
+            publish(
+                self.store,
+                lambda quote=quote: [(ISIN, FUND, {quote["date"]: quote})],
+                collection=collection,
+            )
+        key = self.release().manifest["nav_recovery"]
+        [window] = json.loads(self.store.require(key))
+        self.assertEqual(
+            (window["after"], window["before"]), ("2026-09-18", "2026-09-22")
+        )
+
+    def test_workbook_cannot_corroborate_a_conflicting_daily_series(self):
+        number = "123456"
+        window = {"isin": ISIN, "after": "2026-09-18", "before": "2026-09-24"}
+        workbook = f"{ppm.ORIGIN}/2026.xlsx"
+        rows, _ = nav_recovery.observations(
+            [window],
+            {ISIN: FUND["name"]},
+            {number: ISIN},
+            {ISIN: {"2026-09-18": Decimal(100), "2026-09-24": Decimal(102)}},
+            {
+                (number, "2026-09-18"): (Decimal(99), ppm.DAILY_PRICES),
+                (number, "2026-09-21"): (Decimal(101), ppm.DAILY_PRICES),
+            },
+            {
+                (number, "2026-09-18"): (Decimal(100), workbook),
+                (number, "2026-09-22"): (Decimal(102), workbook),
+                (number, "2026-09-24"): (Decimal(102), workbook),
+            },
+            datetime(2026, 9, 25, tzinfo=UTC),
+            rejected=set(),
+            completed_years={2026},
+            archived_dates={},
+        )
+        self.assertEqual(set(rows[ISIN]), {"2026-09-22"})
+
+    def test_recovery_bounds_a_retired_share_class(self):
+        window = {"isin": ISIN, "after": "2026-09-18", "before": None}
+        collection = Collection(datetime(2026, 9, 23, 4, tzinfo=UTC), {}, {}, {})
+        [retired] = nav_recovery.track_misses(
+            [window],
+            {},
+            {"share_classes": [{"isin": ISIN, "tracking_status": "archived"}]},
+            collection,
+        )
+        self.assertEqual(retired["before"], "2026-09-23")
+        daily = {
+            ("123456", day): (Decimal(100), ppm.DAILY_PRICES)
+            for day in ("2026-09-18", "2026-09-22", "2026-09-24")
+        }
+        rows, _ = nav_recovery.observations(
+            [retired],
+            {ISIN: FUND["name"]},
+            {"123456": ISIN},
+            {ISIN: {"2026-09-18": Decimal(100)}},
+            daily,
+            {},
+            datetime(2026, 9, 25, tzinfo=UTC),
+            rejected=set(),
+            completed_years=set(),
+            archived_dates={},
+        )
+        self.assertEqual(set(rows[ISIN]), {"2026-09-22"})
+
+    def test_recovery_caches_a_first_nav_and_isolates_failed_workbooks(self):
+        number = "123456"
+        funds = {ISIN: Fund(ISIN, FUND["name"])}
+        self.publish((OTHER, row(OTHER, "2026-01-02")))
+        publish(
+            self.store,
+            lambda: (),
+            collection=Collection(
+                datetime(2026, 1, 4, 4, tzinfo=UTC),
+                funds,
+                {},
+                {ISIN: "issuer"},
+            ),
+        )
+        with (
+            patch.object(
+                ppm,
+                "files",
+                return_value=(SOURCE, {2025: "2025.xlsx", 2026: "2026.xlsx"}),
+            ),
+            patch.object(
+                ppm,
+                "fund_list",
+                return_value=[{"fund_number": number, "isin": ISIN, "currency": "SEK"}],
+            ),
+            patch.object(ppm, "daily_prices") as daily,
+            patch.object(ppm, "historical_series") as historical,
+        ):
+            daily.return_value = {(number, "2026-01-02"): Decimal(100)}
+            publish(self.store, lambda: (), fill_missing=True, recovery="daily")
+            latest = row(ISIN, "2026-01-05")
+            publish(
+                self.store,
+                lambda: [(ISIN, FUND, {latest["date"]: latest})],
+                collection=Collection(
+                    datetime(2026, 1, 6, 4, tzinfo=UTC),
+                    funds,
+                    {ISIN: (FUND["name"], latest)},
+                    {},
+                ),
+            )
+            daily.return_value = {(number, latest["date"]): Decimal(latest["nav"])}
+            publish(self.store, lambda: (), fill_missing=True, recovery="daily")
+            chunks = json.loads(self.store.require(self.entry()["history"]))
+            self.assertEqual(
+                read_rows(self.store.require(chunks["2026"]))["2026-01-02"][
+                    "source_url"
+                ],
+                ppm.DAILY_PRICES,
+            )
+
+            prices = {
+                (number, "2026-01-02"): Decimal(100),
+                (number, "2026-01-03"): Decimal(101),
+                (number, latest["date"]): Decimal(latest["nav"]),
+            }
+            historical.side_effect = [BadZipFile("corrupt workbook"), (prices, set())]
+            publish(self.store, lambda: (), fill_missing=True, recovery="historical")
+            chunks = json.loads(self.store.require(self.entry()["history"]))
+            self.assertIn("2026-01-03", read_rows(self.store.require(chunks["2026"])))
+            self.assertTrue(
+                json.loads(self.store.require(self.release().manifest["nav_recovery"]))
+            )
+
+            historical.side_effect = [({}, set()), (prices, set())]
+            publish(self.store, lambda: (), fill_missing=True, recovery="historical")
+            self.assertEqual(
+                json.loads(self.store.require(self.release().manifest["nav_recovery"])),
+                [],
+            )
 
     def test_backup_and_restore_round_trip_with_retry(self):
         self.publish((ISIN, row(ISIN, "2026-11-25")))

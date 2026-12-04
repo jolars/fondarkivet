@@ -14,6 +14,7 @@ from functools import partial
 from io import StringIO
 from itertools import batched
 from pathlib import Path
+from typing import Literal
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
@@ -21,7 +22,8 @@ import boto3
 from botocore.config import Config
 from botocore.exceptions import ClientError
 
-from .collector import Collection, fetch_quotes
+from . import nav_recovery, ppm
+from .collector import SOURCE_ERRORS, Collection, fetch_quotes
 from .fund_data import merge_history, snapshot, today
 from .fund_sources import collect as collect_fund_data
 from .output import FIELDS
@@ -318,12 +320,119 @@ def nav_status(release: Release, previous: dict, collection: Collection | None) 
     return {"attempted_at": attempted_at, "share_classes": classes}
 
 
+def warn_ppm(error: Exception, source: str) -> None:
+    LOG.warning("Could not check Pensionsmyndigheten NAVs from %s: %s", source, error)
+    if os.getenv("GITHUB_ACTIONS") == "true":
+        print(
+            "::warning title=NAV recovery::Could not check a Pensionsmyndigheten price source"
+        )
+
+
+def recover_ppm(
+    release: Release, pending: list[dict], *, historical: bool, checked_at: datetime
+) -> tuple[list[Batch], list[dict]]:
+    entries = {
+        window["isin"]: release.shards.get(window["isin"][-2:], {}).get(window["isin"])
+        for window in pending
+    }
+    entries = {isin: entry for isin, entry in entries.items() if entry is not None}
+    if not pending:
+        return [], pending
+
+    prices = {}
+    rejected = set()
+    completed_years = set()
+    try:
+        list_url, workbooks = ppm.files()
+        mapping = ppm.native_sek_mapping(
+            ppm.fund_list(list_url), {window["isin"] for window in pending}
+        )
+        if not mapping:
+            return [], pending
+        if historical:
+            eligible = set(mapping.values())
+            years = {
+                year
+                for year in workbooks
+                for window in pending
+                if window["isin"] in eligible
+                and int(window["after"][:4]) <= year
+                and (window["before"] is None or year <= int(window["before"][:4]))
+            }
+            for year in sorted(years):
+                url = workbooks[year]
+                try:
+                    accepted, ambiguous = ppm.historical_series(url, set(mapping))
+                except (*SOURCE_ERRORS, *ppm.WORKBOOK_ERRORS) as error:
+                    warn_ppm(error, url)
+                    continue
+                completed_years.add(year)
+                prices.update(
+                    (key, (price, url))
+                    for key, price in accepted.items()
+                    if key[1].startswith(str(year))
+                )
+                rejected.update(
+                    key for key in ambiguous if key[1].startswith(str(year))
+                )
+        else:
+            prices = {
+                key: (price, ppm.DAILY_PRICES)
+                for key, price in ppm.daily_prices().items()
+                if key[0] in mapping
+            }
+    except SOURCE_ERRORS as error:
+        warn_ppm(error, "the fund list or daily price feed")
+        return [], pending
+
+    if not historical:
+        pending = nav_recovery.remember_daily_prices(pending, mapping, prices)
+        daily = nav_recovery.cached_daily_prices(pending, mapping) | prices
+        prices = {}
+    else:
+        daily = nav_recovery.cached_daily_prices(pending, mapping)
+    if not daily and not prices:
+        return [], pending
+    years = {day[:4] for _, day in daily.keys() | prices.keys() | rejected}
+    issuer = {}
+    archived_dates = {}
+    for isin in sorted(set(mapping.values()) & entries.keys()):
+        chunks = json.loads(release.store.require(entries[isin]["history"]))
+        archived = {
+            day: row
+            for year in years & chunks.keys()
+            for day, row in read_rows(release.store.require(chunks[year])).items()
+        }
+        archived_dates[isin] = set(archived)
+        issuer[isin] = {
+            day: Decimal(row["nav"])
+            for day, row in archived.items()
+            if not ppm.is_price_source(row["source_url"])
+        }
+    rows, remaining = nav_recovery.observations(
+        pending,
+        {isin: entry["fund"]["name"] for isin, entry in entries.items()},
+        mapping,
+        issuer,
+        daily,
+        prices,
+        checked_at,
+        rejected=rejected,
+        completed_years=completed_years,
+        archived_dates=archived_dates,
+    )
+    return [
+        (isin, entries[isin]["fund"], values) for isin, values in rows.items()
+    ], remaining
+
+
 def publish(
     store: Store,
     batches: Callable[[], Iterable[Batch]],
     *,
     fill_missing: bool = False,
     collection: Collection | None = None,
+    recovery: Literal["daily", "historical"] | None = None,
 ) -> dict:
     recorded_at = datetime.now(UTC).isoformat()
     for attempt in range(3):
@@ -342,12 +451,27 @@ def publish(
         changed_funds = 0
         seen = set()
         try:
+            recovery_key = release.manifest.get("nav_recovery")
+            pending = (
+                json.loads(store.require(recovery_key))
+                if recovery_key and (collection is not None or recovery is not None)
+                else []
+            )
+            remaining = pending
+            incoming = batches()
+            if recovery is not None:
+                incoming, remaining = recover_ppm(
+                    release,
+                    pending,
+                    historical=recovery == "historical",
+                    checked_at=datetime.fromisoformat(recorded_at),
+                )
             update = partial(
                 release.update, fill_missing=fill_missing, recorded_at=recorded_at
             )
             with ThreadPoolExecutor(max_workers=PARALLELISM) as executor:
                 for group in batched(
-                    (batch for batch in batches() if batch[2]), PARALLELISM
+                    (batch for batch in incoming if batch[2]), PARALLELISM
                 ):
                     for isin, entry in executor.map(update, group):
                         if isin in seen:
@@ -374,9 +498,21 @@ def publish(
                 manifest = manifest | {
                     "nav_status": release.write("nav-status.json", json_bytes(current))
                 }
-            if changed_shards or current != previous:
+            if collection is not None:
+                remaining = nav_recovery.track_misses(
+                    pending, previous, current, collection
+                )
+            if remaining != pending:
+                manifest = manifest | {
+                    "nav_recovery": release.write(
+                        "nav-recovery.json", json_bytes(remaining)
+                    )
+                }
+            if changed_shards or current != previous or remaining != pending:
                 release.commit_manifest(manifest)
             LOG.info("Published %d changed share classes", changed_funds)
+            if recovery is not None:
+                LOG.info("%d unresolved NAV collection windows", len(remaining))
             return current
         except Conflict:
             if attempt == 2:
@@ -494,6 +630,8 @@ def release_objects(pointer: bytes, read: Callable[[str], bytes]) -> set[str]:
         add(root["latest"])
         if "nav_status" in root:
             add(root["nav_status"])
+        if "nav_recovery" in root:
+            add(root["nav_recovery"])
         if fund_data := root.get("fund_data"):
             add(fund_data["latest"])
             for history in fund_data["histories"].values():
@@ -542,8 +680,13 @@ def main(argv: Sequence[str] | None = None) -> None:
         help="warn about missed share classes with archived NAVs when every provider returns quotes",
     )
     commands.add_parser("collect-fund-data")
+    recovery_parser = commands.add_parser("recover-navs")
+    recovery_parser.add_argument("--historical", action="store_true")
     commands.add_parser("prune")
-    commands.add_parser("status")
+    status_parser = commands.add_parser("status")
+    status_parser.add_argument(
+        "--recovery", action="store_true", help="show unresolved NAV windows"
+    )
     import_parser = commands.add_parser("import")
     import_parser.add_argument("archive", type=Path)
     import_parser.add_argument(
@@ -572,8 +715,12 @@ def main(argv: Sequence[str] | None = None) -> None:
     store = Store(client, os.environ.get("R2_BUCKET", "fondarkivet-nav"))
     match args.command:
         case "status":
-            if Release.load(store).key is None:
+            release = Release.load(store)
+            if release.key is None:
                 parser.exit(1, "No active archive release\n")
+            if args.recovery:
+                key = release.manifest.get("nav_recovery")
+                print(store.require(key).decode().rstrip() if key else "[]")
         case "verify":
             verify(store, args.archive)
         case "import":
@@ -603,8 +750,15 @@ def main(argv: Sequence[str] | None = None) -> None:
         case "collect-fund-data":
             day = today()
             publish_fund_data(store, collect_fund_data(day), day)
+        case "recover-navs":
+            publish(
+                store,
+                lambda: (),
+                fill_missing=True,
+                recovery="historical" if args.historical else "daily",
+            )
         case "collect":
-            collection = fetch_quotes()
+            collection = fetch_quotes(retry_misses=True)
             status = publish(
                 store,
                 lambda: (
