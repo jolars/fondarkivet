@@ -1,22 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
+  "extends": ["github>jolars/renovate-config"],
   "enabledManagers": ["github-actions", "npm", "pep621"],
   "includePaths": [".github/**", "package.json", "pyproject.toml"],
-  "platformAutomerge": true,
-  "automergeType": "pr",
-  "automergeStrategy": "squash",
-  "semanticCommits": "enabled",
-  "vulnerabilityAlerts": {
-    "enabled": true
-  },
   "packageRules": [
-    {
-      "matchManagers": ["github-actions"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "matchIsBreaking": false,
-      "groupName": "GitHub Actions dependencies"
-    },
     {
       "matchManagers": ["npm"],
       "matchUpdateTypes": ["minor", "patch"],
@@ -28,12 +15,5 @@
       "matchUpdateTypes": ["minor", "patch"],
       "matchIsBreaking": false,
       "groupName": "Python dependencies"
-    },
-    {
-      "matchUpdateTypes": ["major", "minor", "patch"],
-      "automerge": true,
-      "assignees": ["jolars"],
-      "assignAutomerge": false
-    }
-  ]
+    } ]
 }
