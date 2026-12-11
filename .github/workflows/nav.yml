@@ -35,7 +35,16 @@ jobs:
         run: uv run --locked --no-dev fondarkivet archive site
       - name: Update R2 archive
         if: env.PUBLISH_NAV == 'true' && github.event.schedule != '47 4 * * 0'
-        run: uv run --locked --no-dev fondarkivet-r2 collect --warn-stale --warn-partial
+        run: |
+          status=0
+          uv run --locked --no-dev fondarkivet-r2 collect \
+            --warn-stale --warn-partial --distinguish-provider-outages || status=$?
+          if [[ "$status" != 75 ]]; then
+            exit "$status"
+          fi
+          echo "::warning title=NAV provider outage::Retrying collection in one hour."
+          sleep 1h
+          uv run --locked --no-dev fondarkivet-r2 collect --warn-stale --warn-partial
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}

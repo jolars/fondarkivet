@@ -679,6 +679,11 @@ def main(argv: Sequence[str] | None = None) -> None:
         action="store_true",
         help="warn about missed share classes with archived NAVs when every provider returns quotes",
     )
+    collect_parser.add_argument(
+        "--distinguish-provider-outages",
+        action="store_true",
+        help="exit with status 75 when any provider returns no NAVs",
+    )
     commands.add_parser("collect-fund-data")
     recovery_parser = commands.add_parser("recover-navs")
     recovery_parser.add_argument("--historical", action="store_true")
@@ -815,6 +820,8 @@ def main(argv: Sequence[str] | None = None) -> None:
                     print(f"::warning title=Stale NAVs::{stale_detail}")
                 if warn_partial:
                     print(f"::warning title=Missed NAVs::{failed_detail}")
+            if collection.failed_providers and args.distinguish_provider_outages:
+                parser.exit(75)
             if (collection.failures and not warn_partial) or (
                 stale and not args.warn_stale
             ):
