@@ -11,11 +11,11 @@
     "preview:static": "npm run build && node scripts/preview-static.mjs"
   },
   "devDependencies": {
-    "@astrojs/sitemap": "3.7.6",
-    "astro": "7.4.13",
+    "@astrojs/sitemap": "3.7.7",
+    "astro": "7.4.14",
     "d3-dsv": "3.0.2",
     "d3-scale": "4.0.3",
     "miniflare": "5.20261123.1-beta",
-    "wrangler": "4.169.1"
+    "wrangler": "4.172.1"
   }
 }
