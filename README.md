@@ -1,11 +1,11 @@
 # Fondarkivet <img src="https://raw.githubusercontent.com/jolars/fondarkivet/refs/heads/main/src/fondarkivet/web/public/logo.png" align="right" width="96" alt="A green archive box with a line chart" />
 
-Fondarkivet serves investors in Sweden and tracks selected fund share classes
-whose NAVs are published in Swedish kronor (SEK). ETFs are outside the archive's
-scope. Each nightly run tries to record one quote per configured share class,
-using the fund's valuation date. Historical NAVs from Pensionsmyndigheten can
-extend coverage for some share classes. A missed refresh can leave a gap if a
-fund manager replaces a quote before the next successful run.
+Fondarkivet serves investors in Sweden and tracks selected fund share classes in
+their published currencies. ETFs are outside the archive's scope. Each nightly
+run tries to record one quote per configured share class, using the fund's
+valuation date. Historical NAVs from Pensionsmyndigheten can extend coverage for
+some share classes. A missed refresh can leave a gap if a fund manager replaces
+a quote before the next successful run.
 
 ## API
 
@@ -19,7 +19,8 @@ without an API key.
   | `/v1/nav/{isin}.csv` | Archived NAVs for one share class, sorted by valuation date                     |
 
 CSV columns are `isin,date,nav,currency,source_url`. Dates use ISO 8601 and NAVs
-use a decimal point. Each row links to its source.
+use a decimal point. The currency column gives the share class's published
+currency. Each row links to its source.
 
 `/v1/nav/status.json` reports the latest NAV collection attempt and the status
 of registered and archived share classes. `latest_date` is the valuation date.

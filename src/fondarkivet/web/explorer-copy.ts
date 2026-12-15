@@ -2,7 +2,7 @@ export const explorerCopy = {
   en: {
     title: "Explore funds",
     description: "Search by fund name or ISIN and see the latest published net asset values.",
-    columns: { name: "Fund", isin: "ISIN", nav: "NAV (SEK)", fee: "Total fee", latest_date: "Valuation date" },
+    columns: { name: "Fund", isin: "ISIN", nav: "NAV", fee: "Total fee", latest_date: "Valuation date" },
     feeDescription: "Ongoing charges plus transaction costs and any reported performance fee. Entry and exit fees are excluded.",
     matches: (total: number, label: string) => total === 1 ? "1 result" : `${label} results`,
     previousPage: "Previous",
@@ -29,7 +29,7 @@ export const explorerCopy = {
     retry: "Try again",
     latest: "Latest NAV",
     date: "Valuation date",
-    nav: "NAV in SEK",
+    nav: "NAV",
     range: "Date range",
     all: "Full history",
     year: "1 year",
@@ -43,7 +43,7 @@ export const explorerCopy = {
   sv: {
     title: "Utforska fonder",
     description: "Sök på fondnamn eller ISIN och se de senaste publicerade andelskurserna.",
-    columns: { name: "Fond", isin: "ISIN", nav: "Andelskurs (SEK)", fee: "Total avgift", latest_date: "Värderingsdatum" },
+    columns: { name: "Fond", isin: "ISIN", nav: "Andelskurs", fee: "Total avgift", latest_date: "Värderingsdatum" },
     feeDescription: "Löpande avgifter plus transaktionskostnader och eventuell rapporterad prestationsbaserad avgift. Insättnings- och uttagsavgifter ingår inte.",
     matches: (total: number, label: string) => total === 1 ? "1 träff" : `${label} träffar`,
     previousPage: "Föregående",
@@ -70,7 +70,7 @@ export const explorerCopy = {
     retry: "Försök igen",
     latest: "Senaste andelskurs",
     date: "Värderingsdatum",
-    nav: "Andelskurs i SEK",
+    nav: "Andelskurs",
     range: "Tidsperiod",
     all: "Hela historiken",
     year: "1 år",
@@ -88,6 +88,7 @@ export const catalogPath = "/v1/funds.json";
 export interface Fund {
   isin: string;
   name: string;
+  currency: string;
   latest_date: string | null;
   source_url?: string;
 }

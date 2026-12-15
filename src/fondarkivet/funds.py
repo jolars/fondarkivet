@@ -4,7 +4,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
-from .quotes import ISIN
+from .quotes import CURRENCY, ISIN
 
 type LookupFields = dict[str, type[str | int]]
 
@@ -18,6 +18,8 @@ class Fund:
     share_class: str | None = None
     page_id: int | None = None
     stale_after_days: int = 7
+    currency: str = "SEK"
+    market: str = "se"
 
 
 def _unique_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
@@ -50,7 +52,8 @@ def load_funds(
         if (
             unexpected := entry.keys()
             - fields.keys()
-            - {"provider", "stale_after_days"}
+            - {"provider", "stale_after_days", "currency"}
+            - ({"market"} if provider == "nordnet" else set())
         ):
             raise ValueError(
                 f"Unexpected fields for {isin}: {', '.join(sorted(unexpected))}"
@@ -67,9 +70,17 @@ def load_funds(
         stale_after_days = entry.get("stale_after_days", 7)
         if type(stale_after_days) is not int or stale_after_days < 1:
             raise ValueError(f"Invalid stale_after_days for {isin}")
+        currency = entry.get("currency", "SEK")
+        if not isinstance(currency, str) or CURRENCY.fullmatch(currency) is None:
+            raise ValueError(f"Invalid currency for {isin}")
+        market = entry.get("market", "se")
+        if market not in ("se", "fi", "no", "dk"):
+            raise ValueError(f"Invalid Nordnet market for {isin}")
         fund = Fund(
             isin=isin,
             stale_after_days=stale_after_days,
+            currency=currency,
+            market=market,
             **{field: entry[field] for field in fields},
         )
         funds.setdefault(provider, []).append(fund)

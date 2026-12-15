@@ -157,8 +157,6 @@ def _lansforsakringar_fetch(fund: Fund) -> tuple[str, Values]:
 def _nordnet_fetch(fund: Fund) -> tuple[str, Values]:
     url = nordnet.source_url(fund)
     payload = nordnet.fetch_details(fund, url)
-    if payload["instrument"]["orderBook"]["currency"] != "SEK":
-        raise ValueError(f"Unexpected Nordnet currency for {fund.isin}")
     fees = payload.get("fees") or {}
     details = payload.get("details") or {}
     morningstar = details.get("morningstarValues") or {}

@@ -2687,6 +2687,180 @@
     "provider": "nordnet",
     "slug": "nordnet-smabolag-sverige-index-sek-31a4f521"
   },
+  "IE000480NS87": {
+    "name": "Nordnet Global Indeks 125 NOK",
+    "provider": "nordnet",
+    "slug": "nordnet-global-indeks-125-nok-e5421d71",
+    "currency": "NOK",
+    "market": "no"
+  },
+  "IE000563TYB5": {
+    "name": "Nordnet Global Indeks 125 DKK",
+    "provider": "nordnet",
+    "slug": "nordnet-global-indeks-125-dkk-d629f8d3",
+    "currency": "DKK",
+    "market": "dk"
+  },
+  "IE000ZGCANK0": {
+    "name": "Nordnet Maailma Indeksi 125 EUR",
+    "provider": "nordnet",
+    "slug": "nordnet-maailma-indeksi-125-eur-f0404f1b",
+    "currency": "EUR",
+    "market": "fi"
+  },
+  "IE00BMTD2H47": {
+    "name": "Nordnet Maailma Indeksi EUR",
+    "provider": "nordnet",
+    "slug": "nordnet-maailma-indeksi-eur-29485e43",
+    "currency": "EUR",
+    "market": "fi"
+  },
+  "IE00BMTD2J60": {
+    "name": "Nordnet Global Indeks NOK",
+    "provider": "nordnet",
+    "slug": "nordnet-global-indeks-nok-799b8152",
+    "currency": "NOK",
+    "market": "no"
+  },
+  "IE00BMTD2K75": {
+    "name": "Nordnet Global Indeks DKK",
+    "provider": "nordnet",
+    "slug": "nordnet-global-indeks-dkk-c95bcc5f",
+    "currency": "DKK",
+    "market": "dk"
+  },
+  "IE00BMTD2M99": {
+    "name": "Nordnet Eurooppa Indeksi EUR",
+    "provider": "nordnet",
+    "slug": "nordnet-eurooppa-indeksi-eur-c64564c1",
+    "currency": "EUR",
+    "market": "fi"
+  },
+  "IE00BMTD2N07": {
+    "name": "Nordnet Europa Indeks NOK",
+    "provider": "nordnet",
+    "slug": "nordnet-europa-indeks-nok-c079f3d9",
+    "currency": "NOK",
+    "market": "no"
+  },
+  "IE00BMTD2P21": {
+    "name": "Nordnet Europa Indeks DKK",
+    "provider": "nordnet",
+    "slug": "nordnet-europa-indeks-dkk-c4237ceb",
+    "currency": "DKK",
+    "market": "dk"
+  },
+  "IE00BMTD2R45": {
+    "name": "Nordnet Kehittyvät Markkinat Indeksi EUR",
+    "provider": "nordnet",
+    "slug": "nordnet-kehittyvat-markkinat-indeksi-eur-a53cd345",
+    "currency": "EUR",
+    "market": "fi"
+  },
+  "IE00BMTD2S51": {
+    "name": "Nordnet Emerging Markets Indeks NOK",
+    "provider": "nordnet",
+    "slug": "nordnet-emerging-markets-indeks-nok-70ef18b4",
+    "currency": "NOK",
+    "market": "no"
+  },
+  "IE00BMTD2T68": {
+    "name": "Nordnet Nye Markeder Indeks DKK",
+    "provider": "nordnet",
+    "slug": "nordnet-nye-markeder-indeks-dkk-347da72d",
+    "currency": "DKK",
+    "market": "dk"
+  },
+  "IE00BMTD2W97": {
+    "name": "Nordnet USA Index EUR",
+    "provider": "nordnet",
+    "slug": "nordnet-usa-index-eur-59bf011c",
+    "currency": "EUR",
+    "market": "fi"
+  },
+  "IE00BMTD2X05": {
+    "name": "Nordnet USA Indeks NOK",
+    "provider": "nordnet",
+    "slug": "nordnet-usa-index-nok-c2287ca3",
+    "currency": "NOK",
+    "market": "no"
+  },
+  "IE00BMTD2Y12": {
+    "name": "Nordnet USA Indeks DKK",
+    "provider": "nordnet",
+    "slug": "nordnet-usa-index-dkk-f0742185",
+    "currency": "DKK",
+    "market": "dk"
+  },
+  "IE00BNNLSL70": {
+    "name": "Nordnet Teknologia Indeksi EUR",
+    "provider": "nordnet",
+    "slug": "nordnet-teknologia-indeksi-eur-35c7a653",
+    "currency": "EUR",
+    "market": "fi"
+  },
+  "IE00BNNLSM87": {
+    "name": "Nordnet Teknologi Indeks NOK",
+    "provider": "nordnet",
+    "slug": "nordnet-teknologi-indeks-nok-a0155bf5",
+    "currency": "NOK",
+    "market": "no"
+  },
+  "IE00BNNLSN94": {
+    "name": "Nordnet Teknologi Indeks DKK",
+    "provider": "nordnet",
+    "slug": "nordnet-teknologi-indeks-dkk-17bc1f9d",
+    "currency": "DKK",
+    "market": "dk"
+  },
+  "SE0005993078": {
+    "name": "Nordnet Danmark Indeks A",
+    "provider": "nordnet",
+    "slug": "nordnet-danmark-indeks-a-dkk-290b00cf",
+    "currency": "DKK",
+    "market": "dk"
+  },
+  "SE0005993102": {
+    "name": "Nordnet Suomi Indeksi",
+    "provider": "nordnet",
+    "slug": "nordnet-suomi-indeksi-eur-a401761d",
+    "currency": "EUR",
+    "market": "fi"
+  },
+  "SE0005993110": {
+    "name": "Nordnet Norge Indeks",
+    "provider": "nordnet",
+    "slug": "nordnet-norge-indeks-nok-52540035",
+    "currency": "NOK",
+    "market": "no"
+  },
+  "SE0014956371": {
+    "name": "Nordnet Danmark Indeks B",
+    "provider": "nordnet",
+    "slug": "nordnet-danmark-indeks-b-dkk-580fe6e9",
+    "currency": "DKK",
+    "market": "no"
+  },
+  "SE0024245492": {
+    "name": "Nordnet Småbolag Sverige Index C",
+    "provider": "nordnet",
+    "slug": "nordnet-smabolag-sverige-index-nok-9f725b87",
+    "currency": "NOK",
+    "market": "no"
+  },
+  "SE0028778431": {
+    "name": "Nordnet Tyskland A",
+    "provider": "nordnet",
+    "slug": "nordnet-germany-a-eur-d4933fb0",
+    "currency": "EUR"
+  },
+  "SE0028778456": {
+    "name": "Nordnet Tyskland C",
+    "provider": "nordnet",
+    "slug": "nordnet-germany-c-eur-1c9ec249",
+    "currency": "EUR",
+    "market": "no"
+  },
   "SE0004544823": {
     "name": "IKC Avkastningsfond",
     "provider": "nordnet",

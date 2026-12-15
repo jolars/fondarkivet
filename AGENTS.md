@@ -2,8 +2,8 @@
 
 ## Fund Coverage
 
-Fondarkivet serves investors in Sweden. Add only fund share classes with NAVs
-published in Swedish kronor (SEK). Keep ETFs out of the fund registry.
+Fondarkivet serves investors in Sweden. Archive NAVs in each share class's
+published currency. Keep ETFs out of the fund registry.
 
 ## Project Structure
 

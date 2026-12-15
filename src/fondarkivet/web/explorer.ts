@@ -37,6 +37,9 @@ const companiesByHost = new Map([
   ["shb-be.fondlista.se", "Handelsbanken"],
   ["lf.fondlista.se", "Länsförsäkringar"],
   ["nordeafunds.com", "Nordea"],
+  ["nordnet.dk", "Nordnet"],
+  ["nordnet.fi", "Nordnet"],
+  ["nordnet.no", "Nordnet"],
   ["nordnet.se", "Nordnet"],
   ["plusfonder.se", "PLUSfonder"],
   ["seb.se", "SEB"],
@@ -81,10 +84,10 @@ function renderCompanies() {
 async function readLatestNavs() {
   const response = await fetch("/v1/nav/latest.csv");
   if (!response.ok) throw new Error(`Latest NAVs returned ${response.status}`);
-  const rows = new Map<string, { nav: number; date: string }>();
-  for (const { isin, date, nav } of csvParse(await response.text())) {
+  const rows = new Map<string, { nav: number; date: string; currency: string }>();
+  for (const { isin, date, nav, currency } of csvParse(await response.text())) {
     const value = Number(nav);
-    if (isin && date && nav?.trim() && Number.isFinite(value)) rows.set(isin, { nav: value, date });
+    if (isin && date && currency && nav?.trim() && Number.isFinite(value)) rows.set(isin, { nav: value, date, currency });
   }
   return rows;
 }
@@ -118,7 +121,7 @@ function renderRow(fund: (typeof catalog)[number]) {
   row.append(name);
   const nav = row.insertCell();
   nav.className = "numeric";
-  nav.textContent = fund.nav === null ? "—" : navValue.format(fund.nav);
+  nav.textContent = fund.nav === null ? "—" : `${navValue.format(fund.nav)} ${fund.currency}`;
   const fee = row.insertCell();
   fee.className = "numeric";
   fee.textContent = fund.fee === null ? "—" : feeValue.format(fund.fee / 100);
@@ -153,6 +156,9 @@ function showResults() {
     if (left == null || right == null) {
       if (left != null) return -1;
       if (right != null) return 1;
+    }
+    if (sort === "nav" && a.currency !== b.currency) {
+      return byName.compare(a.currency, b.currency);
     }
     const order = typeof left === "number" && typeof right === "number"
       ? left - right
@@ -204,7 +210,7 @@ async function loadCatalog() {
       const row = latest?.get(fund.isin);
       return {
         ...fund,
-        nav: row && row.date === fund.latest_date ? row.nav : null,
+        nav: row && row.date === fund.latest_date && row.currency === fund.currency ? row.nav : null,
         fee: fees?.get(fund.isin) ?? null,
         company: fundCompany(fund),
       };

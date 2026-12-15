@@ -10,9 +10,16 @@ from ..funds import Fund
 from ..quotes import Quote, make_quote
 from .http import open_url
 
+FUND_PATHS = {
+    "se": "fonder/lista",
+    "fi": "rahastot/lista",
+    "no": "fond/liste",
+    "dk": "fonde/liste",
+}
+
 
 def source_url(fund: Fund) -> str:
-    return f"https://www.nordnet.se/fonder/lista/{fund.slug}"
+    return f"https://www.nordnet.{fund.market}/{FUND_PATHS[fund.market]}/{fund.slug}"
 
 
 def fetch_details(fund: Fund, url: str) -> dict:
@@ -30,8 +37,11 @@ def fetch_details(fund: Fund, url: str) -> dict:
     details = json.loads(encoded, parse_float=Decimal)["initialProps"][
         "orderBookBffData"
     ]
-    if details["instrument"]["isin"] != isin:
+    instrument = details["instrument"]
+    if instrument["isin"] != isin:
         raise ValueError(f"Unexpected Nordnet share class for {isin}")
+    if instrument["orderBook"]["currency"] != fund.currency:
+        raise ValueError(f"Unexpected Nordnet currency for {isin}")
     return details
 
 
@@ -46,6 +56,7 @@ def _fetch_quote(fund: Fund) -> Quote:
         Decimal(nav["value"]),
         details["instrument"]["orderBook"]["currency"],
         url,
+        expected_currency=fund.currency,
     )
 
 

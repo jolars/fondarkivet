@@ -10,6 +10,9 @@ its quote.
 
 - `handelsbanken` requires `security_id` and the expected `share_class`.
 - `nordnet` and `spiltan` require the fund page's `slug`.
+- For Nordnet share classes, set `currency` to the published NAV currency
+  when it differs from SEK. Set `market` to `fi`, `no`, or `dk` if
+  the fund page is on the Finnish, Norwegian, or Danish site.
 - `plus` requires the fund page's `slug` and numeric `page_id`.
 
 The other providers look up funds by ISIN. Removing an entry stops collecting

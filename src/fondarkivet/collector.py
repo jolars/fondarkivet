@@ -132,6 +132,8 @@ def _fetch_provider(
                     partial(fetch_provider_quotes, [fund]),
                     retry_missing_fields=provider == "seb",
                 )[fund.isin]
+            if quote[1]["currency"] != fund.currency:
+                raise ValueError(f"Expected {fund.currency} NAV for {fund.isin}")
         except SOURCE_ERRORS as error:
             LOG.warning("%s NAV for %s: %s", provider, fund.isin, error)
             failures[fund.isin] = provider

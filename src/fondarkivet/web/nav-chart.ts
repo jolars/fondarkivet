@@ -27,7 +27,7 @@ function nearestObservation(observations: Observation[], target: number) {
   return previous && target - previous[0] < current[0] - target ? previous : current;
 }
 
-export function createChart(element: HTMLElement, label: string, locale: string) {
+export function createChart(element: HTMLElement, label: string, locale: string, nav: Intl.NumberFormat) {
   const date = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
   const month = new Intl.DateTimeFormat(locale, {
     month: "short", year: "numeric", timeZone: "UTC",
@@ -35,7 +35,6 @@ export function createChart(element: HTMLElement, label: string, locale: string)
   const day = new Intl.DateTimeFormat(locale, {
     day: "numeric", month: "short", timeZone: "UTC",
   });
-  const nav = new Intl.NumberFormat(locale, { maximumFractionDigits: 8 });
   const axisValue = new Intl.NumberFormat(locale, { notation: "compact", maximumSignificantDigits: 5 });
   const svg = graphic("svg", { width: "100%", height: "100%", "aria-hidden": "true" });
   const tooltip = document.createElement("span");
@@ -113,7 +112,7 @@ export function createChart(element: HTMLElement, label: string, locale: string)
       marker.setAttribute("cx", x(time).toString());
       marker.setAttribute("cy", y(value).toString());
       marker.setAttribute("visibility", "visible");
-      tooltip.textContent = `${date.format(time)} · ${nav.format(value)} SEK`;
+      tooltip.textContent = `${date.format(time)} · ${nav.format(value)}`;
       tooltip.hidden = false;
     };
   }

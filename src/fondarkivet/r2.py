@@ -27,7 +27,7 @@ from .collector import SOURCE_ERRORS, Collection, fetch_quotes
 from .fund_data import merge_history, snapshot, today
 from .fund_sources import collect as collect_fund_data
 from .output import FIELDS
-from .quotes import ISIN
+from .quotes import CURRENCY, ISIN
 
 ACTIVE = "active.json"
 OBJECTS = "objects/"
@@ -128,7 +128,7 @@ def validate(isin: str, rows: Rows) -> None:
             or date.fromisoformat(day).isoformat() != day
             or not nav.is_finite()
             or nav <= 0
-            or row["currency"] != "SEK"
+            or CURRENCY.fullmatch(row["currency"]) is None
             or not row["source_url"]
         ):
             raise ValueError(f"Invalid observation for {isin} on {day}")
@@ -177,6 +177,8 @@ class Release:
         chunks = json.loads(self.store.require(existing["history"])) if existing else {}
         corrections = existing.get("corrections", {}).copy() if existing else {}
         latest = existing["latest"] if existing else rows[min(rows)]
+        if any(row["currency"] != latest["currency"] for row in rows.values()):
+            raise ValueError(f"Inconsistent NAV currency for {isin}")
         changed = False
         years: dict[str, Rows] = {}
         for day, row in rows.items():
@@ -331,11 +333,16 @@ def warn_ppm(error: Exception, source: str) -> None:
 def recover_ppm(
     release: Release, pending: list[dict], *, historical: bool, checked_at: datetime
 ) -> tuple[list[Batch], list[dict]]:
-    entries = {
-        window["isin"]: release.shards.get(window["isin"][-2:], {}).get(window["isin"])
-        for window in pending
-    }
-    entries = {isin: entry for isin, entry in entries.items() if entry is not None}
+    entries = {}
+    foreign_isins = set()
+    for window in pending:
+        isin = window["isin"]
+        if entry := release.shards.get(isin[-2:], {}).get(isin):
+            if entry["latest"]["currency"] == "SEK":
+                entries[isin] = entry
+            else:
+                foreign_isins.add(isin)
+    pending = [window for window in pending if window["isin"] not in foreign_isins]
     if not pending:
         return [], pending
 

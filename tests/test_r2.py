@@ -453,13 +453,28 @@ class R2ArchiveTest(unittest.TestCase):
             csv = archive / f"{ISIN}.csv"
             for rows, message in (
                 ([quote, quote], "Duplicate NAV date"),
-                ([quote | {"currency": "EUR"}], "Invalid observation"),
+                ([quote | {"currency": "eur"}], "Invalid observation"),
+                ([quote | {"currency": "EUR"}], "Inconsistent NAV currency"),
             ):
                 with self.subTest(message=message):
                     csv.write_bytes(csv_bytes(rows))
                     with self.assertRaisesRegex(ValueError, message):
                         publish(self.store, lambda: import_batches(archive))
                     self.assertEqual(self.release().key, key)
+
+    def test_publish_keeps_the_native_currency_in_catalog_and_history(self):
+        euro = row(OTHER, "2026-11-25") | {"currency": "EUR"}
+        self.publish((ISIN, row(ISIN, "2026-11-25")), (OTHER, euro))
+        release = self.release()
+        entry = release.shards[OTHER[-2:]][OTHER]
+        self.assertEqual(entry["latest"], euro)
+        history = json.loads(self.store.require(entry["history"]))
+        self.assertIn(b",EUR,", self.store.require(history["2026"]))
+        catalog = json.loads(self.store.require(release.manifest["catalog"]))
+        self.assertEqual(
+            {fund["isin"]: fund["currency"] for fund in catalog},
+            {ISIN: "SEK", OTHER: "EUR"},
+        )
 
     def test_nav_recovery_survives_repeat_quotes_and_backfills_from_ppm(self):
         day = datetime(2026, 9, 21, 4, tzinfo=UTC)

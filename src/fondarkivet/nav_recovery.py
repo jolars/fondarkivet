@@ -36,7 +36,10 @@ def track_misses(
     updated = [item for item in pending if item["before"] is not None]
     for row in status["share_classes"]:
         isin = row["isin"]
-        if row["tracking_status"] != "tracked":
+        if (
+            row["tracking_status"] != "tracked"
+            or collection.funds[isin].currency != "SEK"
+        ):
             continue
         window = open_windows.pop(isin, None)
         quote = collection.quotes.get(isin)

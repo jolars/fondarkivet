@@ -26,6 +26,7 @@ def collect(archive: Path, years: set[int]) -> dict[str, dict[str, dict[str, str
             REGISTRY, {name: fields for name, (_, fields) in PROVIDERS.items()}
         ).values()
         for fund in group
+        if fund.currency == "SEK"
     }
     list_url, urls = ppm.files()
     if missing := years - urls.keys():

@@ -7,11 +7,7 @@ const lang = details.dataset.lang as keyof typeof explorerCopy;
 const copy = explorerCopy[lang];
 const locale = lang === "sv" ? "sv-SE" : "en";
 const valuationDate = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
-const navValue = new Intl.NumberFormat(locale, {
-  style: "currency",
-  currency: "SEK",
-  maximumFractionDigits: 8,
-});
+let navValue: Intl.NumberFormat;
 const count = new Intl.NumberFormat(locale);
 const PAGE_SIZE = 25;
 const heading = document.querySelector<HTMLHeadingElement>("#fund-heading")!;
@@ -123,6 +119,12 @@ async function loadDetails() {
     const response = await fetch(url);
     if (!response.ok) throw new Error(`History returned ${response.status}`);
     observations = parseHistory(await response.text());
+    navValue = new Intl.NumberFormat(locale, {
+      style: "currency",
+      currency: fund.currency,
+      currencyDisplay: "code",
+      maximumFractionDigits: 8,
+    });
   } catch {
     historyStatus.textContent = copy.historyError;
     historyRetry.hidden = false;
@@ -147,8 +149,9 @@ async function loadDetails() {
 
   try {
     const { createChart } = await import("./nav-chart");
-    chart ??= createChart(chartElement, copy.nav, locale);
-    chartElement.setAttribute("aria-label", `${copy.nav} · ${fund.name}`);
+    const label = `${copy.nav} (${fund.currency})`;
+    chart ??= createChart(chartElement, label, locale, navValue);
+    chartElement.setAttribute("aria-label", `${label} · ${fund.name}`);
     chart.draw(visibleHistory);
   } catch {
     chartElement.hidden = true;

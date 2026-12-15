@@ -37,7 +37,10 @@ class ProviderTest(unittest.TestCase):
 
         def fetch(share_classes):
             both_started.wait()
-            return {fund.isin: (fund.name, {}) for fund in share_classes}
+            return {
+                fund.isin: (fund.name, {"currency": fund.currency})
+                for fund in share_classes
+            }
 
         with (
             patch.object(collector, "registry", return_value=funds),
@@ -189,7 +192,7 @@ class ProviderTest(unittest.TestCase):
           <span class="fund-table-cell-updated"><time datetime="2026-01-02"></time></span>
         </expandable-content>
         """
-        quote = (quoted.name, {"nav": "102.00"})
+        quote = (quoted.name, {"nav": "102.00", "currency": "SEK"})
         with (
             patch.object(
                 collector,
@@ -563,20 +566,21 @@ class ProviderTest(unittest.TestCase):
                             collector.fetch_quotes()
                 urlopen.assert_not_called()
 
-    def test_nordnet_checks_the_share_class_before_using_its_nav(self):
-        isin = "SE0004544823"
+    def test_nordnet_checks_the_share_class_and_currency_before_using_its_nav(self):
+        isin = "SE0005993102"
         fund = Fund(
             isin,
-            "IKC Avkastningsfond",
-            slug="ikc-avkastningsfond-sek-43ad6174",
+            "Nordnet Suomi Indeksi",
+            slug="nordnet-suomi-indeksi-eur-a401761d",
+            currency="EUR",
+            market="fi",
         )
         data = {
             "initialProps": {
                 "orderBookBffData": {
                     "instrument": {
                         "isin": isin,
-                        "name": "IKC Avkastningsfond",
-                        "orderBook": {"currency": "SEK"},
+                        "orderBook": {"currency": "EUR"},
                     },
                     "navInfo": {
                         "latestNav": {"date": "2026-01-02", "value": 165.99},
@@ -591,8 +595,15 @@ class ProviderTest(unittest.TestCase):
             nordnet, "open_url", side_effect=lambda *a, **kw: BytesIO(html.encode())
         ):
             _, quote = nordnet._fetch_quote(fund)
-            with self.assertRaises(ValueError):
+            with self.assertRaisesRegex(ValueError, "Unexpected Nordnet share class"):
                 nordnet._fetch_quote(replace(fund, isin="SE0002756973"))
+            with self.assertRaisesRegex(ValueError, "Unexpected Nordnet currency"):
+                nordnet._fetch_quote(replace(fund, currency="SEK"))
 
         self.assertEqual(quote["date"], "2026-01-02")
         self.assertEqual(quote["nav"], "165.99")
+        self.assertEqual(quote["currency"], "EUR")
+        self.assertEqual(
+            quote["source_url"],
+            "https://www.nordnet.fi/rahastot/lista/nordnet-suomi-indeksi-eur-a401761d",
+        )
