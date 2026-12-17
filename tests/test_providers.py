@@ -14,6 +14,7 @@ from fondarkivet.fund_sources import _dnb_fetch
 from fondarkivet.funds import Fund
 from fondarkivet.providers import (
     avanza,
+    bnp_paribas,
     danske_invest,
     dnb,
     financial_times,
@@ -52,6 +53,46 @@ class ProviderTest(unittest.TestCase):
 
         self.assertEqual(list(result.quotes), ["SE0000000001", "SE0000000002"])
         self.assertEqual(result.failures, {})
+
+    def test_bnp_paribas_uses_the_matching_share_class_currency(self):
+        fund = Fund("LU2572684624", "BNP Paribas Global Environment Classic SEK")
+        share_class = {"isin": fund.isin, "currency": "SEK"}
+
+        def page(**overrides):
+            return BytesIO(
+                json.dumps(
+                    {
+                        "fundshare_selection": share_class | overrides,
+                        "nav": {
+                            "compartment_currency": "EUR",
+                            "two_latest_nav": {
+                                "EUR": [{"date": "2026-01-05", "nav": 110.12}],
+                                "SEK": [
+                                    {"date": "2026-01-02", "nav": 1208.25},
+                                    {"date": "2026-01-05", "nav": 1212.37},
+                                ],
+                            },
+                        },
+                    }
+                ).encode()
+            )
+
+        with patch.object(bnp_paribas, "open_url", return_value=page()) as fetch:
+            _, quote = bnp_paribas.fetch_quotes([fund])[fund.isin]
+        self.assertEqual(quote["currency"], "SEK")
+        self.assertEqual(quote["date"], "2026-01-05")
+        self.assertEqual(quote["nav"], "1212.37")
+        fetch.assert_called_once_with(
+            f"{bnp_paribas.FUNDSHEET_URL}/{fund.isin}", timeout=30
+        )
+
+        for overrides in ({"isin": "LU0347711466"}, {"currency": "EUR"}):
+            with (
+                self.subTest(overrides=overrides),
+                patch.object(bnp_paribas, "open_url", return_value=page(**overrides)),
+                self.assertRaises(ValueError),
+            ):
+                bnp_paribas.fetch_quotes([fund])
 
     def test_danske_invest_collects_navs_in_the_registered_currency(self):
         funds = [

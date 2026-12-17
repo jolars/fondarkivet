@@ -175,6 +175,330 @@
     "provider": "avanza",
     "page_id": 41567
   },
+  "IE0008366365": {
+    "name": "AXA IM Eurobloc Equity A EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0292585030": {
+    "name": "AXA IM FIIS US Short Duration High Yield F USD Acc",
+    "provider": "bnp_paribas",
+    "currency": "USD"
+  },
+  "IE0004354423": {
+    "name": "AXA IM Japan Small Cap Equity B JPY Acc",
+    "provider": "bnp_paribas",
+    "currency": "JPY"
+  },
+  "IE0033609615": {
+    "name": "AXA IM US Enhanced Index Equity QI A USD Acc",
+    "provider": "bnp_paribas",
+    "currency": "USD"
+  },
+  "LU1280195881": {
+    "name": "AXA WF ACT Green Bonds A EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0216734045": {
+    "name": "AXA WF Europe Real Estate A EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU1157401214": {
+    "name": "AXA WF Global Flexible Property A USD Acc",
+    "provider": "bnp_paribas",
+    "currency": "USD"
+  },
+  "LU0266012235": {
+    "name": "AXA WF Global Real Estate A EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU1536921650": {
+    "name": "AXA WF Robotech A EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU1774149998": {
+    "name": "AXA WF Sustainable Equity QI A EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU1165135440": {
+    "name": "BNP Paribas Aqua Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU2572686322": {
+    "name": "BNP Paribas Asia ex-Japan Equity Classic SEK Acc",
+    "provider": "bnp_paribas"
+  },
+  "LU0823397103": {
+    "name": "BNP Paribas Asia ex-Japan Equity Classic USD Acc",
+    "provider": "bnp_paribas",
+    "currency": "USD"
+  },
+  "LU2572688708": {
+    "name": "BNP Paribas Brazil Equity Classic SEK Acc",
+    "provider": "bnp_paribas"
+  },
+  "LU0265266980": {
+    "name": "BNP Paribas Brazil Equity Classic USD Acc",
+    "provider": "bnp_paribas",
+    "currency": "USD"
+  },
+  "LU2572688377": {
+    "name": "BNP Paribas China Equity Classic SEK Acc",
+    "provider": "bnp_paribas"
+  },
+  "LU0823426308": {
+    "name": "BNP Paribas China Equity Classic USD Acc",
+    "provider": "bnp_paribas",
+    "currency": "USD"
+  },
+  "LU0823414635": {
+    "name": "BNP Paribas Clean Energy Solutions Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0406802339": {
+    "name": "BNP Paribas Climate Change Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0823411706": {
+    "name": "BNP Paribas Consumer Innovators Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0823421689": {
+    "name": "BNP Paribas Disruptive Technology Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0089276934": {
+    "name": "BNP Paribas Emerging Bond Classic USD Acc",
+    "provider": "bnp_paribas",
+    "currency": "USD"
+  },
+  "LU0823389423": {
+    "name": "BNP Paribas Emerging Bond Opportunities Classic RH EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0823413587": {
+    "name": "BNP Paribas Emerging Equity Classic USD Acc",
+    "provider": "bnp_paribas",
+    "currency": "USD"
+  },
+  "LU3078530279": {
+    "name": "BNP Paribas Environmental Infrastructure Income Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU2477743608": {
+    "name": "BNP Paribas Environmental Solutions Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0075938133": {
+    "name": "BNP Paribas Euro Bond Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0131210360": {
+    "name": "BNP Paribas Euro Corporate Bond Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0823401574": {
+    "name": "BNP Paribas Euro Equity Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU2490720872": {
+    "name": "BNP Paribas Euro Equity Classic SEK Acc",
+    "provider": "bnp_paribas"
+  },
+  "LU0086914362": {
+    "name": "BNP Paribas Euro Medium Term Income Bond Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0083138064": {
+    "name": "BNP Paribas Euro Money Market Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0086913042": {
+    "name": "BNP Paribas Europe Convertible Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0823399810": {
+    "name": "BNP Paribas Europe Equity Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0823404248": {
+    "name": "BNP Paribas Europe Growth Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0212178916": {
+    "name": "BNP Paribas Europe Small Cap Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU2572688963": {
+    "name": "BNP Paribas Europe Small Cap Classic SEK Acc",
+    "provider": "bnp_paribas"
+  },
+  "LU2155808491": {
+    "name": "BNP Paribas Global Absolute Return Bond Classic PF EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0823391676": {
+    "name": "BNP Paribas Global Bond Opportunities Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0347711466": {
+    "name": "BNP Paribas Global Environment Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU2572684624": {
+    "name": "BNP Paribas Global Environment Classic SEK Acc",
+    "provider": "bnp_paribas"
+  },
+  "LU1270636993": {
+    "name": "BNP Paribas Global Megatrends Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0956005226": {
+    "name": "BNP Paribas Global Megatrends Classic USD Acc",
+    "provider": "bnp_paribas",
+    "currency": "USD"
+  },
+  "LU0823416762": {
+    "name": "BNP Paribas Health Care Innovators Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU2572684202": {
+    "name": "BNP Paribas Health Care Innovators Classic SEK Acc",
+    "provider": "bnp_paribas"
+  },
+  "LU2572684897": {
+    "name": "BNP Paribas India Equity Classic SEK Acc",
+    "provider": "bnp_paribas"
+  },
+  "LU0823428932": {
+    "name": "BNP Paribas India Equity Classic USD Acc",
+    "provider": "bnp_paribas",
+    "currency": "USD"
+  },
+  "LU0012181748": {
+    "name": "BNP Paribas Japan Equity Classic JPY Acc",
+    "provider": "bnp_paribas",
+    "currency": "JPY"
+  },
+  "LU0069970746": {
+    "name": "BNP Paribas Japan Small Cap Classic JPY Acc",
+    "provider": "bnp_paribas",
+    "currency": "JPY"
+  },
+  "LU0823386163": {
+    "name": "BNP Paribas Local Emerging Bond Classic USD Acc",
+    "provider": "bnp_paribas",
+    "currency": "USD"
+  },
+  "LU0950372838": {
+    "name": "BNP Paribas Nordic Small Cap Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU2572686751": {
+    "name": "BNP Paribas Nordic Small Cap Classic SEK Acc",
+    "provider": "bnp_paribas"
+  },
+  "LU1956163023": {
+    "name": "BNP Paribas Responsible US Multi-Factor Equity Classic USD Acc",
+    "provider": "bnp_paribas",
+    "currency": "USD"
+  },
+  "LU2572685274": {
+    "name": "BNP Paribas Responsible US Value Multi-Factor Equity Classic SEK Acc",
+    "provider": "bnp_paribas"
+  },
+  "LU1458427785": {
+    "name": "BNP Paribas Responsible US Value Multi-Factor Equity Classic USD Acc",
+    "provider": "bnp_paribas",
+    "currency": "USD"
+  },
+  "LU1165137149": {
+    "name": "BNP Paribas SMaRT Food Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0265288877": {
+    "name": "BNP Paribas Sustainable Euro Corporate Bond Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0111491469": {
+    "name": "BNP Paribas Sustainable Europe Dividend Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0823417810": {
+    "name": "BNP Paribas Sustainable Global Low Vol Equity Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0089291651": {
+    "name": "BNP Paribas Target Risk Balanced Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU0265293521": {
+    "name": "BNP Paribas Turkey Equity Classic EUR Acc",
+    "provider": "bnp_paribas",
+    "currency": "EUR"
+  },
+  "LU2582359753": {
+    "name": "BNP Paribas US Growth Classic SEK Acc",
+    "provider": "bnp_paribas"
+  },
+  "LU0823434583": {
+    "name": "BNP Paribas US Growth Classic USD Acc",
+    "provider": "bnp_paribas",
+    "currency": "USD"
+  },
+  "LU0111549480": {
+    "name": "BNP Paribas US High Yield Bond Classic USD Acc",
+    "provider": "bnp_paribas",
+    "currency": "USD"
+  },
+  "LU0823410997": {
+    "name": "BNP Paribas US Small Cap Classic USD Acc",
+    "provider": "bnp_paribas",
+    "currency": "USD"
+  },
+  "LU0012186622": {
+    "name": "BNP Paribas USD Money Market Classic USD Acc",
+    "provider": "bnp_paribas",
+    "currency": "USD"
+  },
+  "LU0012182399": {
+    "name": "BNP Paribas USD Short Duration Bond Classic USD Acc",
+    "provider": "bnp_paribas",
+    "currency": "USD"
+  },
   "SE0007704804": {
     "name": "Carnegie All Cap A",
     "provider": "carnegie"

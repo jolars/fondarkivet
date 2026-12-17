@@ -80,6 +80,8 @@ reports and which share classes we can match.
 
 - [AMF Fonder](https://www.amf.se/spara-hos-amf/fonder/fondutbud/)
 - [Avanza Fonder](https://investors.avanza.se/om/avanza-fonder/vara-fonder/)
+- [BNP Paribas Asset
+  Management](https://www.bnpparibas-am.com/en-se/fundexplorer/)
 - [Carnegie Fonder](https://www.carnegiefonder.se/fonder/)
 - [Danske
   Invest](https://www.danskeinvest.se/w/show_list.return_short?p_nFundgroup=74&p_nId=74)

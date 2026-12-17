@@ -16,6 +16,7 @@ from .funds import Fund, LookupFields, load_funds
 from .providers import (
     amf,
     avanza,
+    bnp_paribas,
     carnegie,
     danske_invest,
     dnb,
@@ -48,6 +49,7 @@ SOURCE_ERRORS = (
 PROVIDERS: dict[str, tuple[Callable[[list[Fund]], dict[str, Quote]], LookupFields]] = {
     "amf": (amf.fetch_quotes, {}),
     "avanza": (avanza.fetch_quotes, {"page_id": int}),
+    "bnp_paribas": (bnp_paribas.fetch_quotes, {}),
     "carnegie": (carnegie.fetch_quotes, {}),
     "danske_invest": (danske_invest.fetch_quotes, {}),
     "dnb": (dnb.fetch_quotes, {}),
