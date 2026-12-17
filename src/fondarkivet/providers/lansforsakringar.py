@@ -32,6 +32,7 @@ def _fetch_quote(fund: Fund) -> Quote:
         swedish_decimal(nav),
         fields["Basvaluta"],
         url,
+        expected_currency=fund.currency,
     )
 
 

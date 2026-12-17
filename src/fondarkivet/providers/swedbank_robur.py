@@ -44,6 +44,7 @@ def _fetch_quote(fund: Fund) -> Quote:
         Decimal(details["price"]),
         details["priceCurrency"],
         url,
+        expected_currency=fund.currency,
     )
 
 

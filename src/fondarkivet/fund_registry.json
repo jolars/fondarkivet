@@ -413,6 +413,31 @@
     "name": "D&G Småbolag",
     "provider": "carnegie"
   },
+  "LU1092653499": {
+    "name": "Carnegie Corporate Bond 1 EUR",
+    "provider": "carnegie",
+    "currency": "EUR"
+  },
+  "LU0826622275": {
+    "name": "Carnegie Corporate Bond 3 EUR",
+    "provider": "carnegie",
+    "currency": "EUR"
+  },
+  "LU0826622192": {
+    "name": "Carnegie Corporate Bond 3 NOK",
+    "provider": "carnegie",
+    "currency": "NOK"
+  },
+  "SE0007412994": {
+    "name": "Carnegie Fastighet Norden C",
+    "provider": "carnegie",
+    "currency": "NOK"
+  },
+  "LU1521756715": {
+    "name": "Carnegie Strategy Fund 3 NOK",
+    "provider": "carnegie",
+    "currency": "NOK"
+  },
   "LU1349997640": {
     "name": "Danske Invest SICAV Aktiv Förmögenhetsförvaltning Class SA",
     "provider": "danske_invest"
@@ -1031,6 +1056,164 @@
     "name": "Danske Invest PCC Limited Hedge Fixed Income Relative Value Fund, SEK Sub-Class p",
     "provider": "danske_invest"
   },
+  "DK0063295860": {
+    "name": "Danske Invest Select Global Quant, EUR",
+    "provider": "danske_invest",
+    "currency": "EUR"
+  },
+  "LU3366232430": {
+    "name": "Danske Invest SICAV Danish Short-Term Bond Class A-eur h",
+    "provider": "danske_invest",
+    "currency": "EUR"
+  },
+  "LU3366232513": {
+    "name": "Danske Invest SICAV Danish Short-Term Bond Class A-usd h",
+    "provider": "danske_invest",
+    "currency": "USD"
+  },
+  "LU3366232604": {
+    "name": "Danske Invest SICAV Danish Short-Term Bond Class WI-eur h",
+    "provider": "danske_invest",
+    "currency": "EUR"
+  },
+  "LU3366232786": {
+    "name": "Danske Invest SICAV Danish Short-Term Bond Class WI-usd h",
+    "provider": "danske_invest",
+    "currency": "USD"
+  },
+  "LU0012195615": {
+    "name": "Danske Invest SICAV Denmark Focus Class A",
+    "provider": "danske_invest",
+    "currency": "DKK"
+  },
+  "LU0123484106": {
+    "name": "Danske Invest SICAV Euro Investment Grade Corporate Bond Class A",
+    "provider": "danske_invest",
+    "currency": "EUR"
+  },
+  "LU0727217050": {
+    "name": "Danske Invest SICAV Europe Class A",
+    "provider": "danske_invest",
+    "currency": "EUR"
+  },
+  "LU0123484957": {
+    "name": "Danske Invest SICAV Europe High Dividend Class A",
+    "provider": "danske_invest",
+    "currency": "EUR"
+  },
+  "LU0123485178": {
+    "name": "Danske Invest SICAV Europe Small Cap Class A",
+    "provider": "danske_invest",
+    "currency": "EUR"
+  },
+  "LU1687331196": {
+    "name": "Danske Invest SICAV Europe Small Cap Class WA",
+    "provider": "danske_invest",
+    "currency": "EUR"
+  },
+  "LU2019293690": {
+    "name": "Danske Invest SICAV European Corporate Green Bond Class I",
+    "provider": "danske_invest",
+    "currency": "EUR"
+  },
+  "LU2401887679": {
+    "name": "Danske Invest SICAV Global Alternative Opportunities Class A p",
+    "provider": "danske_invest",
+    "currency": "EUR"
+  },
+  "LU2401887836": {
+    "name": "Danske Invest SICAV Global Alternative Opportunities Class I p",
+    "provider": "danske_invest",
+    "currency": "EUR"
+  },
+  "LU0085580271": {
+    "name": "Danske Invest SICAV Global Emerging Markets Class A",
+    "provider": "danske_invest",
+    "currency": "USD"
+  },
+  "LU2607346876": {
+    "name": "Danske Invest SICAV Global Emerging Markets Class A-nok",
+    "provider": "danske_invest",
+    "currency": "NOK"
+  },
+  "LU0249706804": {
+    "name": "Danske Invest SICAV Global Emerging Markets Class I",
+    "provider": "danske_invest",
+    "currency": "USD"
+  },
+  "LU1678996338": {
+    "name": "Danske Invest SICAV Global Emerging Markets Class WA-eur",
+    "provider": "danske_invest",
+    "currency": "EUR"
+  },
+  "LU2484582759": {
+    "name": "Danske Invest SICAV Global Index Class I-eur",
+    "provider": "danske_invest",
+    "currency": "EUR"
+  },
+  "LU2484582676": {
+    "name": "Danske Invest SICAV Global Index Class I-nok",
+    "provider": "danske_invest",
+    "currency": "NOK"
+  },
+  "LU2459128117": {
+    "name": "Danske Invest SICAV Global Index Restricted Class WI-eur",
+    "provider": "danske_invest",
+    "currency": "EUR"
+  },
+  "LU2459128208": {
+    "name": "Danske Invest SICAV Global Index Restricted Class WI-eur d",
+    "provider": "danske_invest",
+    "currency": "EUR"
+  },
+  "LU1679001278": {
+    "name": "Danske Invest SICAV Global Inflation Linked Bond Short Duration Class WA",
+    "provider": "danske_invest",
+    "currency": "EUR"
+  },
+  "LU0117088970": {
+    "name": "Danske Invest SICAV Global Sustainable Future Class A",
+    "provider": "danske_invest",
+    "currency": "EUR"
+  },
+  "LU1687331519": {
+    "name": "Danske Invest SICAV Global Sustainable Future Class WA",
+    "provider": "danske_invest",
+    "currency": "EUR"
+  },
+  "LU1116404671": {
+    "name": "Danske Invest SICAV Nordic Investment Grade Corporate Bond Class I",
+    "provider": "danske_invest",
+    "currency": "EUR"
+  },
+  "LU1773285967": {
+    "name": "Danske Invest SICAV Nordic Investment Grade Corporate Bond Class I-nok h",
+    "provider": "danske_invest",
+    "currency": "NOK"
+  },
+  "LU2617476002": {
+    "name": "Danske Invest SICAV-SIF Alternatives - Global Future Class C p",
+    "provider": "danske_invest",
+    "currency": "EUR",
+    "stale_after_days": 45
+  },
+  "LU1295245374": {
+    "name": "Danske Invest SICAV-SIF Alternatives - Global Private Credit Class C p",
+    "provider": "danske_invest",
+    "currency": "EUR",
+    "stale_after_days": 45
+  },
+  "LU1295245614": {
+    "name": "Danske Invest SICAV-SIF Alternatives - Global Private Equity Class C p",
+    "provider": "danske_invest",
+    "currency": "EUR",
+    "stale_after_days": 45
+  },
+  "DK0063518675": {
+    "name": "Danske Invest Structured Credit - Investment Grade, Accumulating EUR",
+    "provider": "danske_invest",
+    "currency": "EUR"
+  },
   "NO0012727223": {
     "name": "DNB Bioteknologi S",
     "provider": "dnb"
@@ -1226,6 +1409,41 @@
   "NO0013739490": {
     "name": "Montrose Global",
     "provider": "dnb"
+  },
+  "LU0067059799": {
+    "name": "DNB Fund EM Tech and Innovation A (ACC) EUR",
+    "provider": "dnb",
+    "currency": "EUR"
+  },
+  "LU3450082410": {
+    "name": "DNB Fund EM Tech and Innovation A (ACC) USD",
+    "provider": "dnb",
+    "currency": "USD"
+  },
+  "LU0302237721": {
+    "name": "DNB Fund India A (ACC) EUR",
+    "provider": "dnb",
+    "currency": "EUR"
+  },
+  "LU0302296065": {
+    "name": "DNB Fund Listed Private Equity A (DIST) EUR",
+    "provider": "dnb",
+    "currency": "EUR"
+  },
+  "LU0083425479": {
+    "name": "DNB Fund Nordic Equities A (ACC) EUR",
+    "provider": "dnb",
+    "currency": "EUR"
+  },
+  "LU2233193197": {
+    "name": "DNB Fund Nordic Equities N (ACC) EUR",
+    "provider": "dnb",
+    "currency": "EUR"
+  },
+  "LU0302296495": {
+    "name": "DNB Fund Technology A (ACC) EUR",
+    "provider": "dnb",
+    "currency": "EUR"
   },
   "SE0000624421": {
     "name": "Handelsbanken Europa Index Criteria (A1 SEK)",
@@ -1730,6 +1948,1469 @@
     "provider": "handelsbanken",
     "security_id": "F00000MTKN",
     "share_class": "A1 SEK"
+  },
+  "SE0008103071": {
+    "name": "Handelsbanken Aktiv 100 (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000WWR4",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0015503677": {
+    "name": "Handelsbanken Aktiv 100 (A14 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000016EPL",
+    "share_class": "A14 NOK",
+    "currency": "NOK"
+  },
+  "SE0008103048": {
+    "name": "Handelsbanken Aktiv 30 (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000WWR8",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0015503636": {
+    "name": "Handelsbanken Aktiv 30 (A14 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000016EPM",
+    "share_class": "A14 NOK",
+    "currency": "NOK"
+  },
+  "SE0008103055": {
+    "name": "Handelsbanken Aktiv 50 (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000WWR6",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0015503644": {
+    "name": "Handelsbanken Aktiv 50 (A14 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000016EPN",
+    "share_class": "A14 NOK",
+    "currency": "NOK"
+  },
+  "SE0008103063": {
+    "name": "Handelsbanken Aktiv 70 (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000WWR5",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0015503669": {
+    "name": "Handelsbanken Aktiv 70 (A14 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000016EPO",
+    "share_class": "A14 NOK",
+    "currency": "NOK"
+  },
+  "SE0006826012": {
+    "name": "Handelsbanken Amerika (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000VCTK",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0006826004": {
+    "name": "Handelsbanken Amerika (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000VCTL",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0010831123": {
+    "name": "Handelsbanken Amerika (A10 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000106TE",
+    "share_class": "A10 EUR",
+    "currency": "EUR"
+  },
+  "SE0010831131": {
+    "name": "Handelsbanken Amerika (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F0000106TF",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0027598681": {
+    "name": "Handelsbanken Amerika (A17 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000027DFJ",
+    "share_class": "A17 EUR",
+    "currency": "EUR"
+  },
+  "SE0012038883": {
+    "name": "Handelsbanken Amerika (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000152N9",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0021625845": {
+    "name": "Handelsbanken Amerika (B1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001K116",
+    "share_class": "B1 EUR",
+    "currency": "EUR"
+  },
+  "SE0023439799": {
+    "name": "Handelsbanken Amerika (B9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001PS6L",
+    "share_class": "B9 EUR",
+    "currency": "EUR"
+  },
+  "SE0011336916": {
+    "name": "Handelsbanken Amerika Småbolag (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000011HYD",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0011336890": {
+    "name": "Handelsbanken Amerika Småbolag (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000011HYE",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0011337435": {
+    "name": "Handelsbanken Amerika Småbolag (A10 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000011HYG",
+    "share_class": "A10 EUR",
+    "currency": "EUR"
+  },
+  "SE0011337443": {
+    "name": "Handelsbanken Amerika Småbolag (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000011HYH",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0027598673": {
+    "name": "Handelsbanken Amerika Småbolag (A17 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000027DFR",
+    "share_class": "A17 EUR",
+    "currency": "EUR"
+  },
+  "SE0012039923": {
+    "name": "Handelsbanken Amerika Småbolag (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000152N8",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0021625837": {
+    "name": "Handelsbanken Amerika Småbolag (B1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001K115",
+    "share_class": "B1 EUR",
+    "currency": "EUR"
+  },
+  "SE0006789590": {
+    "name": "Handelsbanken Asien (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000VCTM",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0006789608": {
+    "name": "Handelsbanken Asien (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000VCTN",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0010831164": {
+    "name": "Handelsbanken Asien (A10 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000106TI",
+    "share_class": "A10 EUR",
+    "currency": "EUR"
+  },
+  "SE0010831172": {
+    "name": "Handelsbanken Asien (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F0000106TJ",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0027598772": {
+    "name": "Handelsbanken Asien (A17 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000259E6",
+    "share_class": "A17 EUR",
+    "currency": "EUR"
+  },
+  "SE0012038925": {
+    "name": "Handelsbanken Asien (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000152NA",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0005933009": {
+    "name": "Handelsbanken Asien Småbolag (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000UI1U",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0005933017": {
+    "name": "Handelsbanken Asien Småbolag (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000UI1V",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0021628708": {
+    "name": "Handelsbanken Asien Småbolag (A10 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001K117",
+    "share_class": "A10 EUR",
+    "currency": "EUR"
+  },
+  "SE0012167500": {
+    "name": "Handelsbanken Asien Småbolag (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000015KYI",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0027598764": {
+    "name": "Handelsbanken Asien Småbolag (A17 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000259E5",
+    "share_class": "A17 EUR",
+    "currency": "EUR"
+  },
+  "SE0012039345": {
+    "name": "Handelsbanken Asien Småbolag (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000152NK",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0020846665": {
+    "name": "Handelsbanken Developed Markets Index Criteria (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001H5RV",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0020846673": {
+    "name": "Handelsbanken Developed Markets Index Criteria (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00001H5RW",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0020846699": {
+    "name": "Handelsbanken Developed Markets Index Criteria (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001H5RY",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0020846707": {
+    "name": "Handelsbanken Developed Markets Index Criteria (A9 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00001H5RZ",
+    "share_class": "A9 NOK",
+    "currency": "NOK"
+  },
+  "SE0006800082": {
+    "name": "Handelsbanken EMEA (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000VC6O",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0006800090": {
+    "name": "Handelsbanken EMEA (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000VC6N",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0012167526": {
+    "name": "Handelsbanken EMEA (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000015KYC",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0012039881": {
+    "name": "Handelsbanken EMEA (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000171F0",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0011338417": {
+    "name": "Handelsbanken Emerging Markets Index (Criteria) (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000011ILW",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0011338425": {
+    "name": "Handelsbanken Emerging Markets Index (Criteria) (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000011ILX",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0011338441": {
+    "name": "Handelsbanken Emerging Markets Index (Criteria) (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000011ILZ",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0011338458": {
+    "name": "Handelsbanken Emerging Markets Index (Criteria) (A9 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000011IM0",
+    "share_class": "A9 NOK",
+    "currency": "NOK"
+  },
+  "SE0021147832": {
+    "name": "Handelsbanken Emerging Markets Index (Criteria) (B1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001I2OG",
+    "share_class": "B1 EUR",
+    "currency": "EUR"
+  },
+  "SE0005936945": {
+    "name": "Handelsbanken Europa (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000UJBS",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0005936952": {
+    "name": "Handelsbanken Europa (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000UJBT",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0010769554": {
+    "name": "Handelsbanken Europa (A10 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000010549",
+    "share_class": "A10 EUR",
+    "currency": "EUR"
+  },
+  "SE0010831842": {
+    "name": "Handelsbanken Europa (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F0000107A8",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0027598780": {
+    "name": "Handelsbanken Europa (A17 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001UJWJ",
+    "share_class": "A17 EUR",
+    "currency": "EUR"
+  },
+  "SE0005936978": {
+    "name": "Handelsbanken Europa (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000UJBV",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0005937000": {
+    "name": "Handelsbanken Europa (B1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000UJBY",
+    "share_class": "B1 EUR",
+    "currency": "EUR"
+  },
+  "SE0023439831": {
+    "name": "Handelsbanken Europa (B9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001PS6Q",
+    "share_class": "B9 EUR",
+    "currency": "EUR"
+  },
+  "SE0006789715": {
+    "name": "Handelsbanken Europa Index Criteria (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000VD4H",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0006789723": {
+    "name": "Handelsbanken Europa Index Criteria (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000VCTO",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0010831917": {
+    "name": "Handelsbanken Europa Index Criteria (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000107AE",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0010831925": {
+    "name": "Handelsbanken Europa Index Criteria (A9 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F0000107AF",
+    "share_class": "A9 NOK",
+    "currency": "NOK"
+  },
+  "SE0010769547": {
+    "name": "Handelsbanken Europa Index Criteria (B1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000104YX",
+    "share_class": "B1 EUR",
+    "currency": "EUR"
+  },
+  "SE0006789731": {
+    "name": "Handelsbanken Europa Småbolag (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000VCTI",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0006789756": {
+    "name": "Handelsbanken Europa Småbolag (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000VCTJ",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0010831875": {
+    "name": "Handelsbanken Europa Småbolag (A10 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000107AB",
+    "share_class": "A10 EUR",
+    "currency": "EUR"
+  },
+  "SE0010831883": {
+    "name": "Handelsbanken Europa Småbolag (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F0000107AC",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0027598798": {
+    "name": "Handelsbanken Europa Småbolag (A17 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000259E7",
+    "share_class": "A17 EUR",
+    "currency": "EUR"
+  },
+  "SE0012039030": {
+    "name": "Handelsbanken Europa Småbolag (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000152NF",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0027301235": {
+    "name": "Handelsbanken Fokus 100 (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00001TCRK",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0009580582": {
+    "name": "Handelsbanken Företagsobligation Investment Grade (NOK) (A11 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000YJ8S",
+    "share_class": "A11 NOK",
+    "currency": "NOK"
+  },
+  "SE0006510376": {
+    "name": "Handelsbanken Global (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000V7R7",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0006510384": {
+    "name": "Handelsbanken Global (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000V7R8",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0011061860": {
+    "name": "Handelsbanken Global (A10 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000109K3",
+    "share_class": "A10 EUR",
+    "currency": "EUR"
+  },
+  "SE0011527670": {
+    "name": "Handelsbanken Global (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000010YWS",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0027598822": {
+    "name": "Handelsbanken Global (A17 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000259EA",
+    "share_class": "A17 EUR",
+    "currency": "EUR"
+  },
+  "SE0012039204": {
+    "name": "Handelsbanken Global (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000016HGJ",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0019019662": {
+    "name": "Handelsbanken Global Digital (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001EZ4X",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0019019670": {
+    "name": "Handelsbanken Global Digital (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00001EZ4Y",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0019070582": {
+    "name": "Handelsbanken Global Digital (A10 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001EZ51",
+    "share_class": "A10 EUR",
+    "currency": "EUR"
+  },
+  "SE0019070590": {
+    "name": "Handelsbanken Global Digital (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00001EZ52",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0027598806": {
+    "name": "Handelsbanken Global Digital (A17 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000259E8",
+    "share_class": "A17 EUR",
+    "currency": "EUR"
+  },
+  "SE0019070574": {
+    "name": "Handelsbanken Global Digital (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001EZ50",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0013460904": {
+    "name": "Handelsbanken Global Högutdelande Criteria (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000014X0B",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0013460912": {
+    "name": "Handelsbanken Global Högutdelande Criteria (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000014X0C",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0013460938": {
+    "name": "Handelsbanken Global Högutdelande Criteria (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000014X0E",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0013460946": {
+    "name": "Handelsbanken Global Högutdelande Criteria (A9 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000014X0F",
+    "share_class": "A9 NOK",
+    "currency": "NOK"
+  },
+  "SE0013460961": {
+    "name": "Handelsbanken Global Högutdelande Criteria (B1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000014X0H",
+    "share_class": "B1 EUR",
+    "currency": "EUR"
+  },
+  "SE0025667231": {
+    "name": "Handelsbanken Global Index Core (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001T2FY",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0025667249": {
+    "name": "Handelsbanken Global Index Core (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00001T2FZ",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0025667264": {
+    "name": "Handelsbanken Global Index Core (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001T2G1",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0025667272": {
+    "name": "Handelsbanken Global Index Core (A9 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00001T2G2",
+    "share_class": "A9 NOK",
+    "currency": "NOK"
+  },
+  "SE0025667298": {
+    "name": "Handelsbanken Global Index Core (B1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001T2G4",
+    "share_class": "B1 EUR",
+    "currency": "EUR"
+  },
+  "SE0011309681": {
+    "name": "Handelsbanken Global Index Criteria (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000011IM3",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0011309699": {
+    "name": "Handelsbanken Global Index Criteria (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000011IM4",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0011309715": {
+    "name": "Handelsbanken Global Index Criteria (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000011IM6",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0011309723": {
+    "name": "Handelsbanken Global Index Criteria (A9 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000011IM7",
+    "share_class": "A9 NOK",
+    "currency": "NOK"
+  },
+  "SE0011309756": {
+    "name": "Handelsbanken Global Index Criteria (B1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001I2OH",
+    "share_class": "B1 EUR",
+    "currency": "EUR"
+  },
+  "SE0015382098": {
+    "name": "Handelsbanken Global Momentum (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000016JFR",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0015382106": {
+    "name": "Handelsbanken Global Momentum (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000016JFS",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0015661897": {
+    "name": "Handelsbanken Global Momentum (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000016SYZ",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0015659214": {
+    "name": "Handelsbanken Global Momentum (A9 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000016OAB",
+    "share_class": "A9 NOK",
+    "currency": "NOK"
+  },
+  "SE0011336783": {
+    "name": "Handelsbanken Global Selektiv (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000011IMH",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0011336791": {
+    "name": "Handelsbanken Global Selektiv (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000011IMI",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0012167476": {
+    "name": "Handelsbanken Global Selektiv (A10 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000013JIS",
+    "share_class": "A10 EUR",
+    "currency": "EUR"
+  },
+  "SE0011641927": {
+    "name": "Handelsbanken Global Selektiv (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000011IML",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0027598814": {
+    "name": "Handelsbanken Global Selektiv (A17 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000259E9",
+    "share_class": "A17 EUR",
+    "currency": "EUR"
+  },
+  "SE0011336817": {
+    "name": "Handelsbanken Global Selektiv (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000011IMK",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0011336833": {
+    "name": "Handelsbanken Global Selektiv (B1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000011IMM",
+    "share_class": "B1 EUR",
+    "currency": "EUR"
+  },
+  "SE0010323923": {
+    "name": "Handelsbanken Global Småbolag Index Criteria (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000ZMLK",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0010323931": {
+    "name": "Handelsbanken Global Småbolag Index Criteria (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000ZMLH",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0010323972": {
+    "name": "Handelsbanken Global Småbolag Index Criteria (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000013JL9",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0012167492": {
+    "name": "Handelsbanken Global Småbolag Index Criteria (A9 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000015KYG",
+    "share_class": "A9 NOK",
+    "currency": "NOK"
+  },
+  "SE0006789699": {
+    "name": "Handelsbanken Hälsovård (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000VCTP",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0006789707": {
+    "name": "Handelsbanken Hälsovård (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000VCTQ",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0012741171": {
+    "name": "Handelsbanken Hälsovård (A10 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000015KYH",
+    "share_class": "A10 EUR",
+    "currency": "EUR"
+  },
+  "SE0012741189": {
+    "name": "Handelsbanken Hälsovård (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000013TG2",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0027598707": {
+    "name": "Handelsbanken Hälsovård (A17 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000027DFL",
+    "share_class": "A17 EUR",
+    "currency": "EUR"
+  },
+  "SE0012039469": {
+    "name": "Handelsbanken Hälsovård (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000152NI",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0005965670": {
+    "name": "Handelsbanken Hållbar Energi (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000UI2C",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0005965688": {
+    "name": "Handelsbanken Hållbar Energi (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000UI2D",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0010920157": {
+    "name": "Handelsbanken Hållbar Energi (A10 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000107OY",
+    "share_class": "A10 EUR",
+    "currency": "EUR"
+  },
+  "SE0010920165": {
+    "name": "Handelsbanken Hållbar Energi (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F0000107OZ",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0027598699": {
+    "name": "Handelsbanken Hållbar Energi (A17 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000027DFK",
+    "share_class": "A17 EUR",
+    "currency": "EUR"
+  },
+  "SE0012039246": {
+    "name": "Handelsbanken Hållbar Energi (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000152NH",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0020180891": {
+    "name": "Handelsbanken Hållbar Global (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001HXJS",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0020180909": {
+    "name": "Handelsbanken Hållbar Global (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00001HXJT",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0020180842": {
+    "name": "Handelsbanken Hållbar Global (A10 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001HXJO",
+    "share_class": "A10 EUR",
+    "currency": "EUR"
+  },
+  "SE0020180859": {
+    "name": "Handelsbanken Hållbar Global (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00001HXJP",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0027598830": {
+    "name": "Handelsbanken Hållbar Global (A17 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000027043",
+    "share_class": "A17 EUR",
+    "currency": "EUR"
+  },
+  "SE0020180818": {
+    "name": "Handelsbanken Hållbar Global (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001HXJM",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0009696842": {
+    "name": "Handelsbanken Høyrente (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000ZIOK",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0010920181": {
+    "name": "Handelsbanken Høyrente (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F0000107ZG",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0020551695": {
+    "name": "Handelsbanken Infrastruktur och Beredskap (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001GZXE",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0020551703": {
+    "name": "Handelsbanken Infrastruktur och Beredskap (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00001GZXQ",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0020551745": {
+    "name": "Handelsbanken Infrastruktur och Beredskap (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001GZXO",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0020551752": {
+    "name": "Handelsbanken Infrastruktur och Beredskap (A9 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00001GZXP",
+    "share_class": "A9 NOK",
+    "currency": "NOK"
+  },
+  "SE0007756820": {
+    "name": "Handelsbanken Japan (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000WQ8Z",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0007756812": {
+    "name": "Handelsbanken Japan (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000WQ9A",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0010920215": {
+    "name": "Handelsbanken Japan (A10 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000107ZJ",
+    "share_class": "A10 EUR",
+    "currency": "EUR"
+  },
+  "SE0010920223": {
+    "name": "Handelsbanken Japan (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F0000107ZK",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0027598715": {
+    "name": "Handelsbanken Japan (A17 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000027DFM",
+    "share_class": "A17 EUR",
+    "currency": "EUR"
+  },
+  "SE0012039303": {
+    "name": "Handelsbanken Japan (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000152NJ",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0009696867": {
+    "name": "Handelsbanken Kort Rente Norge (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000YQR1",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0011898006": {
+    "name": "Handelsbanken Kort Rente Norge (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000011J0L",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0012728715": {
+    "name": "Handelsbanken Kreditt (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00001468U",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0012728723": {
+    "name": "Handelsbanken Kreditt (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00001468V",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0011670314": {
+    "name": "Handelsbanken Microcap Norden (A4 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000013JIU",
+    "share_class": "A4 EUR",
+    "currency": "EUR"
+  },
+  "SE0011670322": {
+    "name": "Handelsbanken Microcap Norden (A4 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000013JIV",
+    "share_class": "A4 NOK",
+    "currency": "NOK"
+  },
+  "SE0005851417": {
+    "name": "Handelsbanken Multi Asset 100 (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000UE2M",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0005851425": {
+    "name": "Handelsbanken Multi Asset 100 (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000UE2N",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0007157839": {
+    "name": "Handelsbanken Norden (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000VZOJ",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0007157847": {
+    "name": "Handelsbanken Norden (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000VZOM",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0010920314": {
+    "name": "Handelsbanken Norden (A10 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000107ZU",
+    "share_class": "A10 EUR",
+    "currency": "EUR"
+  },
+  "SE0010920322": {
+    "name": "Handelsbanken Norden (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F0000107ZV",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0027598723": {
+    "name": "Handelsbanken Norden (A17 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000027DFN",
+    "share_class": "A17 EUR",
+    "currency": "EUR"
+  },
+  "SE0012039527": {
+    "name": "Handelsbanken Norden (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000152NM",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0010127902": {
+    "name": "Handelsbanken Norden Index Criteria (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000ZNPE",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0010127910": {
+    "name": "Handelsbanken Norden Index Criteria (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000ZNPF",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0012040020": {
+    "name": "Handelsbanken Norden Index Criteria (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000013JIR",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0011310820": {
+    "name": "Handelsbanken Norden Index Criteria (A9 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F000010QBC",
+    "share_class": "A9 NOK",
+    "currency": "NOK"
+  },
+  "SE0010127936": {
+    "name": "Handelsbanken Norden Index Criteria (B1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001L8KC",
+    "share_class": "B1 EUR",
+    "currency": "EUR"
+  },
+  "SE0012040046": {
+    "name": "Handelsbanken Norden Index Criteria (B9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001PS6R",
+    "share_class": "B9 EUR",
+    "currency": "EUR"
+  },
+  "SE0005991718": {
+    "name": "Handelsbanken Norden Selektiv (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000UI24",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0005991726": {
+    "name": "Handelsbanken Norden Selektiv (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000UI25",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0010769570": {
+    "name": "Handelsbanken Norden Selektiv (A10 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001054B",
+    "share_class": "A10 EUR",
+    "currency": "EUR"
+  },
+  "SE0010920470": {
+    "name": "Handelsbanken Norden Selektiv (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F0000108FW",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0027598731": {
+    "name": "Handelsbanken Norden Selektiv (A17 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000027DFO",
+    "share_class": "A17 EUR",
+    "currency": "EUR"
+  },
+  "SE0005991742": {
+    "name": "Handelsbanken Norden Selektiv (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000UI27",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0005991775": {
+    "name": "Handelsbanken Norden Selektiv (B1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000UI2A",
+    "share_class": "B1 EUR",
+    "currency": "EUR"
+  },
+  "SE0023439856": {
+    "name": "Handelsbanken Norden Selektiv (B9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001PS6K",
+    "share_class": "B9 EUR",
+    "currency": "EUR"
+  },
+  "SE0006789798": {
+    "name": "Handelsbanken Nordiska Småbolag (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000VC6M",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0006789806": {
+    "name": "Handelsbanken Nordiska Småbolag (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000VC6L",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0010920504": {
+    "name": "Handelsbanken Nordiska Småbolag (A10 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000108G6",
+    "share_class": "A10 EUR",
+    "currency": "EUR"
+  },
+  "SE0010920512": {
+    "name": "Handelsbanken Nordiska Småbolag (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F0000108G7",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0027598749": {
+    "name": "Handelsbanken Nordiska Småbolag (A17 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000027DFQ",
+    "share_class": "A17 EUR",
+    "currency": "EUR"
+  },
+  "SE0012039568": {
+    "name": "Handelsbanken Nordiska Småbolag (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000152NN",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0017161326": {
+    "name": "Handelsbanken Nordiska Småbolag (B1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001DC3I",
+    "share_class": "B1 EUR",
+    "currency": "EUR"
+  },
+  "SE0023439864": {
+    "name": "Handelsbanken Nordiska Småbolag (B9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001PS6S",
+    "share_class": "B9 EUR",
+    "currency": "EUR"
+  },
+  "SE0021309978": {
+    "name": "Handelsbanken Norge (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001K118",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0009696750": {
+    "name": "Handelsbanken Norge (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000YQR3",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0010920553": {
+    "name": "Handelsbanken Norge (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F0000108FZ",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0009696875": {
+    "name": "Handelsbanken Obligasjon (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000YQR2",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0010920561": {
+    "name": "Handelsbanken Obligasjon (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F0000108G0",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0026141202": {
+    "name": "Handelsbanken Selection Fixed Income (A15 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001SY36",
+    "share_class": "A15 EUR",
+    "currency": "EUR"
+  },
+  "SE0026141244": {
+    "name": "Handelsbanken Selection Global Equities (A15 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001SY31",
+    "share_class": "A15 EUR",
+    "currency": "EUR"
+  },
+  "SE0026141277": {
+    "name": "Handelsbanken Selection Global Equities Criteria (A15 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001SY32",
+    "share_class": "A15 EUR",
+    "currency": "EUR"
+  },
+  "SE0026141293": {
+    "name": "Handelsbanken Selection Swedish Equities (A15 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001SY33",
+    "share_class": "A15 EUR",
+    "currency": "EUR"
+  },
+  "SE0026141327": {
+    "name": "Handelsbanken Selection Swedish Equities Criteria (A15 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001SY34",
+    "share_class": "A15 EUR",
+    "currency": "EUR"
+  },
+  "SE0010831206": {
+    "name": "Handelsbanken Svenska Småbolag (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000104YV",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0012039782": {
+    "name": "Handelsbanken Svenska Småbolag (A10 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001KM6F",
+    "share_class": "A10 EUR",
+    "currency": "EUR"
+  },
+  "SE0012039766": {
+    "name": "Handelsbanken Svenska Småbolag (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000152NO",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0019760877": {
+    "name": "Handelsbanken Sverige 100 Index Criteria (A9 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00001F1L1",
+    "share_class": "A9 NOK",
+    "currency": "NOK"
+  },
+  "SE0022421368": {
+    "name": "Handelsbanken Sverige LM Index (A9 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00001NGBB",
+    "share_class": "A9 NOK",
+    "currency": "NOK"
+  },
+  "SE0007756853": {
+    "name": "Handelsbanken Sverige Selektiv (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000WQ90",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0010921304": {
+    "name": "Handelsbanken Sverige Selektiv (A10 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000108TS",
+    "share_class": "A10 EUR",
+    "currency": "EUR"
+  },
+  "SE0027598756": {
+    "name": "Handelsbanken Sverige Selektiv (A17 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F000027DFP",
+    "share_class": "A17 EUR",
+    "currency": "EUR"
+  },
+  "SE0007756838": {
+    "name": "Handelsbanken Sverige Selektiv (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000WQ91",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0010769539": {
+    "name": "Handelsbanken Sverige Selektiv (B1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000104YW",
+    "share_class": "B1 EUR",
+    "currency": "EUR"
+  },
+  "SE0023313432": {
+    "name": "Handelsbanken Sverige Selektiv (B9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001PS6M",
+    "share_class": "B9 EUR",
+    "currency": "EUR"
+  },
+  "SE0006789772": {
+    "name": "Handelsbanken Tillväxtmarknad (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000VCTR",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0006789764": {
+    "name": "Handelsbanken Tillväxtmarknad (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000VD4I",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0010921361": {
+    "name": "Handelsbanken Tillväxtmarknad (A10 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000108TY",
+    "share_class": "A10 EUR",
+    "currency": "EUR"
+  },
+  "SE0010921379": {
+    "name": "Handelsbanken Tillväxtmarknad (A10 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F0000108TZ",
+    "share_class": "A10 NOK",
+    "currency": "NOK"
+  },
+  "SE0027598855": {
+    "name": "Handelsbanken Tillväxtmarknad (A17 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000259ED",
+    "share_class": "A17 EUR",
+    "currency": "EUR"
+  },
+  "SE0012039840": {
+    "name": "Handelsbanken Tillväxtmarknad (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000152NP",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0006800140": {
+    "name": "Handelsbanken USA Index Criteria (A1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00000VC6H",
+    "share_class": "A1 EUR",
+    "currency": "EUR"
+  },
+  "SE0006800157": {
+    "name": "Handelsbanken USA Index Criteria (A1 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F00000VC6G",
+    "share_class": "A1 NOK",
+    "currency": "NOK"
+  },
+  "SE0010921403": {
+    "name": "Handelsbanken USA Index Criteria (A9 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F0000108U5",
+    "share_class": "A9 EUR",
+    "currency": "EUR"
+  },
+  "SE0010921411": {
+    "name": "Handelsbanken USA Index Criteria (A9 NOK)",
+    "provider": "handelsbanken",
+    "security_id": "F0000108U6",
+    "share_class": "A9 NOK",
+    "currency": "NOK"
+  },
+  "SE0021147840": {
+    "name": "Handelsbanken USA Index Criteria (B1 EUR)",
+    "provider": "handelsbanken",
+    "security_id": "F00001I2OI",
+    "share_class": "B1 EUR",
+    "currency": "EUR"
   },
   "SE0000837056": {
     "name": "Länsförsäkringar Asienfond A",
@@ -3888,6 +5569,206 @@
     "name": "SEB Östeuropafond A",
     "provider": "seb"
   },
+  "LU0133010263": {
+    "name": "SEB Corporate Bond Fund EUR D (EUR)",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "LU0037256269": {
+    "name": "SEB Emerging Marketsfond C USD - Lux",
+    "provider": "seb",
+    "currency": "USD"
+  },
+  "SE0026526568": {
+    "name": "SEB Europa Indexnära A (EUR)",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "SE0026526584": {
+    "name": "SEB Europa Indexnära C (EUR) Utd",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "SE0026526592": {
+    "name": "SEB Europa Indexnära D (EUR)",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "SE0026526725": {
+    "name": "SEB Europa Indexnära F (EUR) Utd",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "SE0026526634": {
+    "name": "SEB Europa Indexnära H (EUR) Villkor",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "SE0026526642": {
+    "name": "SEB Europa Indexnära I (EUR) Utd Villkor",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "LU0099984899": {
+    "name": "SEB Europafond Småbolag D EUR - Lux utd",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "LU0030166507": {
+    "name": "SEB Europe Equity Fund C EUR",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "LU0427863906": {
+    "name": "SEB Europe Equity Fund D EUR",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "LU1791748558": {
+    "name": "SEB Europe Equity Fund UC EUR",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "LU2412067188": {
+    "name": "SEB Europe Equity Fund ZC EUR",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "SE0025491780": {
+    "name": "SEB European Defence & Security Fund C",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "SE0025491822": {
+    "name": "SEB European Defence & Security Fund G Villkor",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "LU0256624742": {
+    "name": "SEB Fund 1 - SEB Asset Selection Fund C (EUR)",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "LU0389150375": {
+    "name": "SEB Global All Countries Indexnära C (USD) - Lux",
+    "provider": "seb",
+    "currency": "USD"
+  },
+  "LU0122113094": {
+    "name": "SEB Global Climate Opportunity Fund C (EUR)",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "LU1791748632": {
+    "name": "SEB Global Climate Opportunity Fund UC (EUR)",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "LU0030158231": {
+    "name": "SEB Global Focus Fund C (USD)",
+    "provider": "seb",
+    "currency": "USD"
+  },
+  "LU0456547701": {
+    "name": "SEB Global High Yield Fund C (EUR)",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "LU0428578230": {
+    "name": "SEB Global High Yield Fund C (H-NOK)",
+    "provider": "seb",
+    "currency": "NOK"
+  },
+  "LU0120526693": {
+    "name": "SEB Global High Yield Fund D (EUR)",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "LU2464403281": {
+    "name": "SEB Global High Yield Fund IC H-NOK",
+    "provider": "seb",
+    "currency": "NOK"
+  },
+  "LU2086633489": {
+    "name": "SEB Global High Yield IC (EUR)",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "LU0030165871": {
+    "name": "SEB Nordic Future Opportunity C EUR",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "LU0427864201": {
+    "name": "SEB Pensionsfond C USD - Lux",
+    "provider": "seb",
+    "currency": "USD"
+  },
+  "LU0044480142": {
+    "name": "SEB Pensionsfond D USD - Lux utd",
+    "provider": "seb",
+    "currency": "USD"
+  },
+  "LU0030166176": {
+    "name": "SEB US Focus Core Fund C (USD)",
+    "provider": "seb",
+    "currency": "USD"
+  },
+  "LU1267950845": {
+    "name": "SEB US Focus Core Fund IC (USD)",
+    "provider": "seb",
+    "currency": "USD"
+  },
+  "LU1726276501": {
+    "name": "SEB US Focus Core Fund ZC (USD)",
+    "provider": "seb",
+    "currency": "USD"
+  },
+  "SE0026526428": {
+    "name": "SEB USA Indexnära A (EUR)",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "SE0026526477": {
+    "name": "SEB USA Indexnära C (USD)",
+    "provider": "seb",
+    "currency": "USD"
+  },
+  "SE0026526485": {
+    "name": "SEB USA Indexnära D (EUR) Utd",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "SE0026526493": {
+    "name": "SEB USA Indexnära E (USD) Utd",
+    "provider": "seb",
+    "currency": "USD"
+  },
+  "SE0026526501": {
+    "name": "SEB USA Indexnära F (EUR)",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "SE0026526519": {
+    "name": "SEB USA Indexnära G (USD)",
+    "provider": "seb",
+    "currency": "USD"
+  },
+  "SE0026526535": {
+    "name": "SEB USA Indexnära I (EUR) Utd",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "SE0026526543": {
+    "name": "SEB USA Indexnära J (EUR) Villkor",
+    "provider": "seb",
+    "currency": "EUR"
+  },
+  "SE0026526550": {
+    "name": "SEB USA Indexnära K (EUR) Utd Villkor",
+    "provider": "seb",
+    "currency": "EUR"
+  },
   "SE0000810756": {
     "name": "Skandia Asien",
     "provider": "skandia"
@@ -4353,6 +6234,346 @@
     "name": "Storebrand USA Plus A SEK",
     "provider": "storebrand"
   },
+  "NO0010317282": {
+    "name": "Delphi Global A",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "NO0010039670": {
+    "name": "Delphi Nordic A",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0013801404": {
+    "name": "Storebrand Emerging Markets A EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0017911076": {
+    "name": "Storebrand Emerging Markets A NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0018535890": {
+    "name": "Storebrand Emerging Markets A USD",
+    "provider": "storebrand",
+    "currency": "USD"
+  },
+  "SE0013801412": {
+    "name": "Storebrand Emerging Markets C EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0017911084": {
+    "name": "Storebrand Emerging Markets C NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0015797469": {
+    "name": "Storebrand Emerging Markets Plus A EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0018742041": {
+    "name": "Storebrand Emerging Markets Plus A NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0018535957": {
+    "name": "Storebrand Emerging Markets Plus A USD",
+    "provider": "storebrand",
+    "currency": "USD"
+  },
+  "SE0021626561": {
+    "name": "Storebrand Emerging Markets Plus B EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0015797477": {
+    "name": "Storebrand Emerging Markets Plus C EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0018742058": {
+    "name": "Storebrand Emerging Markets Plus C NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0013801438": {
+    "name": "Storebrand Europa A EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0017911092": {
+    "name": "Storebrand Europa A NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0013801446": {
+    "name": "Storebrand Europa C EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0017911100": {
+    "name": "Storebrand Europa C NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0015797493": {
+    "name": "Storebrand Europa Plus A EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0017911274": {
+    "name": "Storebrand Europa Plus A NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0015797501": {
+    "name": "Storebrand Europa Plus C EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0017911282": {
+    "name": "Storebrand Europa Plus C NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0013801453": {
+    "name": "Storebrand Global All Countries A EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0013801461": {
+    "name": "Storebrand Global All Countries C EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0022242749": {
+    "name": "Storebrand Global Corporate Bond IG 4-6Y A EUR H",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0022060745": {
+    "name": "Storebrand Global Corporate Bond IG 4-6Y A NOK H",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0022242731": {
+    "name": "Storebrand Global Corporate Bond IG 4-6Y C NOK H",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0017832082": {
+    "name": "Storebrand Global High Dividend Low Volatility A EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0018742074": {
+    "name": "Storebrand Global High Dividend Low Volatility A NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0017832074": {
+    "name": "Storebrand Global High Dividend Low Volatility C EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0018742082": {
+    "name": "Storebrand Global High Dividend Low Volatility C NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "NO0010839640": {
+    "name": "Storebrand Global Indeks A4",
+    "provider": "storebrand",
+    "currency": "USD"
+  },
+  "NO0010346422": {
+    "name": "Storebrand Global Multifactor A",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0017832108": {
+    "name": "Storebrand Global Multifactor A EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0017832090": {
+    "name": "Storebrand Global Multifactor C EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0015797519": {
+    "name": "Storebrand Global Plus A EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0020358125": {
+    "name": "Storebrand Global Plus A NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0018397085": {
+    "name": "Storebrand Global Plus A USD",
+    "provider": "storebrand",
+    "currency": "USD"
+  },
+  "SE0021921103": {
+    "name": "Storebrand Global Plus B EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0015797436": {
+    "name": "Storebrand Global Plus C EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0020358133": {
+    "name": "Storebrand Global Plus C NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0018536286": {
+    "name": "Storebrand Global Plus C USD",
+    "provider": "storebrand",
+    "currency": "USD"
+  },
+  "SE0015797451": {
+    "name": "Storebrand Global Solutions A EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0018536302": {
+    "name": "Storebrand Global Solutions A USD",
+    "provider": "storebrand",
+    "currency": "USD"
+  },
+  "SE0015797485": {
+    "name": "Storebrand Global Solutions C EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0018536310": {
+    "name": "Storebrand Global Solutions C USD",
+    "provider": "storebrand",
+    "currency": "USD"
+  },
+  "NO0008000973": {
+    "name": "Storebrand Global Value A",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0026224255": {
+    "name": "Storebrand Grön Obligation A EUR H",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "NO0010704265": {
+    "name": "Storebrand Indeks Norge A",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0013801479": {
+    "name": "Storebrand Japan A EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0017911118": {
+    "name": "Storebrand Japan A NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0013801487": {
+    "name": "Storebrand Japan C EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0017911126": {
+    "name": "Storebrand Japan C NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "NO0008000783": {
+    "name": "Storebrand Norge A",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "NO0010788284": {
+    "name": "Storebrand Norge Horisont A",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0017832009": {
+    "name": "Storebrand Sverige A NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0017832041": {
+    "name": "Storebrand Sverige C NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0017911290": {
+    "name": "Storebrand Sverige Plus A NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0017911308": {
+    "name": "Storebrand Sverige Plus C NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0017911191": {
+    "name": "Storebrand Sverige Småbolag Plus A NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0017911209": {
+    "name": "Storebrand Sverige Småbolag Plus C NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0013801396": {
+    "name": "Storebrand USA A EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0017911134": {
+    "name": "Storebrand USA A NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0013801388": {
+    "name": "Storebrand USA C EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0017911142": {
+    "name": "Storebrand USA C NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0017485345": {
+    "name": "Storebrand USA Plus A EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0017911217": {
+    "name": "Storebrand USA Plus A NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
+  "SE0017485352": {
+    "name": "Storebrand USA Plus C EUR",
+    "provider": "storebrand",
+    "currency": "EUR"
+  },
+  "SE0017911225": {
+    "name": "Storebrand USA Plus C NOK",
+    "provider": "storebrand",
+    "currency": "NOK"
+  },
   "SE0000709123": {
     "name": "Swedbank Robur Ny Teknik A",
     "provider": "swedbank_robur"
@@ -4762,5 +6983,195 @@
   "SE0000539470": {
     "name": "Swedbank Robur USA A",
     "provider": "swedbank_robur"
+  },
+  "SE0013876968": {
+    "name": "Swedbank Robur Access Asien C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0013876950": {
+    "name": "Swedbank Robur Access Edge Emerging Markets C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0015192331": {
+    "name": "Swedbank Robur Access Edge Europe C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0015192349": {
+    "name": "Swedbank Robur Access Edge Global C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0013876927": {
+    "name": "Swedbank Robur Access Edge Japan C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0015192315": {
+    "name": "Swedbank Robur Access Edge Sweden C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0015192323": {
+    "name": "Swedbank Robur Access Edge USA C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0027397530": {
+    "name": "Swedbank Robur Asienfond C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0015948617": {
+    "name": "Swedbank Robur Corporate Bond Europe C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0015948609": {
+    "name": "Swedbank Robur Corporate Bond Europe High Yield C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0017072416": {
+    "name": "Swedbank Robur Corporate Bond Nordic C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0025667199": {
+    "name": "Swedbank Robur Corporate Bond Nordic High Yield C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0019354200": {
+    "name": "Swedbank Robur Emerging Europe C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0014261897": {
+    "name": "Swedbank Robur Fastighet C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0029504588": {
+    "name": "Swedbank Robur Food and Water C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0029504596": {
+    "name": "Swedbank Robur Food and Water E",
+    "provider": "swedbank_robur",
+    "currency": "NOK"
+  },
+  "SE0026852444": {
+    "name": "Swedbank Robur Global Emerging Markets E",
+    "provider": "swedbank_robur",
+    "currency": "NOK"
+  },
+  "SE0014261756": {
+    "name": "Swedbank Robur Global High Dividend C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0014261889": {
+    "name": "Swedbank Robur Global Impact C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0029504539": {
+    "name": "Swedbank Robur Global Systematic C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0029504547": {
+    "name": "Swedbank Robur Global Systematic E",
+    "provider": "swedbank_robur",
+    "currency": "NOK"
+  },
+  "SE0026852410": {
+    "name": "Swedbank Robur Globalfond E",
+    "provider": "swedbank_robur",
+    "currency": "NOK"
+  },
+  "SE0014261871": {
+    "name": "Swedbank Robur Healthcare C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0026852428": {
+    "name": "Swedbank Robur Healthcare E",
+    "provider": "swedbank_robur",
+    "currency": "NOK"
+  },
+  "SE0027397514": {
+    "name": "Swedbank Robur New Energy C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0025667215": {
+    "name": "Swedbank Robur Security and Defence C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0026852451": {
+    "name": "Swedbank Robur Security and Defence E",
+    "provider": "swedbank_robur",
+    "currency": "NOK"
+  },
+  "SE0026821472": {
+    "name": "Swedbank Robur Small Cap Europe C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0026852436": {
+    "name": "Swedbank Robur Small Cap USA E",
+    "provider": "swedbank_robur",
+    "currency": "NOK"
+  },
+  "SE0027397498": {
+    "name": "Swedbank Robur Sverige C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0014261764": {
+    "name": "Swedbank Robur Technology C",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0026852469": {
+    "name": "Swedbank Robur Technology E",
+    "provider": "swedbank_robur",
+    "currency": "NOK"
+  },
+  "SE0014263281": {
+    "name": "Swedbank Savings Fund 100 N",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0017833270": {
+    "name": "Swedbank Savings Fund 100 S",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0014263273": {
+    "name": "Swedbank Savings Fund 30 N",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0017858913": {
+    "name": "Swedbank Savings Fund 30 S",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0014263299": {
+    "name": "Swedbank Savings Fund 60 N",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
+  },
+  "SE0017833288": {
+    "name": "Swedbank Savings Fund 60 S",
+    "provider": "swedbank_robur",
+    "currency": "EUR"
   }
 }

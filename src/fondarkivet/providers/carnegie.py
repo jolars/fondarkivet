@@ -38,6 +38,7 @@ def parse_quote(share_classes: dict[str, dict], fund: Fund) -> Quote:
         Decimal(entry["nav"]),
         entry["currency"],
         SOURCE,
+        expected_currency=fund.currency,
     )
 
 

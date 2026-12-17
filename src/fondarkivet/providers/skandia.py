@@ -15,7 +15,7 @@ SOURCE = "https://markets.ft.com/data/funds/tearsheet/summary"
 
 
 def _fetch_quote(fund: Fund) -> Quote:
-    symbol = f"{fund.isin}:SEK"
+    symbol = f"{fund.isin}:{fund.currency}"
     url = f"{SOURCE}?s={symbol}"
     request = Request(
         url, headers={"User-Agent": "Fondarkivet (+https://fondarkivet.se/)"}
@@ -30,7 +30,9 @@ def _fetch_quote(fund: Fund) -> Quote:
     quote = page.select_one(".mod-tearsheet-overview__quote")
     if quote is None:
         raise ValueError(f"Missing FT quote for {fund.isin}")
-    label = quote.find("span", class_="mod-ui-data-list__label", string="Price (SEK)")
+    label = quote.find(
+        "span", class_="mod-ui-data-list__label", string=f"Price ({fund.currency})"
+    )
     value = (
         label.find_next_sibling("span", class_="mod-ui-data-list__value")
         if label is not None
@@ -52,8 +54,9 @@ def _fetch_quote(fund: Fund) -> Quote:
         fund.name,
         datetime.strptime(valuation[1], "%b %d %Y").date(),
         Decimal(price.replace(",", "")),
-        "SEK",
+        fund.currency,
         url,
+        expected_currency=fund.currency,
     )
 
 

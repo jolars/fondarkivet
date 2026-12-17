@@ -1,4 +1,4 @@
-"""Read SEK NAVs from DNB Asset Management's Swedish fund list."""
+"""Read NAVs from DNB Asset Management's Swedish fund list."""
 
 import json
 from datetime import datetime
@@ -42,14 +42,14 @@ def fetch_share_classes() -> dict[str, dict]:
         if fund.get("fundUmbrella") not in {"DNB UCITS", "DNB Fund"}:
             continue
         for share_class in fund["classes"]:
-            if share_class["currency"] != "SEK" or "SE" not in share_class["markets"]:
+            if "SE" not in share_class["markets"]:
                 continue
             isin = share_class["isin"]
             if isin in classes:
                 raise ValueError(f"Duplicate DNB share class for {isin}")
             classes[isin] = share_class | {"category": categories.get(fund["type"])}
     if not classes:
-        raise ValueError("Missing SEK share classes in DNB's Swedish fund list")
+        raise ValueError("Missing share classes in DNB's Swedish fund list")
     return classes
 
 
@@ -65,6 +65,7 @@ def parse_quote(share_classes: dict[str, dict], fund: Fund) -> Quote:
         Decimal(str(share_class["fundNav"])),
         share_class["currency"],
         LIST_URL,
+        expected_currency=fund.currency,
     )
 
 

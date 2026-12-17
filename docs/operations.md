@@ -6,14 +6,14 @@ Edit the [fund registry](../src/fondarkivet/fund_registry.json) to add, rename,
 or stop collecting a share class. Use its ISIN as the key, set `name` to the
 name you want in the public catalog, and set `provider` to the source of the
 NAV. For example, IKC Avkastningsfond uses `nordnet` because Nordnet supplies
-its quote.
+its quote. Set `currency` to the share class's published NAV currency when it
+differs from SEK.
 
 - `avanza` requires the fund's numeric `page_id` from its Avanza fund page URL.
 - `handelsbanken` requires `security_id` and the expected `share_class`.
-- `nordnet` and `spiltan` require the fund page's `slug`.
-- For Nordnet share classes, set `currency` to the published NAV currency when
-  it differs from SEK. Set `market` to `fi`, `no`, or `dk` if the fund page is
-  on the Finnish, Norwegian, or Danish site.
+- `nordea`, `nordnet`, and `spiltan` require the fund page's `slug`.
+- For Nordnet, set `market` to `fi`, `no`, or `dk` if the fund page is on the
+  Finnish, Norwegian, or Danish site.
 - `plus` requires the fund page's `slug` and numeric `page_id`.
 
 The other providers look up funds by ISIN. Removing an entry stops collecting

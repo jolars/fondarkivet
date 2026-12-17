@@ -17,6 +17,7 @@ from fondarkivet.providers import (
     danske_invest,
     dnb,
     fondlista,
+    handelsbanken,
     lansforsakringar,
     nordea,
     nordnet,
@@ -52,15 +53,16 @@ class ProviderTest(unittest.TestCase):
         self.assertEqual(list(result.quotes), ["SE0000000001", "SE0000000002"])
         self.assertEqual(result.failures, {})
 
-    def test_danske_invest_collects_dated_sek_navs_from_swedish_lists(self):
+    def test_danske_invest_collects_navs_in_the_registered_currency(self):
         funds = [
             Fund("LU1349997640", "Danske Invest SICAV Aktiv Förmögenhetsförvaltning"),
             Fund("GG00BM7S1D05", "Danske Invest PCC Limited Hedge"),
-            Fund("LU0087139933", "Other currency"),
+            Fund("LU0087139933", "Euro class", currency="EUR"),
+            Fund("LU0010000010", "Currency mismatch"),
             Fund("LU1678982460", "Missing NAV"),
             Fund("LU2282194526", "Zero NAV"),
         ]
-        retail, alternative, other_currency, missing, zero = funds
+        retail, alternative, euro, mismatch, missing, zero = funds
 
         def row(fund, currency, nav, day="27.11.2026"):
             return f"""
@@ -90,7 +92,8 @@ class ProviderTest(unittest.TestCase):
                 side_effect=[
                     page(
                         row(retail, "SEK", "4.701,77"),
-                        row(other_currency, "EUR", "9,2"),
+                        row(euro, "EUR", "9,2"),
+                        row(mismatch, "EUR", "9,2"),
                     ),
                     page(row(missing, "SEK", "-", "-")),
                     page(row(zero, "SEK", "0,00")),
@@ -103,7 +106,9 @@ class ProviderTest(unittest.TestCase):
 
         urls = [danske_invest.LIST_URL.format(group) for group in (74, 33, 77, 116)]
         self.assertEqual([call.args[0] for call in fetch.call_args_list], urls)
-        self.assertEqual(result.quotes.keys(), {retail.isin, alternative.isin})
+        self.assertEqual(
+            result.quotes.keys(), {retail.isin, alternative.isin, euro.isin}
+        )
         self.assertEqual(
             result.quotes[retail.isin],
             (
@@ -118,11 +123,11 @@ class ProviderTest(unittest.TestCase):
             ),
         )
         self.assertEqual(result.quotes[alternative.isin][1]["source_url"], urls[-1])
+        self.assertEqual(result.quotes[euro.isin][1]["nav"], "9.2")
+        self.assertEqual(result.quotes[euro.isin][1]["currency"], "EUR")
         self.assertEqual(
             result.failures,
-            dict.fromkeys(
-                (other_currency.isin, missing.isin, zero.isin), "danske_invest"
-            ),
+            dict.fromkeys((mismatch.isin, missing.isin, zero.isin), "danske_invest"),
         )
 
     def test_nordea_uses_the_matching_share_class_nav_in_sek(self):
@@ -266,7 +271,8 @@ class ProviderTest(unittest.TestCase):
 
     def test_dnb_collects_share_classes_from_one_swedish_fund_list(self):
         fund = Fund("NO0010827819", "DNB Teknologi S SEK")
-        other_currency = Fund("NO0010337678", "DNB Teknologi A")
+        euro = Fund("LU0302296495", "DNB Fund Technology", currency="EUR")
+        other_market = Fund("NO0010337678", "DNB Teknologi A", currency="NOK")
         undated = Fund("NO0012740127", "DNB Europe Index S SEK")
         details = {
             "isin": fund.isin,
@@ -287,7 +293,13 @@ class ProviderTest(unittest.TestCase):
                     "fundUmbrella": "DNB UCITS",
                     "classes": [
                         details,
-                        details | {"isin": other_currency.isin, "currency": "NOK"},
+                        details | {"isin": euro.isin, "currency": "EUR"},
+                        details
+                        | {
+                            "isin": other_market.isin,
+                            "currency": "NOK",
+                            "markets": ["NO"],
+                        },
                         details | {"isin": undated.isin, "date": None},
                     ],
                 }
@@ -300,7 +312,7 @@ class ProviderTest(unittest.TestCase):
             patch.object(
                 collector,
                 "registry",
-                return_value={"dnb": [fund, other_currency, undated]},
+                return_value={"dnb": [fund, euro, other_market, undated]},
             ),
             patch.object(dnb, "open_url", return_value=BytesIO(data.encode())) as fetch,
             self.assertLogs("fondarkivet.collector", level="WARNING"),
@@ -313,8 +325,9 @@ class ProviderTest(unittest.TestCase):
         self.assertEqual(request.get_header("Rsc"), "1")
         self.assertEqual(request.get_header("Cookie"), dnb.MARKET_COOKIE)
         self.assertEqual(
-            result.failures, {other_currency.isin: "dnb", undated.isin: "dnb"}
+            result.failures, {other_market.isin: "dnb", undated.isin: "dnb"}
         )
+        self.assertEqual(result.quotes[euro.isin][1]["currency"], "EUR")
         self.assertEqual(
             result.quotes[fund.isin],
             (
@@ -341,7 +354,7 @@ class ProviderTest(unittest.TestCase):
             },
         )
 
-    def test_seb_requires_the_registered_share_class_and_a_dated_sek_nav(self):
+    def test_seb_requires_the_registered_share_class_and_a_dated_nav(self):
         fund = Fund("SE0000775298", "SEB Sverigefond")
         payload = {
             "isin": fund.isin,
@@ -374,10 +387,38 @@ class ProviderTest(unittest.TestCase):
             payload["price"]["currency"] = "EUR"
             with self.assertRaises(ValueError):
                 seb.fetch_quotes([fund])
-            payload["price"]["currency"] = "SEK"
+            payload["currency"] = "EUR"
+            euro = replace(fund, currency="EUR")
+            _, quote = seb.fetch_quotes([euro])[fund.isin]
+            self.assertEqual(quote["currency"], "EUR")
             del payload["price"]["lastUpdated"]
             with self.assertRaises(KeyError):
-                seb.fetch_quotes([fund])
+                seb.fetch_quotes([euro])
+
+    def test_handelsbanken_reads_the_currency_of_the_matching_share_class(self):
+        fund = Fund(
+            "SE0008103048",
+            "Handelsbanken Aktiv 30 (A1 NOK)",
+            security_id="F00000WWR8",
+            share_class="A1 NOK",
+            currency="NOK",
+        )
+        sections = {
+            "fund_information": {
+                "isin": fund.isin,
+                "fundCompany": "Handelsbanken Fonder AB",
+                "shareClass": fund.share_class,
+                "navKurs": "1\u00a0234,56 NOK (2026-01-02)",
+            }
+        }
+        with patch.object(handelsbanken, "fetch_sections", return_value=sections):
+            _, quote = handelsbanken.fetch_quotes([fund])[fund.isin]
+            with self.assertRaises(ValueError):
+                handelsbanken.fetch_quotes([replace(fund, currency="SEK")])
+
+        self.assertEqual(quote["currency"], "NOK")
+        self.assertEqual(quote["nav"], "1234.56")
+        self.assertEqual(quote["date"], "2026-01-02")
 
     def test_seb_collection_retries_an_incomplete_response(self):
         fund = Fund("SE0000775298", "SEB Sverigefond")

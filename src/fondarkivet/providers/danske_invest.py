@@ -1,4 +1,4 @@
-"""Read SEK NAVs from Danske Invest's Swedish fund lists."""
+"""Read NAVs from Danske Invest's Swedish fund lists."""
 
 import re
 from datetime import datetime
@@ -73,6 +73,7 @@ def parse_quote(share_classes: dict[str, ListedNAV], fund: Fund) -> Quote:
         swedish_decimal(nav.replace(".", "")),
         currency,
         url,
+        expected_currency=fund.currency,
     )
 
 

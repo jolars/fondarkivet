@@ -4,7 +4,7 @@ import re
 from datetime import date
 
 from ..funds import Fund
-from ..quotes import SWEDISH_PRICE, Quote, make_quote, swedish_decimal
+from ..quotes import CURRENCY, SWEDISH_PRICE, Quote, make_quote, swedish_decimal
 from .fondlista import fetch_sections
 
 SOURCE = "https://handelsbanken.fondlista.se"
@@ -23,7 +23,7 @@ def _fetch_quote(fund: Fund) -> Quote:
     ):
         raise ValueError(f"Unexpected Handelsbanken fund details for {isin}")
     match = re.fullmatch(
-        rf"({SWEDISH_PRICE})\s+(SEK)\s+\((\d{{4}}-\d{{2}}-\d{{2}})\)",
+        rf"({SWEDISH_PRICE})\s+({CURRENCY.pattern})\s+\((\d{{4}}-\d{{2}}-\d{{2}})\)",
         fields["navKurs"],
     )
     if not match:
@@ -35,6 +35,7 @@ def _fetch_quote(fund: Fund) -> Quote:
         swedish_decimal(match[1]),
         match[2],
         url,
+        expected_currency=fund.currency,
     )
 
 

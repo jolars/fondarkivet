@@ -23,7 +23,7 @@ def fetch_details(fund: Fund, url: str) -> dict:
     if (
         details["isin"] != fund.isin
         or details["issuer"]["companyName"] not in ISSUERS
-        or details["currency"] != "SEK"
+        or details["currency"] != fund.currency
     ):
         raise ValueError(f"Unexpected SEB fund details for {fund.isin}")
     return details
@@ -39,6 +39,7 @@ def _fetch_quote(fund: Fund) -> Quote:
         Decimal(str(price["nav"])),
         price["currency"],
         url,
+        expected_currency=fund.currency,
     )
 
 

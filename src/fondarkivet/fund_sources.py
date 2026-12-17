@@ -74,6 +74,8 @@ def _amf_fetch(fund: Fund) -> tuple[str, Values]:
 
 def _dnb_fetch(share_classes: dict[str, dict], fund: Fund) -> tuple[str, Values]:
     details = share_classes[fund.isin]
+    if details["currency"] != fund.currency:
+        raise ValueError(f"Unexpected DNB currency for {fund.isin}")
     management_fee = details.get("managementFee")
     distribution = {
         "Ackumulativ": "accumulating",
@@ -100,7 +102,7 @@ def _handelsbanken_fetch(fund: Fund) -> tuple[str, Values]:
         facts.get("isin") != fund.isin
         or facts.get("shareClass") != fund.share_class
         or facts.get("fundCompany") != "Handelsbanken Fonder AB"
-        or facts.get("universeCurrency") != "SEK"
+        or facts.get("universeCurrency") != fund.currency
     ):
         raise ValueError(f"Unexpected Handelsbanken fund facts for {fund.isin}")
     fees = sections.get("fees", {})
@@ -138,7 +140,7 @@ def _lansforsakringar_fetch(fund: Fund) -> tuple[str, Values]:
     url = f"https://lf-be.fondlista.se/api/universe/details?webId=1&isin={fund.isin}"
     sections = fetch_sections(url, lansforsakringar.SOURCE)
     facts = sections.get("fund_facts", {})
-    if facts.get("isin") != fund.isin or facts.get("baseCurrency") != "SEK":
+    if facts.get("isin") != fund.isin or facts.get("baseCurrency") != fund.currency:
         raise ValueError(f"Unexpected Länsförsäkringar fund facts for {fund.isin}")
     fees = sections.get("fees", {})
     return url, (
@@ -292,7 +294,7 @@ def _spiltan_fetch(fund: Fund) -> tuple[str, Values]:
 def _storebrand_fetch(fund: Fund) -> tuple[str, Values]:
     url = storebrand.source_url(fund)
     details = fetch_details(fund, url)
-    if details["LastPrice"]["Currency"]["Id"] != "SEK":
+    if details["LastPrice"]["Currency"]["Id"] != fund.currency:
         raise ValueError(f"Unexpected Storebrand currency for {fund.isin}")
     kid = details.get("KID") or {}
     management = details.get("ActualManagementFee")
@@ -321,7 +323,7 @@ def _storebrand_fetch(fund: Fund) -> tuple[str, Values]:
 def _swedbank_robur_fetch(fund: Fund) -> tuple[str, Values]:
     url = swedbank_robur.source_url(fund)
     details, soup = swedbank_robur.fetch_details(fund, url)
-    if details.get("priceCurrency") != "SEK":
+    if details.get("priceCurrency") != fund.currency:
         raise ValueError(f"Unexpected Swedbank Robur currency for {fund.isin}")
     facts = {
         label.get_text(" ", strip=True): value.get_text(" ", strip=True)
