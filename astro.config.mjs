@@ -4,7 +4,7 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
 const apiExport = new URL("./site/", import.meta.url);
-const apiPath = /^v1\/(?:funds\.json|nav\/(?:status\.json|(?:latest|[A-Z]{2}[A-Z0-9]{9}[0-9])\.csv)|fund-data\/(?:latest|[A-Z]{2}[A-Z0-9]{9}[0-9])\.json)$/;
+const apiPath = /^v1\/(?:funds\.json|nav\/(?:status\.json|(?:latest|[A-Z]{2}[A-Z0-9]{9}[0-9])\.csv)|fund-data\/(?:latest|[A-Z]{2}[A-Z0-9]{9}[0-9])\.json|portfolios\/(?:index|[0-9]+)\.json)$/;
 const publicDir = new URL("./src/fondarkivet/web/public/", import.meta.url);
 
 export default defineConfig({

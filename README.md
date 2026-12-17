@@ -64,6 +64,18 @@ Historical NAVs and PPM records from the agency are processed data from
 [Pensionsmyndigheten's
 website](https://www.pensionsmyndigheten.se/statistik-och-rapporter/statistik/statistik-for-premiepension).
 
+## Portfolio API
+
+`/v1/portfolios/index.json` maps share-class ISINs to Finansinspektionen fund
+IDs. Multiple share classes can share the same portfolio.
+`/v1/portfolios/{fund_id}.json` gives the fund's quarterly history, including
+net assets in SEK and up to ten of its largest reported holdings. Each
+observation links to the source file. Holding weights are in percentage points.
+
+[Finansinspektionen](https://www.fi.se/sv/vara-register/fondinnehav/) publishes
+the data about two months after quarter-end. Coverage depends on which funds FI
+reports and which share classes we can match.
+
 ## NAV sources
 
 - [AMF Fonder](https://www.amf.se/spara-hos-amf/fonder/fondutbud/)

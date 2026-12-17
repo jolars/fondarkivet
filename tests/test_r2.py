@@ -8,14 +8,14 @@ from decimal import Decimal
 from io import BytesIO, StringIO
 from pathlib import Path
 from unittest.mock import Mock, patch
-from zipfile import BadZipFile
+from zipfile import BadZipFile, ZipFile
 
 import boto3
 from botocore.exceptions import ClientError
 from botocore.response import StreamingBody
 from botocore.stub import Stubber
 
-from fondarkivet import nav_recovery, ppm
+from fondarkivet import nav_recovery, portfolios, ppm
 from fondarkivet.backup import backup, checksum, restore, restore_bundle, write_bundle
 from fondarkivet.collector import Collection
 from fondarkivet.fund_data import observation
@@ -32,6 +32,7 @@ from fondarkivet.r2 import (
     prune,
     publish,
     publish_fund_data,
+    publish_portfolios,
     read_rows,
     release_objects,
     verify,
@@ -107,6 +108,69 @@ class R2ArchiveTest(unittest.TestCase):
 
     def entry(self, isin=ISIN):
         return self.release().shards[isin[-2:]][isin]
+
+    def test_publishes_shared_quarterly_portfolio_and_keeps_its_objects(self):
+        self.publish((ISIN, row(ISIN, "2025-01-02")), (OTHER, row(OTHER, "2025-01-02")))
+
+        def report(assets):
+            return f"""<Report xmlns="urn:fi">
+              <Rapportinformation><Kvartalsslut>2024-12-31</Kvartalsslut></Rapportinformation>
+              <Fondinformation>
+                <Fond_institutnummer>12345</Fond_institutnummer>
+                <Fond_ISIN-kod>{ISIN}</Fond_ISIN-kod>
+                <Fond_namn>Example fund</Fond_namn>
+                <Fondförmögenhet>{assets}</Fondförmögenhet>
+                <Förvaltningsavgift><Andelsklass_namn>Example fund B SEK</Andelsklass_namn></Förvaltningsavgift>
+                <FinansiellaInstrument><FinansielltInstrument>
+                  <Instrumentnamn>Example holding</Instrumentnamn>
+                  <Andel_av_fondförmögenhet_instrument>6.25</Andel_av_fondförmögenhet_instrument>
+                </FinansielltInstrument></FinansiellaInstrument>
+              </Fondinformation>
+            </Report>"""
+
+        raw = BytesIO()
+        with ZipFile(raw, "w") as archive:
+            archive.writestr("Fund_2025-03-01 12.00.xml", report(2000))
+            archive.writestr("Fund_2025-02-01 12.00.xml", report(1000))
+
+        with (
+            patch.object(
+                portfolios, "quarter_sources", return_value={"2024Q4": SOURCE}
+            ),
+            patch.object(
+                portfolios, "download_quarter", return_value=raw.getvalue()
+            ) as download,
+            patch.object(
+                portfolios,
+                "registry",
+                return_value={
+                    "provider": [
+                        Fund(ISIN, "Example fund A SEK"),
+                        Fund(OTHER, "Example fund (B SEK)"),
+                    ]
+                },
+            ),
+        ):
+            publish_portfolios(self.store)
+            published = self.release()
+            publish_portfolios(self.store)
+        download.assert_called_once_with(SOURCE)
+        self.assertEqual(self.release().key, published.key)
+        manifest = published.manifest["portfolios"]
+        self.assertEqual(
+            json.loads(self.store.require(manifest["index"])),
+            {ISIN: "12345", OTHER: "12345"},
+        )
+        history_key = manifest["histories"]["12345"]
+        history = json.loads(self.store.require(history_key))
+        (observation,) = history["observations"]
+        self.assertEqual(observation["assets_sek"], 2000)
+        self.assertEqual(observation["holdings"][0]["weight_pct"], 6.25)
+        reachable = release_objects(self.store.require(ACTIVE), self.store.require)
+        self.assertTrue(
+            {manifest["index"], history_key, manifest["quarters"]["2024Q4"]["key"]}
+            <= reachable
+        )
 
     def test_retries_are_noops_and_backfills_preserve_latest_and_missing_funds(self):
         older = row(ISIN, "1999-12-31", "5.12345678")

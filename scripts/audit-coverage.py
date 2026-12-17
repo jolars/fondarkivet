@@ -4,27 +4,21 @@ import argparse
 import csv
 import json
 import re
-import subprocess
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime
-from html import unescape
-from io import BytesIO
 from pathlib import Path
-from urllib.parse import quote, urljoin
 from urllib.request import Request
-from xml.etree import ElementTree
-from zipfile import ZipFile
 from zoneinfo import ZoneInfo
 
 from fondarkivet.collector import fetch_with_retry
+from fondarkivet.portfolios import download_quarter, parse_quarter, quarter_sources
 from fondarkivet.providers.http import open_url
 
 ROOT = Path(__file__).resolve().parents[1]
 AVANZA = "https://www.avanza.se/_api/fund-guide/list"
 NORDNET = "https://www.nordnet.se/fonder/lista"
-FI = "https://www.fi.se/sv/vara-register/fondinnehav/fondinnehav-per-kvartal/"
 CATALOG = "https://fondarkivet.se/v1/funds.json"
 PAGE_SIZE = 100
 ISIN = re.compile(r"[A-Z]{2}[A-Z0-9]{9}[0-9]")
@@ -119,40 +113,16 @@ def broker_catalog(read_page):
 
 
 def fi_funds():
-    html = fetch(FI).decode()
-    downloads = re.findall(
-        r'href="([^"]*filnamn=Fondinnehav_(\d{4}Q[1-4])[^"]+\.zip)"', html
-    )
-    path, quarter = max(downloads, key=lambda download: download[1])
+    sources = quarter_sources()
+    quarter = max(sources)
+    url = sources[quarter]
+    reports = parse_quarter(download_quarter(url), quarter, url)
     funds = {}
-    url = urljoin(FI, quote(unescape(path), safe="/?=%"))
-    download = subprocess.run(
-        [
-            "curl",
-            "--fail",
-            "--silent",
-            "--show-error",
-            "--location",
-            "--max-time",
-            "60",
-            url,
-        ],
-        check=True,
-        capture_output=True,
-    )
-    with ZipFile(BytesIO(download.stdout)) as archive:
-        for file in archive.namelist():
-            if not file.endswith(".xml"):
-                continue
-            fund = ElementTree.fromstring(archive.read(file)).find("{*}Fondinformation")
-            if fund.find("{*}Fondförmögenhet") is None:
-                continue
-            isin = fund.findtext("{*}Fond_ISIN-kod")
-            if not ISIN.fullmatch(isin) or isin in funds:
-                raise ValueError(f"Invalid or duplicate FI reporting ISIN: {isin}")
-            funds[isin] = fund.findtext("{*}Fond_namn")
-    if not funds:
-        raise ValueError("No active FI reports found")
+    for report in reports.values():
+        isin = report["reporting_isin"]
+        if not ISIN.fullmatch(isin) or isin in funds:
+            raise ValueError(f"Invalid or duplicate FI reporting ISIN: {isin}")
+        funds[isin] = report["name"]
     return quarter, funds
 
 

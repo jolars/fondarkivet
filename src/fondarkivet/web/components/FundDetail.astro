@@ -42,6 +42,20 @@ const alternate = detailPath(lang === "sv" ? "en" : "sv");
       </details>
     </div>
     <p><a id="history-download" download hidden>{copy.download}</a></p>
+    <section id="fund-portfolio" aria-labelledby="portfolio-heading" hidden>
+      <h2 id="portfolio-heading">{copy.portfolio}</h2>
+      <label for="portfolio-date">{copy.portfolioDate}</label>
+      <select id="portfolio-date"></select>
+      <dl>
+        <div><dt>{copy.fundAssets}</dt><dd id="fund-assets"></dd></div>
+      </dl>
+      <table id="portfolio-holdings">
+        <caption>{copy.largestHoldings}</caption>
+        <thead><tr><th scope="col">{copy.holding}</th><th scope="col">{copy.weight}</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p><a id="portfolio-source">Finansinspektionen</a></p>
+    </section>
   </div>
 </Layout>
 
@@ -90,6 +104,20 @@ const alternate = detailPath(lang === "sv" ? "en" : "sv");
   #fund-summary dl div { border: 0; padding: 0; }
   #latest-nav, #latest-date { color: var(--text); font-weight: 650; }
   #history-download { margin-block: 0.25rem; }
+  #fund-portfolio {
+    margin-block-start: 2rem;
+  }
+  #portfolio-date {
+    margin-inline-start: 0.5rem;
+    font: inherit;
+  }
+  #fund-assets {
+    font-variant-numeric: tabular-nums;
+  }
+  #portfolio-holdings caption {
+    text-align: start;
+    font-weight: 650;
+  }
   .chart-controls {
     display: flex;
     flex-wrap: wrap;

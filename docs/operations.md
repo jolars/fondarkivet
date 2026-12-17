@@ -60,6 +60,11 @@ To collect fund data and generate the JSON endpoints locally, run:
 uv run --locked fondarkivet-fund-data archive site
 ```
 
+To collect FI portfolio histories for the fund detail pages, run
+`uv run --locked python -m fondarkivet.portfolios archive site`. Use
+`--latest-only` for a quicker preview. The weekly production workflow checks for
+new and revised quarterly releases and publishes them to R2.
+
 The collector keeps observations in `archive` and exports API files to
 `site/v1/`. Run `uv build` to create a wheel and source distribution in `dist/`.
 

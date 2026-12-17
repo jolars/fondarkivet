@@ -8,8 +8,9 @@
 - [x] Check Finansinspektionen's quarterly XML against the share-class registry.
   Use it to backfill fund assets, holdings, and other fields with verified
   coverage.
-- [ ] Add quarterly snapshots of assets under management and holdings, with fund
-  identifiers that let multiple share classes reference a single portfolio.
+- [x] Add quarterly snapshots of assets under management and the largest
+  holdings, with fund identifiers that let multiple share classes reference
+  a single portfolio.
 - [ ] Calculate total returns from NAV and distributions where the
   ex-distribution dates are known. Account for splits and merger conversion
   ratios.

@@ -193,7 +193,7 @@ test("the Worker streams a 50-year history and serves the matching snapshots", a
   await unknown.text();
 });
 
-test("the Worker serves the current fund data and individual histories", async (t) => {
+test("the Worker serves fund data and portfolio histories", async (t) => {
   const runtime = new Miniflare(convertV4MiniflareOptions({
     name: "fondarkivet",
     modules: true,
@@ -213,6 +213,10 @@ test("the Worker serves the current fund data and individual histories", async (
   const unpublished = await runtime.dispatchFetch(latestUrl);
   assert.equal(unpublished.status, 404);
   await unpublished.text();
+  const portfolioIndexUrl = `${base}/v1/portfolios/index.json`;
+  const unpublishedPortfolios = await runtime.dispatchFetch(portfolioIndexUrl);
+  assert.equal(unpublishedPortfolios.status, 404);
+  await unpublishedPortfolios.text();
 
   release.fund_data = {
     latest: "objects/latest-id/latest.json",
@@ -223,6 +227,13 @@ test("the Worker serves the current fund data and individual histories", async (
   const history = { isin, fields: { management_fee: [fields.management_fee] }, events: [] };
   await bucket.put(release.fund_data.latest, JSON.stringify(latest));
   await bucket.put(release.fund_data.histories[isin], JSON.stringify(history));
+  release.portfolios = {
+    index: "objects/portfolio-index/index.json",
+    histories: { "12345": "objects/portfolio-id/12345.json" },
+  };
+  const portfolio = { fund_id: "12345", observations: [{ date: "2025-12-31", assets_sek: 1000 }] };
+  await bucket.put(release.portfolios.index, JSON.stringify({ [isin]: "12345" }));
+  await bucket.put(release.portfolios.histories["12345"], JSON.stringify(portfolio));
   await bucket.put(active, JSON.stringify(release));
 
   const snapshot = await runtime.dispatchFetch(latestUrl);
@@ -240,4 +251,9 @@ test("the Worker serves the current fund data and individual histories", async (
   const unknown = await runtime.dispatchFetch(`${base}/v1/fund-data/SE0001184061.json`);
   assert.equal(unknown.status, 404);
   await unknown.text();
+  assert.deepEqual(await (await runtime.dispatchFetch(portfolioIndexUrl)).json(), { [isin]: "12345" });
+  assert.deepEqual(await (await runtime.dispatchFetch(`${base}/v1/portfolios/12345.json`)).json(), portfolio);
+  const unknownPortfolio = await runtime.dispatchFetch(`${base}/v1/portfolios/99999.json`);
+  assert.equal(unknownPortfolio.status, 404);
+  await unknownPortfolio.text();
 });

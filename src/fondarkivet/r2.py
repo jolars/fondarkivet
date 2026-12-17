@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from functools import partial
+from hashlib import sha256
 from io import StringIO
 from itertools import batched
 from pathlib import Path
@@ -22,8 +23,8 @@ import boto3
 from botocore.config import Config
 from botocore.exceptions import ClientError
 
-from . import nav_recovery, ppm
-from .collector import SOURCE_ERRORS, Collection, fetch_quotes
+from . import nav_recovery, portfolios, ppm
+from .collector import REGISTRY, SOURCE_ERRORS, Collection, fetch_quotes
 from .fund_data import merge_history, snapshot, today
 from .fund_sources import collect as collect_fund_data
 from .output import FIELDS
@@ -568,6 +569,58 @@ def publish_fund_data(store: Store, incoming: dict[str, dict], as_of: str) -> No
             LOG.info("Release changed during publication, retrying")
 
 
+def publish_portfolios(store: Store) -> None:
+    registry_revision = sha256(REGISTRY.read_bytes()).hexdigest()
+    for attempt in range(3):
+        release = Release.load(store)
+        if release.key is None:
+            raise ValueError("Initialize the NAV archive before publishing portfolios")
+        previous = release.manifest.get("portfolios", {})
+        archived = previous.get("quarters", {})
+        quarters = portfolios.update_quarters(
+            portfolios.quarter_sources(),
+            archived.copy(),
+            lambda quarter, funds, release=release: release.write(
+                f"portfolio-reports/{quarter}.json", json_bytes(funds)
+            ),
+        )
+        if (
+            quarters == archived
+            and previous.get("registry_revision") == registry_revision
+        ):
+            LOG.info("FI portfolios unchanged")
+            return
+
+        index, histories = portfolios.portfolio_histories(
+            quarters, lambda key: json.loads(store.require(key))
+        )
+
+        def write_history(item, release=release):
+            fund_id, history = item
+            return fund_id, release.write(
+                f"portfolios/{fund_id}.json", json_bytes(history)
+            )
+
+        with ThreadPoolExecutor(max_workers=PARALLELISM) as executor:
+            keys = dict(executor.map(write_history, histories.items()))
+        current = {
+            "quarters": quarters,
+            "registry_revision": registry_revision,
+            "index": release.write("portfolios/index.json", json_bytes(index)),
+            "histories": keys,
+        }
+        try:
+            release.commit_manifest(release.manifest | {"portfolios": current})
+            LOG.info(
+                "Published %d FI portfolios for %d share classes", len(keys), len(index)
+            )
+            return
+        except Conflict:
+            if attempt == 2:
+                raise
+            LOG.info("Release changed during publication, retrying")
+
+
 def import_batches(archive: Path) -> Iterable[Batch]:
     metadata = archive / "funds.json"
     funds = json.loads(metadata.read_bytes()) if metadata.exists() else {}
@@ -643,6 +696,12 @@ def release_objects(pointer: bytes, read: Callable[[str], bytes]) -> set[str]:
             add(fund_data["latest"])
             for history in fund_data["histories"].values():
                 add(history)
+        if portfolio_data := root.get("portfolios"):
+            add(portfolio_data["index"])
+            for history in portfolio_data["histories"].values():
+                add(history)
+            for quarter in portfolio_data["quarters"].values():
+                add(quarter["key"])
         for shard in root["shards"].values():
             for entry in manifest(shard).values():
                 for chunk in manifest(entry["history"]).values():
@@ -692,6 +751,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         help="exit with status 75 when any provider returns no NAVs",
     )
     commands.add_parser("collect-fund-data")
+    commands.add_parser("collect-portfolios")
     recovery_parser = commands.add_parser("recover-navs")
     recovery_parser.add_argument("--historical", action="store_true")
     commands.add_parser("prune")
@@ -762,6 +822,8 @@ def main(argv: Sequence[str] | None = None) -> None:
         case "collect-fund-data":
             day = today()
             publish_fund_data(store, collect_fund_data(day), day)
+        case "collect-portfolios":
+            publish_portfolios(store)
         case "recover-navs":
             publish(
                 store,

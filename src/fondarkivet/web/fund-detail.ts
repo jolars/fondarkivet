@@ -33,6 +33,54 @@ let visibleHistory: Observation[] = [];
 let tableOffset = 0;
 let chart: ReturnType<typeof createChart> | undefined;
 
+interface PortfolioObservation {
+  date: string;
+  assets_sek: number;
+  holdings: { name: string; weight_pct: number }[];
+  source_url: string;
+}
+
+async function loadPortfolio(isin: string) {
+  const indexResponse = await fetch("/v1/portfolios/index.json");
+  if (!indexResponse.ok) return;
+  const index: Record<string, string> = await indexResponse.json();
+  const id = index[isin];
+  if (!id || !/^[0-9]+$/.test(id)) return;
+  const response = await fetch(`/v1/portfolios/${id}.json`);
+  if (!response.ok) return;
+  const { observations }: { observations: PortfolioObservation[] } = await response.json();
+  if (!observations?.length) return;
+
+  const section = document.querySelector<HTMLElement>("#fund-portfolio")!;
+  const quarters = section.querySelector<HTMLSelectElement>("#portfolio-date")!;
+  const holdings = section.querySelector<HTMLTableElement>("#portfolio-holdings")!;
+  const assets = section.querySelector("#fund-assets")!;
+  const source = section.querySelector<HTMLAnchorElement>("#portfolio-source")!;
+  const value = new Intl.NumberFormat(locale, { style: "currency", currency: "SEK", maximumFractionDigits: 0 });
+  const weight = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 2 });
+  const byDate = new Map(observations.map((observation) => [observation.date, observation]));
+  const dates = [...byDate.keys()].sort().reverse();
+  quarters.replaceChildren(...dates.map((day) => new Option(valuationDate.format(Date.parse(day)), day)));
+
+  function renderPortfolio() {
+    const observation = byDate.get(quarters.value)!;
+    assets.textContent = value.format(observation.assets_sek);
+    source.href = observation.source_url;
+    const rows = observation.holdings.map((holding) => {
+      const row = document.createElement("tr");
+      row.insertCell().textContent = holding.name;
+      row.insertCell().textContent = weight.format(holding.weight_pct / 100);
+      return row;
+    });
+    holdings.tBodies[0].replaceChildren(...rows);
+    holdings.hidden = !rows.length;
+  }
+
+  quarters.onchange = renderPortfolio;
+  renderPortfolio();
+  section.hidden = false;
+}
+
 function parseHistory(text: string): Observation[] {
   const [columns, ...rows] = csvParseRows(text);
   const dateColumn = columns?.indexOf("date") ?? -1;
@@ -116,6 +164,7 @@ async function loadDetails() {
     document.title = `${fund.name} | Fondarkivet`;
     isinLabel.textContent = `ISIN · ${fund.isin}`;
     isinLabel.hidden = false;
+    void loadPortfolio(isin).catch(() => {});
     const response = await fetch(url);
     if (!response.ok) throw new Error(`History returned ${response.status}`);
     observations = parseHistory(await response.text());

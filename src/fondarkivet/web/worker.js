@@ -2,6 +2,7 @@ const HEADER = new TextEncoder().encode("isin,date,nav,currency,source_url\n");
 const HISTORY = /^\/v1\/nav\/([A-Z]{2}[A-Z0-9]{9}[0-9])\.csv$/;
 
 const FUND_DATA = /^\/v1\/fund-data\/(latest|[A-Z]{2}[A-Z0-9]{9}[0-9])\.json$/;
+const PORTFOLIOS = /^\/v1\/portfolios\/(index|[0-9]+)\.json$/;
 
 const LANGUAGE_PREFERENCE = /^(sv|en)(?:-[a-z0-9]{1,8})*(?:\s*;\s*q=(0(?:\.\d{0,3})?|1(?:\.0{0,3})?))?$/i;
 
@@ -113,10 +114,11 @@ export default {
 
     const history = HISTORY.exec(pathname);
     const fundData = FUND_DATA.exec(pathname);
+    const portfolio = PORTFOLIOS.exec(pathname);
     const isCatalog = pathname === "/v1/funds.json";
     const isLatest = pathname === "/v1/nav/latest.csv";
     const isStatus = pathname === "/v1/nav/status.json";
-    if (!history && !fundData && !isCatalog && !isLatest && !isStatus) return errorResponse("Not found", 404);
+    if (!history && !fundData && !portfolio && !isCatalog && !isLatest && !isStatus) return errorResponse("Not found", 404);
     if (request.method !== "GET" && request.method !== "HEAD") {
       return errorResponse("Method not allowed", 405, { Allow: "GET, HEAD" });
     }
@@ -145,11 +147,17 @@ export default {
         return new Response(streamHistory(bucket, chunks), { headers });
       }
 
-      const key = fundData
-        ? (fundData[1] === "latest"
+      let key = isStatus ? release.nav_status : isCatalog ? release.catalog : release.latest;
+      if (fundData) {
+        key = fundData[1] === "latest"
           ? release.fund_data?.latest
-          : release.fund_data?.histories[fundData[1]])
-        : (isStatus ? release.nav_status : isCatalog ? release.catalog : release.latest);
+          : release.fund_data?.histories[fundData[1]];
+      }
+      if (portfolio) {
+        key = portfolio[1] === "index"
+          ? release.portfolios?.index
+          : release.portfolios?.histories[portfolio[1]];
+      }
       if (!key) return errorResponse("Not found", 404);
       const headers = headersFor(isLatest ? "text/csv" : "application/json", key);
       if (notModified(request, headers)) return new Response(null, { status: 304, headers });
