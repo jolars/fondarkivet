@@ -33,11 +33,11 @@ uv run --locked python scripts/audit-coverage.py \
   src/fondarkivet/web/coverage.json --csv /tmp/fondarkivet-coverage.csv
 ```
 
-The audit matches the buyable share classes in Avanza's and Nordnet's Swedish
-mutual fund lists against the local registry and the live NAV catalog. The
-landing page shows the dated snapshot of published NAV coverage. The optional
-CSV shows where each ISIN appears and which broker-listed share classes are
-missing.
+The union of buyable share classes in Avanza's and Nordnet's Swedish mutual fund
+lists defines the coverage target. The audit matches those ISINs against the
+local registry and the live NAV catalog. The landing page shows the dated
+snapshot of published NAV coverage. The optional CSV shows where each ISIN
+appears and which broker-listed share classes are missing.
 
 The audit also checks the reporting ISIN for each active fund in
 [Finansinspektionen's quarterly holdings

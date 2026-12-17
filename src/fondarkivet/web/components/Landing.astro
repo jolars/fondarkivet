@@ -19,7 +19,7 @@ const coverageRows = [
   { label: swedish ? "Avanza och Nordnet tillsammans" : "Avanza and Nordnet combined", ...coverage.brokerUnion },
 ];
 const copy = swedish ? {
-  description: "Öppna data om svenska fonder.",
+  description: "Öppen kurshistorik för fonder.",
   browse: "Utforska fonder",
   source: "Källkod på GitHub",
   coverageTitle: "Fondtäckning",
@@ -27,13 +27,13 @@ const copy = swedish ? {
   sourceColumn: "Fondlista",
   archivedColumn: "Med kurshistorik",
   coverageColumn: "Täckning",
-  coverageMethod: "Jämförelsen gäller andelsklasser som gick att köpa i nätmäklarnas svenska fondlistor när vi gjorde mätningen. Vi matchar på ISIN och räknar varje andelsklass en gång i den gemensamma raden.",
+  coverageMethod: "Målet är att täcka alla andelsklasser som går att köpa i Avanzas eller Nordnets svenska fondlistor, med undantag för börshandlade fonder. Den gemensamma raden visar täckningen på mätdatumet och räknar varje ISIN en gång.",
   features: [
     { title: "Följ kurshistoriken", description: "Visa det senaste året eller hela den tillgängliga kurshistoriken i ett diagram." },
     { title: "Använd öppna data", description: "Hämta fondkatalogen som JSON och andelskurserna som CSV utan API-nyckel." },
   ],
 } : {
-  description: "An open archive of Swedish mutual funds.",
+  description: "An open archive of mutual fund NAV history.",
   browse: "Explore funds",
   source: "Source on GitHub",
   coverageTitle: "Fund coverage",
@@ -41,7 +41,7 @@ const copy = swedish ? {
   sourceColumn: "Fund list",
   archivedColumn: "With NAV history",
   coverageColumn: "Coverage",
-  coverageMethod: "The comparison covers share classes available for purchase in these brokers’ Swedish fund lists on the date shown. We match by ISIN and count each share class once in the combined row.",
+  coverageMethod: "We aim to cover every non-ETF mutual fund share class available to buy through Avanza or Nordnet in Sweden. The combined row shows coverage on the date above and counts each ISIN once.",
   features: [
     { title: "Explore NAV history", description: "Chart the past year or the full available history for a fund." },
     { title: "Use open data", description: "Get the fund catalog as JSON and NAVs as CSV without an API key." },

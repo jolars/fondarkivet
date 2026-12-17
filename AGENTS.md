@@ -2,8 +2,10 @@
 
 ## Fund Coverage
 
-Fondarkivet serves investors in Sweden. Archive NAVs in each share class's
-published currency. Keep ETFs out of the fund registry.
+The coverage target is every non-ETF mutual fund share class that retail
+customers can buy through Avanza or Nordnet in Sweden. Use the union of their
+Swedish mutual fund lists and count each ISIN once. Archive NAVs in each share
+class's published currency.
 
 ## Project Structure
 

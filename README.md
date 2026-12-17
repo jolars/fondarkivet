@@ -1,11 +1,12 @@
 # Fondarkivet <img src="https://raw.githubusercontent.com/jolars/fondarkivet/refs/heads/main/src/fondarkivet/web/public/logo.png" align="right" width="96" alt="A green archive box with a line chart" />
 
-Fondarkivet serves investors in Sweden and tracks selected fund share classes in
-their published currencies. ETFs are outside the archive's scope. Each nightly
-run tries to record one quote per configured share class, using the fund's
-valuation date. Historical NAVs from Pensionsmyndigheten can extend coverage for
-some share classes. A missed refresh can leave a gap if a fund manager replaces
-a quote before the next successful run.
+Fondarkivet aims to cover every non-ETF mutual fund share class that retail
+customers can buy through Avanza or Nordnet in Sweden. We count each ISIN once
+and archive NAVs in the share class's published currency. Each nightly run tries
+to record one quote per configured share class, using the fund's valuation date.
+Historical NAVs from Pensionsmyndigheten can extend coverage for some share
+classes. A missed refresh can leave a gap if a fund manager replaces a quote
+before the next successful run.
 
 ## API
 
