@@ -1,5 +1,6 @@
 ---
 import Layout from "./Layout.astro";
+import coverage from "../coverage.json";
 
 interface Props {
   lang: "en" | "sv";
@@ -7,12 +8,27 @@ interface Props {
 
 const { lang } = Astro.props;
 const swedish = lang === "sv";
+const locale = swedish ? "sv-SE" : "en-US";
+const number = new Intl.NumberFormat(locale);
+const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 });
+const auditDate = new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" })
+  .format(new Date(coverage.date));
+const coverageRows = [
+  { label: "Avanza", url: "https://www.avanza.se/fonder/handla-fonder.html/list", ...coverage.avanza },
+  { label: "Nordnet", url: "https://www.nordnet.se/fonder/lista", ...coverage.nordnet },
+  { label: swedish ? "Avanza och Nordnet tillsammans" : "Avanza and Nordnet combined", ...coverage.brokerUnion },
+];
 const copy = swedish ? {
   description: "Öppna data om svenska fonder.",
   browse: "Utforska fonder",
   source: "Källkod på GitHub",
+  coverageTitle: "Fondtäckning",
+  coverageSummary: `Den ${auditDate} hade arkivet kurshistorik för ${number.format(coverage.published)} andelsklasser.`,
+  sourceColumn: "Fondlista",
+  archivedColumn: "Med kurshistorik",
+  coverageColumn: "Täckning",
+  coverageMethod: "Jämförelsen gäller andelsklasser som gick att köpa i nätmäklarnas svenska fondlistor när vi gjorde mätningen. Vi matchar på ISIN och räknar varje andelsklass en gång i den gemensamma raden.",
   features: [
-    { title: "Många fonder", description: "Utforska och hämta data för över 1\u00a0000 fonder." },
     { title: "Följ kurshistoriken", description: "Visa det senaste året eller hela den tillgängliga kurshistoriken i ett diagram." },
     { title: "Använd öppna data", description: "Hämta fondkatalogen som JSON och andelskurserna som CSV utan API-nyckel." },
   ],
@@ -20,8 +36,13 @@ const copy = swedish ? {
   description: "An open archive of Swedish mutual funds.",
   browse: "Explore funds",
   source: "Source on GitHub",
+  coverageTitle: "Fund coverage",
+  coverageSummary: `On ${auditDate}, the archive had NAV history for ${number.format(coverage.published)} share classes.`,
+  sourceColumn: "Fund list",
+  archivedColumn: "With NAV history",
+  coverageColumn: "Coverage",
+  coverageMethod: "The comparison covers share classes available for purchase in these brokers’ Swedish fund lists on the date shown. We match by ISIN and count each share class once in the combined row.",
   features: [
-    { title: "Lots of funds", description: "Explore and download data for over 1,000 mutual funds." },
     { title: "Explore NAV history", description: "Chart the past year or the full available history for a fund." },
     { title: "Use open data", description: "Get the fund catalog as JSON and NAVs as CSV without an API key." },
   ],
@@ -48,6 +69,29 @@ const copy = swedish ? {
       </li>
     ))}
   </ul>
+  <section class="coverage" aria-labelledby="coverage-title">
+    <h2 id="coverage-title">{copy.coverageTitle}</h2>
+    <p>{copy.coverageSummary}</p>
+    <table aria-labelledby="coverage-title">
+      <thead>
+        <tr>
+          <th scope="col">{copy.sourceColumn}</th>
+          <th scope="col">{copy.archivedColumn}</th>
+          <th scope="col">{copy.coverageColumn}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {coverageRows.map((row) => (
+          <tr>
+            <th scope="row">{"url" in row ? <a href={row.url}>{row.label}</a> : row.label}</th>
+            <td>{number.format(row.published)} / {number.format(row.total)}</td>
+            <td>{percent.format(row.published / row.total)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p>{copy.coverageMethod}</p>
+  </section>
 </Layout>
 
 <style>
@@ -122,6 +166,28 @@ const copy = swedish ? {
   }
   .features h2 {
     font-size: 1.0625rem;
+  }
+  .coverage {
+    margin-block-start: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .coverage p {
+    font-size: 1rem;
+  }
+  .coverage table {
+    border-collapse: collapse;
+    margin-block-start: 1.25rem;
+    width: min(100%, 38rem);
+    font-variant-numeric: tabular-nums;
+  }
+  .coverage th,
+  .coverage td {
+    padding: 0.65rem 0.5rem;
+    border-block-end: 1px solid var(--border);
+    text-align: end;
+  }
+  .coverage th:first-child {
+    padding-inline-start: 0;
+    text-align: start;
   }
   .features p {
     margin-block-start: 0.5rem;

@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-17",
+  "registry": 1468,
+  "published": 1046,
+  "avanza": {
+    "total": 1622,
+    "registered": 518,
+    "published": 476
+  },
+  "nordnet": {
+    "total": 1693,
+    "registered": 469,
+    "published": 441
+  },
+  "brokerUnion": {
+    "total": 2136,
+    "registered": 563,
+    "published": 509
+  },
+  "fi": {
+    "quarter": "2026Q3",
+    "total": 688,
+    "registered": 385,
+    "published": 352
+  }
+}

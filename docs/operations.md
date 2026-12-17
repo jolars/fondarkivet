@@ -19,6 +19,28 @@ differs from SEK.
 The other providers look up funds by ISIN. Removing an entry stops collecting
 new quotes for that share class and keeps its archived NAVs available.
 
+## Audit fund coverage
+
+Run the audit from the repository root with Python and `curl` available.
+
+```sh
+uv run --locked python scripts/audit-coverage.py \
+  src/fondarkivet/web/coverage.json --csv /tmp/fondarkivet-coverage.csv
+```
+
+The audit matches the buyable share classes in Avanza's and Nordnet's Swedish
+mutual fund lists against the local registry and the live NAV catalog. The
+landing page shows the dated snapshot of published NAV coverage. The optional
+CSV shows where each ISIN appears and which broker-listed share classes are
+missing.
+
+The audit also checks the reporting ISIN for each active fund in
+[Finansinspektionen's quarterly holdings
+release](https://www.fi.se/sv/vara-register/fondinnehav/). This comparison
+includes ETFs in the release and covers one reporting ISIN per fund. Use it to
+compare against the FI release. Use the broker lists to measure retail
+availability at the share-class level.
+
 ## Run locally
 
 With [uv](https://docs.astral.sh/uv/) installed, run:
