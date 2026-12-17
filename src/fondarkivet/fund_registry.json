@@ -1445,6 +1445,219 @@
     "provider": "dnb",
     "currency": "EUR"
   },
+  "SE0000810756": {
+    "name": "Skandia Asien",
+    "provider": "financial_times"
+  },
+  "SE0000810905": {
+    "name": "Skandia Balanserad",
+    "provider": "financial_times"
+  },
+  "SE0000432759": {
+    "name": "Skandia Cancerfonden",
+    "provider": "financial_times"
+  },
+  "SE0000810772": {
+    "name": "Skandia Europa Exponering",
+    "provider": "financial_times"
+  },
+  "SE0020975738": {
+    "name": "Skandia Företagsobligation A",
+    "provider": "financial_times"
+  },
+  "SE0027999079": {
+    "name": "Skandia Företagsobligation B",
+    "provider": "financial_times"
+  },
+  "SE0000810731": {
+    "name": "Skandia Försiktig",
+    "provider": "financial_times"
+  },
+  "SE0005281847": {
+    "name": "Skandia Global Exponering A",
+    "provider": "financial_times"
+  },
+  "SE0007439369": {
+    "name": "Skandia Global Exponering B",
+    "provider": "financial_times"
+  },
+  "SE0000810855": {
+    "name": "Skandia Idéer För Livet",
+    "provider": "financial_times"
+  },
+  "SE0000810764": {
+    "name": "Skandia Japan Exponering",
+    "provider": "financial_times"
+  },
+  "SE0000810897": {
+    "name": "Skandia Korträntefond",
+    "provider": "financial_times"
+  },
+  "SE0015811591": {
+    "name": "Skandia Mix 30 Exponering",
+    "provider": "financial_times"
+  },
+  "SE0015811609": {
+    "name": "Skandia Mix 60 Exponering",
+    "provider": "financial_times"
+  },
+  "SE0015811617": {
+    "name": "Skandia Mix 100 Exponering",
+    "provider": "financial_times"
+  },
+  "SE0005065505": {
+    "name": "Skandia Nordamerika Exponering",
+    "provider": "financial_times"
+  },
+  "SE0004518744": {
+    "name": "Skandia Norden",
+    "provider": "financial_times"
+  },
+  "SE0000810863": {
+    "name": "Skandia Obligationsfond",
+    "provider": "financial_times"
+  },
+  "SE0014554838": {
+    "name": "Skandia Offensiv",
+    "provider": "financial_times"
+  },
+  "SE0000810871": {
+    "name": "Skandia Realräntefond",
+    "provider": "financial_times"
+  },
+  "SE0000810814": {
+    "name": "Skandia Småbolag Sverige",
+    "provider": "financial_times"
+  },
+  "SE0027301813": {
+    "name": "Skandia Småbolag Sverige Exponering A",
+    "provider": "financial_times"
+  },
+  "SE0005065521": {
+    "name": "Skandia Sverige Exponering",
+    "provider": "financial_times"
+  },
+  "SE0001112715": {
+    "name": "Skandia Time Global",
+    "provider": "financial_times"
+  },
+  "SE0000810798": {
+    "name": "Skandia USA",
+    "provider": "financial_times"
+  },
+  "SE0001112723": {
+    "name": "Skandia Världen",
+    "provider": "financial_times"
+  },
+  "SE0000432742": {
+    "name": "Skandia Världsnaturfonden",
+    "provider": "financial_times"
+  },
+  "LU0048582984": {
+    "name": "Fidelity Global Bond A-Dis-USD",
+    "provider": "financial_times",
+    "currency": "USD"
+  },
+  "LU0077335932": {
+    "name": "Fidelity US Equity Fund A-Dis-USD",
+    "provider": "financial_times",
+    "currency": "USD"
+  },
+  "LU0157215616": {
+    "name": "Fidelity Global Focus A-Dis-USD",
+    "provider": "financial_times",
+    "currency": "USD"
+  },
+  "LU0238205958": {
+    "name": "Fidelity Emerging Mkt Dbt A-Acc-USD",
+    "provider": "financial_times",
+    "currency": "USD"
+  },
+  "LU0261945553": {
+    "name": "Fidelity ASEAN A-Acc-USD",
+    "provider": "financial_times",
+    "currency": "USD"
+  },
+  "LU0261953904": {
+    "name": "Fidelity US High Yield A-Acc-EUR",
+    "provider": "financial_times",
+    "currency": "EUR"
+  },
+  "LU0261960354": {
+    "name": "Fidelity Global Value A Acc EUR",
+    "provider": "financial_times",
+    "currency": "EUR"
+  },
+  "LU0296857971": {
+    "name": "Fidelity European Growth A-Acc-EUR",
+    "provider": "financial_times",
+    "currency": "EUR"
+  },
+  "LU0702159699": {
+    "name": "Fidelity Asian Smaller Coms A-Acc-USD",
+    "provider": "financial_times",
+    "currency": "USD"
+  },
+  "LU0740036214": {
+    "name": "Fidelity China RMB Bond A-Acc-USD",
+    "provider": "financial_times",
+    "currency": "USD"
+  },
+  "LU1046421795": {
+    "name": "Fidelity Global Technology A-Acc-USD",
+    "provider": "financial_times",
+    "currency": "USD"
+  },
+  "LU1224709979": {
+    "name": "Fidelity China Focus A-Acc-USD",
+    "provider": "financial_times",
+    "currency": "USD"
+  },
+  "LU1313547462": {
+    "name": "Fidelity China High Yield A-Acc-USD",
+    "provider": "financial_times",
+    "currency": "USD"
+  },
+  "LU1627197004": {
+    "name": "Fidelity Global Eq Inc ESG A-Acc-EUR",
+    "provider": "financial_times",
+    "currency": "EUR"
+  },
+  "LU2111945882": {
+    "name": "Fidelity Climate Trnstn Bd A Acc USD",
+    "provider": "financial_times",
+    "currency": "USD"
+  },
+  "LU2247934214": {
+    "name": "Fidelity Technology Opps A Acc USD",
+    "provider": "financial_times",
+    "currency": "USD"
+  },
+  "LU2338036770": {
+    "name": "Fidelity Australian Divers Eq A MIncGUSD",
+    "provider": "financial_times",
+    "currency": "USD"
+  },
+  "LU2348335964": {
+    "name": "Fidelity Climate Solutions A Acc USD",
+    "provider": "financial_times",
+    "currency": "USD"
+  },
+  "LU2546391173": {
+    "name": "Fidelity Emerging Mkts Ex CNH A Acc USD",
+    "provider": "financial_times",
+    "currency": "USD"
+  },
+  "LU2701010469": {
+    "name": "Fidelity Transition Materials A EUR Acc",
+    "provider": "financial_times",
+    "currency": "EUR"
+  },
+  "LU2908689552": {
+    "name": "Fidelity Japan Value A2-Dis-JPY",
+    "provider": "financial_times",
+    "currency": "JPY"
+  },
   "SE0000624421": {
     "name": "Handelsbanken Europa Index Criteria (A1 SEK)",
     "provider": "handelsbanken",
@@ -4667,6 +4880,504 @@
     "provider": "nordnet",
     "slug": "ikc-avkastningsfond-sek-43ad6174"
   },
+  "LU0048573561": {
+    "name": "Fidelity America A-Dis",
+    "provider": "nordnet",
+    "slug": "fidelity-america-a-dis-usd-d8c702c7",
+    "currency": "USD"
+  },
+  "LU0048573645": {
+    "name": "Fidelity ASEAN A-Dis-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-asean-a-dis-usd-213b0d3b",
+    "currency": "USD"
+  },
+  "LU0048574536": {
+    "name": "Fidelity Australian Divers Eq A-AUD",
+    "provider": "nordnet",
+    "slug": "fidelity-australian-divers-eq-aud-a2442dbb",
+    "currency": "AUD"
+  },
+  "LU0048575426": {
+    "name": "Fidelity Emerging Markets A-DIST-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-emerging-markets-a-dist-usd-ada4cda7",
+    "currency": "USD"
+  },
+  "LU0048578792": {
+    "name": "Fidelity European Growth A-Dis-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-european-growth-a-dis-eur-43b7de29",
+    "currency": "EUR"
+  },
+  "LU0048580004": {
+    "name": "Fidelity Germany A-Dis-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-germany-a-dis-eur-aba4af81",
+    "currency": "EUR"
+  },
+  "LU0048580855": {
+    "name": "Fidelity Greater China A-Dis-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-greater-china-a-dis-usd-534cd6fd",
+    "currency": "USD"
+  },
+  "LU0048581077": {
+    "name": "Fidelity Iberia A-Dis-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-iberia-a-dis-eur-d96830a5",
+    "currency": "EUR"
+  },
+  "LU0048584097": {
+    "name": "Fidelity Global Thematic Opps A-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-global-thematic-opps-usd-d1243d9f",
+    "currency": "USD"
+  },
+  "LU0048584766": {
+    "name": "Fidelity Italy A-Dis-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-italy-a-dis-eur-86e1a242",
+    "currency": "EUR"
+  },
+  "LU0048585144": {
+    "name": "Fidelity Japan Equity ESG A-JPY",
+    "provider": "nordnet",
+    "slug": "fidelity-japan-equity-esg-jpy-3e12e225",
+    "currency": "JPY"
+  },
+  "LU0048588080": {
+    "name": "Fidelity Nordic A-Dis-SEK",
+    "provider": "nordnet",
+    "slug": "fidelity-nordic-a-dis-sek-9758215b"
+  },
+  "LU0048597586": {
+    "name": "Fidelity Asia Eq ESG A-Dis-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-asia-eq-esg-usd-5057d6cd",
+    "currency": "USD"
+  },
+  "LU0048621477": {
+    "name": "Fidelity Thailand A-Dis-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-thailand-a-dis-usd-4fc0c324",
+    "currency": "USD"
+  },
+  "LU0049112450": {
+    "name": "Fidelity Pacific A-Dis-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-pacific-a-dis-usd-c4ab1535",
+    "currency": "USD"
+  },
+  "LU0050427557": {
+    "name": "Fidelity Latin America A-Dis-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-latin-america-a-dis-usd-1700d835",
+    "currency": "USD"
+  },
+  "LU0052588471": {
+    "name": "Fidelity European Mlt-Asst Inc A Dis EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-european-mlt-asst-inc-eur-25e78a09",
+    "currency": "EUR"
+  },
+  "LU0054237671": {
+    "name": "Fidelity Asian Special Sits A-Dis-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-asian-special-sits-usd-358312bb",
+    "currency": "USD"
+  },
+  "LU0054754816": {
+    "name": "Fidelity Switzerland A-Dis-CHF",
+    "provider": "nordnet",
+    "slug": "fidelity-switzerland-a-dis-chf-dc468145",
+    "currency": "CHF"
+  },
+  "LU0055114457": {
+    "name": "Fidelity Indonesia A-Dis-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-indonesia-a-dis-usd-cdd85119",
+    "currency": "USD"
+  },
+  "LU0061175625": {
+    "name": "Fidelity European Smlr Coms A-Dis-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-european-smlr-coms-eur-f6e094ac",
+    "currency": "EUR"
+  },
+  "LU0064963852": {
+    "name": "Fidelity US Dollar Cash A-DIST-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-us-dollar-cash-usd-0b7f7fcf",
+    "currency": "USD"
+  },
+  "LU0064964074": {
+    "name": "Fidelity Euro Cash A-Dis-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-euro-cash-a-dis-eur-d1b5fbcd",
+    "currency": "EUR"
+  },
+  "LU0069449576": {
+    "name": "Fidelity World A-Dis-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-world-a-dis-eur-646a3dfe",
+    "currency": "EUR"
+  },
+  "LU0069451390": {
+    "name": "Fidelity Global Thematic Opps A-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-global-thematic-opps-eur-658c711d",
+    "currency": "EUR"
+  },
+  "LU0088814487": {
+    "name": "Fidelity Europe Equity ESG A-Dis-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-europe-equity-esg-eur-a3a43c34",
+    "currency": "EUR"
+  },
+  "LU0099574567": {
+    "name": "Fidelity Global Technology A-Dis-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-global-technology-a-dis-eur-c07bb7dd",
+    "currency": "EUR"
+  },
+  "LU0099575291": {
+    "name": "Fidelity Global Div Pl A EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-global-div-pl-eur-7ab9a717",
+    "currency": "EUR"
+  },
+  "LU0114720955": {
+    "name": "Fidelity Global Healthcare A-Dis-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-global-healthcare-a-dis-eur-2d53d875",
+    "currency": "EUR"
+  },
+  "LU0114721508": {
+    "name": "Fidelity Global Consumer Brds A-Dis-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-global-consumer-brds-eur-ee398a67",
+    "currency": "EUR"
+  },
+  "LU0114722498": {
+    "name": "Fidelity Global Financial Svcs A-Dis-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-global-financial-svcs-eur-2b87afa8",
+    "currency": "EUR"
+  },
+  "LU0114722902": {
+    "name": "Fidelity Global Industrials A-Dis-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-global-industrials-a-dis-eur-3246fda9",
+    "currency": "EUR"
+  },
+  "LU0119124278": {
+    "name": "Fidelity European Value A-Dis-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-european-value-a-dis-eur-b24b3acc",
+    "currency": "EUR"
+  },
+  "LU0119124781": {
+    "name": "Fidelity European Dynamic Gr A-Dis-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-european-dynamic-gr-eur-3b55667b",
+    "currency": "EUR"
+  },
+  "LU0132282301": {
+    "name": "Fidelity US High Yield A-Dis-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-us-high-yield-usd-6c77ad74",
+    "currency": "USD"
+  },
+  "LU0173614495": {
+    "name": "Fidelity China Focus A-Dis-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-china-focus-a-dis-usd-853054d9",
+    "currency": "USD"
+  },
+  "LU0187121727": {
+    "name": "Fidelity Global Value A USD",
+    "provider": "nordnet",
+    "slug": "fidelity-global-value-a-usd-991f8a59",
+    "currency": "USD"
+  },
+  "LU0197229882": {
+    "name": "Fidelity India Focus A-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-india-focus-a-usd-856de763",
+    "currency": "USD"
+  },
+  "LU0205439572": {
+    "name": "Fidelity Asia Pacific Div A-Dis-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-asia-pacific-div-usd-341d2716",
+    "currency": "USD"
+  },
+  "LU0238202427": {
+    "name": "Fidelity Sustainable Euroz Eq A-Acc-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-sustainable-euroz-eq-eur-7a9200e2",
+    "currency": "EUR"
+  },
+  "LU0251130802": {
+    "name": "Fidelity European Hi Yld A-Acc-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-european-hi-yld-eur-1a0a198f",
+    "currency": "EUR"
+  },
+  "LU0261948904": {
+    "name": "Fidelity Iberia A-Acc-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-iberia-a-acc-eur-dca3a679",
+    "currency": "EUR"
+  },
+  "LU0261952419": {
+    "name": "Fidelity Global Healthcare A-Acc-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-global-healthcare-a-acc-eur-7b37d289",
+    "currency": "EUR"
+  },
+  "LU0267386448": {
+    "name": "Fidelity FIRST All Country Wld A-Dis-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-first-all-country-usd-1b92eaf5",
+    "currency": "USD"
+  },
+  "LU0267387255": {
+    "name": "Fidelity FIRST All Country Wld A-Acc-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-first-all-country-eur-188a3b9a",
+    "currency": "EUR"
+  },
+  "LU0267387685": {
+    "name": "Fidelity Glb MA Gr & Inc A-Acc-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-glb-ma-gr-eur-988cbc94",
+    "currency": "EUR"
+  },
+  "LU0275693405": {
+    "name": "Fidelity US Equity Fund A-Acc-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-us-equity-fund-usd-93b2d27f",
+    "currency": "USD"
+  },
+  "LU0286668966": {
+    "name": "Fidelity Asian High Yield A-Acc-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-asian-high-yield-eur-495f9964",
+    "currency": "EUR"
+  },
+  "LU0303816705": {
+    "name": "Fidelity Em Eurp Mdl Est&Afr A Acc EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-em-eurp-mdl-eur-4d575733",
+    "currency": "EUR"
+  },
+  "LU0303823156": {
+    "name": "Fidelity Em Eurp Mdl Est&Afr A Acc USD",
+    "provider": "nordnet",
+    "slug": "fidelity-em-eurp-mdl-usd-21969cc6",
+    "currency": "USD"
+  },
+  "LU0318931192": {
+    "name": "Fidelity China Focus A-Acc-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-china-focus-a-acc-eur-6350a030",
+    "currency": "EUR"
+  },
+  "LU0329678253": {
+    "name": "Fidelity Emerging Asia A-Dis-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-emerging-asia-a-dis-eur-cebeab16",
+    "currency": "EUR"
+  },
+  "LU0329678337": {
+    "name": "Fidelity Emerging Asia A-Acc-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-emerging-asia-a-acc-usd-d2a6078f",
+    "currency": "USD"
+  },
+  "LU0345361124": {
+    "name": "Fidelity Asia Pacific Opps A-Acc-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-asia-pacific-opps-eur-2f1185df",
+    "currency": "EUR"
+  },
+  "LU0390710027": {
+    "name": "Fidelity Glb Shrt Dur Inc A-Acc-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-glb-shrt-dur-usd-9ee8d30c",
+    "currency": "USD"
+  },
+  "LU0413544379": {
+    "name": "Fidelity Japan Value A-Acc-JPY",
+    "provider": "nordnet",
+    "slug": "fidelity-japan-value-a-acc-jpy-e739de69",
+    "currency": "JPY"
+  },
+  "LU0413545426": {
+    "name": "Fidelity European Hi Yld A-Acc-SEK H",
+    "provider": "nordnet",
+    "slug": "fidelity-european-hi-yld-sek-7a0b828e"
+  },
+  "LU0455707207": {
+    "name": "Fidelity China Innovation A-Dis-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-china-innovation-a-dis-usd-fd9b4dbd",
+    "currency": "USD"
+  },
+  "LU0528227936": {
+    "name": "Fidelity Global Demographics A-Acc-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-global-demographics-a-acc-usd-4e9705cb",
+    "currency": "USD"
+  },
+  "LU0532243267": {
+    "name": "Fidelity Global Corp Bd A-Acc-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-global-corp-bd-eur-b0bffcc9",
+    "currency": "EUR"
+  },
+  "LU0566130646": {
+    "name": "Fidelity Asian High Yield A-Acc-SEK H",
+    "provider": "nordnet",
+    "slug": "fidelity-asian-high-yield-sek-be3ebda9"
+  },
+  "LU0566130729": {
+    "name": "Fidelity Emerging Mkt Dbt A-Acc-SEK H",
+    "provider": "nordnet",
+    "slug": "fidelity-emerging-mkt-dbt-sek-571d8805"
+  },
+  "LU0594300096": {
+    "name": "Fidelity China Consumer A-Acc-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-china-consumer-a-acc-eur-7009cd02",
+    "currency": "EUR"
+  },
+  "LU0594300179": {
+    "name": "Fidelity China Consumer A-Acc-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-china-consumer-a-acc-usd-c819286c",
+    "currency": "USD"
+  },
+  "LU0594300765": {
+    "name": "Fidelity Strategic Bond A-Acc-SEK H",
+    "provider": "nordnet",
+    "slug": "fidelity-strategic-bond-a-acc-sek-149863ba"
+  },
+  "LU0605512275": {
+    "name": "Fidelity Asian Bond A-Acc-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-asian-bond-a-acc-usd-c34a4be3",
+    "currency": "USD"
+  },
+  "LU0740037022": {
+    "name": "Fidelity Global High Yield A-Acc-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-global-high-yield-usd-9d59003a",
+    "currency": "USD"
+  },
+  "LU0772969993": {
+    "name": "Fidelity Global Dividend A-Acc-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-global-dividend-a-acc-usd-f903ae79",
+    "currency": "USD"
+  },
+  "LU0900493726": {
+    "name": "Fidelity Em Mkt Lcl Ccy Dbt A-Acc-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-em-mkt-lcl-usd-4af1f6ab",
+    "currency": "USD"
+  },
+  "LU0900495697": {
+    "name": "Fidelity Em Mkt Corp Dbt A-Acc-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-em-mkt-corp-usd-b0280494",
+    "currency": "USD"
+  },
+  "LU0905233846": {
+    "name": "Fidelity Glb Mlt Ast Inc A-Acc-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-glb-mlt-ast-usd-bba498b5",
+    "currency": "USD"
+  },
+  "LU0966156126": {
+    "name": "FAST - Global Fund A-PF-ACC-USD",
+    "provider": "nordnet",
+    "slug": "fast-global-fund-usd-df8aba60",
+    "currency": "USD"
+  },
+  "LU1366333091": {
+    "name": "Fidelity Global Focus A-Acc-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-global-focus-a-acc-usd-51f0b105",
+    "currency": "USD"
+  },
+  "LU1627197269": {
+    "name": "Fidelity Global Eq Inc ESG A-Acc-SEK",
+    "provider": "nordnet",
+    "slug": "fidelity-global-eq-inc-sek-080f6be7"
+  },
+  "LU1892829315": {
+    "name": "Fidelity Water & Waste A Acc USD",
+    "provider": "nordnet",
+    "slug": "fidelity-water-waste-usd-fdadca68",
+    "currency": "USD"
+  },
+  "LU2219351280": {
+    "name": "Fidelity Em Mkt Lcl Ccy Dbt A-Acc-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-em-mkt-lcl-eur-4084841f",
+    "currency": "EUR"
+  },
+  "LU2219351520": {
+    "name": "Fidelity UK Special Situations A-INC-GBP",
+    "provider": "nordnet",
+    "slug": "fidelity-uk-special-situations-gbp-23513907",
+    "currency": "GBP"
+  },
+  "LU2219351876": {
+    "name": "Fidelity Sustainable Euroz Eq A-Inc-EUR",
+    "provider": "nordnet",
+    "slug": "fidelity-sustainable-euroz-eq-eur-c9718cf3",
+    "currency": "EUR"
+  },
+  "LU2242644883": {
+    "name": "Fidelity China Innovation A-Acc-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-china-innovation-a-acc-usd-1e880477",
+    "currency": "USD"
+  },
+  "LU2242646235": {
+    "name": "Fidelity Global Div Pl A Acc USD",
+    "provider": "nordnet",
+    "slug": "fidelity-global-div-pl-usd-63ed21d3",
+    "currency": "USD"
+  },
+  "LU2244417387": {
+    "name": "Fidelity Global Value A Acc USD",
+    "provider": "nordnet",
+    "slug": "fidelity-global-value-a-usd-889c85f5",
+    "currency": "USD"
+  },
+  "LU2645235677": {
+    "name": "Fidelity Global Future Leaders A USD Acc",
+    "provider": "nordnet",
+    "slug": "fidelity-global-future-leaders-usd-55c40fcd",
+    "currency": "USD"
+  },
+  "LU2701010899": {
+    "name": "Fidelity Transition Materials A USD Acc",
+    "provider": "nordnet",
+    "slug": "fidelity-transition-materials-a-usd-b1e09a5f",
+    "currency": "USD"
+  },
+  "LU3086256214": {
+    "name": "Fidelity US Smaller Companies A-Acc-USD",
+    "provider": "nordnet",
+    "slug": "fidelity-us-smaller-companies-usd-8a1aa17a",
+    "currency": "USD"
+  },
   "SE0010323634": {
     "name": "PLUS Mikrobolag Sverige Index",
     "provider": "plus",
@@ -5768,114 +6479,6 @@
     "name": "SEB USA Indexnära K (EUR) Utd Villkor",
     "provider": "seb",
     "currency": "EUR"
-  },
-  "SE0000810756": {
-    "name": "Skandia Asien",
-    "provider": "skandia"
-  },
-  "SE0000810905": {
-    "name": "Skandia Balanserad",
-    "provider": "skandia"
-  },
-  "SE0000432759": {
-    "name": "Skandia Cancerfonden",
-    "provider": "skandia"
-  },
-  "SE0000810772": {
-    "name": "Skandia Europa Exponering",
-    "provider": "skandia"
-  },
-  "SE0020975738": {
-    "name": "Skandia Företagsobligation A",
-    "provider": "skandia"
-  },
-  "SE0027999079": {
-    "name": "Skandia Företagsobligation B",
-    "provider": "skandia"
-  },
-  "SE0000810731": {
-    "name": "Skandia Försiktig",
-    "provider": "skandia"
-  },
-  "SE0005281847": {
-    "name": "Skandia Global Exponering A",
-    "provider": "skandia"
-  },
-  "SE0007439369": {
-    "name": "Skandia Global Exponering B",
-    "provider": "skandia"
-  },
-  "SE0000810855": {
-    "name": "Skandia Idéer För Livet",
-    "provider": "skandia"
-  },
-  "SE0000810764": {
-    "name": "Skandia Japan Exponering",
-    "provider": "skandia"
-  },
-  "SE0000810897": {
-    "name": "Skandia Korträntefond",
-    "provider": "skandia"
-  },
-  "SE0015811591": {
-    "name": "Skandia Mix 30 Exponering",
-    "provider": "skandia"
-  },
-  "SE0015811609": {
-    "name": "Skandia Mix 60 Exponering",
-    "provider": "skandia"
-  },
-  "SE0015811617": {
-    "name": "Skandia Mix 100 Exponering",
-    "provider": "skandia"
-  },
-  "SE0005065505": {
-    "name": "Skandia Nordamerika Exponering",
-    "provider": "skandia"
-  },
-  "SE0004518744": {
-    "name": "Skandia Norden",
-    "provider": "skandia"
-  },
-  "SE0000810863": {
-    "name": "Skandia Obligationsfond",
-    "provider": "skandia"
-  },
-  "SE0014554838": {
-    "name": "Skandia Offensiv",
-    "provider": "skandia"
-  },
-  "SE0000810871": {
-    "name": "Skandia Realräntefond",
-    "provider": "skandia"
-  },
-  "SE0000810814": {
-    "name": "Skandia Småbolag Sverige",
-    "provider": "skandia"
-  },
-  "SE0027301813": {
-    "name": "Skandia Småbolag Sverige Exponering A",
-    "provider": "skandia"
-  },
-  "SE0005065521": {
-    "name": "Skandia Sverige Exponering",
-    "provider": "skandia"
-  },
-  "SE0001112715": {
-    "name": "Skandia Time Global",
-    "provider": "skandia"
-  },
-  "SE0000810798": {
-    "name": "Skandia USA",
-    "provider": "skandia"
-  },
-  "SE0001112723": {
-    "name": "Skandia Världen",
-    "provider": "skandia"
-  },
-  "SE0000432742": {
-    "name": "Skandia Världsnaturfonden",
-    "provider": "skandia"
   },
   "SE0001015348": {
     "name": "Spiltan Aktiefond Stabil",

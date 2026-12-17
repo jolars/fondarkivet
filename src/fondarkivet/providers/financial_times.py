@@ -1,4 +1,4 @@
-"""Read Skandia NAVs from Financial Times fund summaries."""
+"""Read NAVs from Financial Times fund summaries."""
 
 import re
 from datetime import datetime

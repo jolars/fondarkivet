@@ -9,7 +9,9 @@ NAV. For example, IKC Avkastningsfond uses `nordnet` because Nordnet supplies
 its quote. Set `currency` to the share class's published NAV currency when it
 differs from SEK.
 
-- `avanza` requires the fund's numeric `page_id` from its Avanza fund page URL.
+- Use `avanza` for SEK share classes and set `page_id` to the numeric ID from
+  the fund page URL. The fund guide can convert foreign-currency NAVs to SEK
+  while still reporting the share class's currency.
 - `handelsbanken` requires `security_id` and the expected `share_class`.
 - `nordea`, `nordnet`, and `spiltan` require the fund page's `slug`.
 - For Nordnet, set `market` to `fi`, `no`, or `dk` if the fund page is on the

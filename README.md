@@ -92,14 +92,16 @@ reports and which share classes we can match.
 - [SEB Funds](https://seb.se/marknaden-och-kurslistor/fondlista)
 - [Financial Times
   Markets](https://markets.ft.com/data/funds/tearsheet/summary?s=SE0000810905:SEK)
-  publishes NAVs for [Skandia Fonder](https://www.skandia.se/fonder).
+  publishes NAVs for [Skandia Fonder](https://www.skandia.se/fonder) and some
+  Fidelity share classes.
 - [Spiltan Fonder](https://www.spiltanfonder.se/fonder)
 - [Storebrand](https://storebrand.fondlista.se/)
 - [Swedbank Robur](https://swedbankrobur.fondlista.se/sv)
 - Nordnet publishes quotes for [Nordnet Sverige
   Index](https://www.nordnet.se/fonder/lista/nordnet-sverige-index-sek-aa7a9014)
   and [IKC
-  Avkastningsfond](https://www.nordnet.se/fonder/lista/ikc-avkastningsfond-sek-43ad6174).
+  Avkastningsfond](https://www.nordnet.se/fonder/lista/ikc-avkastningsfond-sek-43ad6174),
+  as well as Fidelity share classes.
 
 For local development and deployment, see the [operations
 guide](docs/operations.md).
