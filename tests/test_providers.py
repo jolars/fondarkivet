@@ -13,6 +13,7 @@ from fondarkivet import collector
 from fondarkivet.fund_sources import _dnb_fetch
 from fondarkivet.funds import Fund
 from fondarkivet.providers import (
+    avanza,
     danske_invest,
     dnb,
     fondlista,
@@ -606,4 +607,39 @@ class ProviderTest(unittest.TestCase):
         self.assertEqual(
             quote["source_url"],
             "https://www.nordnet.fi/rahastot/lista/nordnet-suomi-indeksi-eur-a401761d",
+        )
+
+    def test_avanza_uses_the_dated_nav_for_the_requested_share_class(self):
+        fund = Fund("SE0001718388", "Avanza Zero", page_id=41567)
+        data = b"""{
+            "isin": "SE0001718388",
+            "nav": 557.4500,
+            "navDate": "2026-01-02T00:00:00",
+            "currency": "SEK",
+            "developmentOneDay": -1.08593
+        }"""
+        with patch.object(
+            avanza, "open_url", side_effect=lambda *a, **kw: BytesIO(data)
+        ) as open_url:
+            name, quote = avanza.fetch_quotes([fund])[fund.isin]
+            open_url.assert_called_once_with(
+                "https://www.avanza.se/_api/fund-guide/guide/41567", timeout=30
+            )
+            with self.assertRaisesRegex(ValueError, "Unexpected Avanza share class"):
+                avanza.fetch_quotes([replace(fund, isin="SE0011527613")])
+            with self.assertRaisesRegex(
+                ValueError, "Invalid fund name, NAV, date, or currency"
+            ):
+                avanza.fetch_quotes([replace(fund, currency="EUR")])
+
+        self.assertEqual(name, fund.name)
+        self.assertEqual(
+            quote,
+            {
+                "isin": fund.isin,
+                "date": "2026-01-02",
+                "nav": "557.4500",
+                "currency": "SEK",
+                "source_url": "https://www.avanza.se/_api/fund-guide/guide/41567",
+            },
         )

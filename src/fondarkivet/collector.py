@@ -15,6 +15,7 @@ from urllib.error import HTTPError
 from .funds import Fund, LookupFields, load_funds
 from .providers import (
     amf,
+    avanza,
     carnegie,
     danske_invest,
     dnb,
@@ -46,6 +47,7 @@ SOURCE_ERRORS = (
 )
 PROVIDERS: dict[str, tuple[Callable[[list[Fund]], dict[str, Quote]], LookupFields]] = {
     "amf": (amf.fetch_quotes, {}),
+    "avanza": (avanza.fetch_quotes, {"page_id": int}),
     "carnegie": (carnegie.fetch_quotes, {}),
     "danske_invest": (danske_invest.fetch_quotes, {}),
     "dnb": (dnb.fetch_quotes, {}),

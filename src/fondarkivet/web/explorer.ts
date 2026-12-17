@@ -31,6 +31,7 @@ const companyClear = document.querySelector<HTMLButtonElement>("#company-clear")
 
 const companiesByHost = new Map([
   ["amf.fondlista.se", "AMF"],
+  ["avanza.se", "Avanza Fonder"],
   ["carnegiefonder.se", "Carnegie Fonder"],
   ["danskeinvest.se", "Danske Invest"],
   ["dnbam.com", "DNB"],

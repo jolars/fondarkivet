@@ -8,6 +8,7 @@ name you want in the public catalog, and set `provider` to the source of the
 NAV. For example, IKC Avkastningsfond uses `nordnet` because Nordnet supplies
 its quote.
 
+- `avanza` requires the fund's numeric `page_id` from its Avanza fund page URL.
 - `handelsbanken` requires `security_id` and the expected `share_class`.
 - `nordnet` and `spiltan` require the fund page's `slug`.
 - For Nordnet share classes, set `currency` to the published NAV currency when

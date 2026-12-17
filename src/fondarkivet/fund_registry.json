@@ -55,6 +55,126 @@
     "name": "AMF Strategifond Global",
     "provider": "amf"
   },
+  "SE0004841567": {
+    "name": "Avanza 50",
+    "provider": "avanza",
+    "page_id": 377807
+  },
+  "SE0004841534": {
+    "name": "Avanza 75",
+    "provider": "avanza",
+    "page_id": 377804
+  },
+  "SE0004841526": {
+    "name": "Avanza 100",
+    "provider": "avanza",
+    "page_id": 377805
+  },
+  "SE0009779655": {
+    "name": "Avanza Auto 1",
+    "provider": "avanza",
+    "page_id": 788395
+  },
+  "SE0009779663": {
+    "name": "Avanza Auto 2",
+    "provider": "avanza",
+    "page_id": 788396
+  },
+  "SE0009779671": {
+    "name": "Avanza Auto 3",
+    "provider": "avanza",
+    "page_id": 788397
+  },
+  "SE0009779689": {
+    "name": "Avanza Auto 4",
+    "provider": "avanza",
+    "page_id": 788398
+  },
+  "SE0009779697": {
+    "name": "Avanza Auto 5",
+    "provider": "avanza",
+    "page_id": 788393
+  },
+  "SE0009779705": {
+    "name": "Avanza Auto 6",
+    "provider": "avanza",
+    "page_id": 788394
+  },
+  "SE0019176488": {
+    "name": "Avanza Disruptive Innovation by ARK Invest",
+    "provider": "avanza",
+    "page_id": 1528539
+  },
+  "SE0012454338": {
+    "name": "Avanza Emerging Markets",
+    "provider": "avanza",
+    "page_id": 944976
+  },
+  "SE0013718699": {
+    "name": "Avanza Europa",
+    "provider": "avanza",
+    "page_id": 1041067
+  },
+  "SE0017084296": {
+    "name": "Avanza Fastighet by Norhammar",
+    "provider": "avanza",
+    "page_id": 1342559
+  },
+  "SE0011527613": {
+    "name": "Avanza Global",
+    "provider": "avanza",
+    "page_id": 878733
+  },
+  "SE0019912502": {
+    "name": "Avanza Healthcare by Samuelsson & Hult",
+    "provider": "avanza",
+    "page_id": 1585019
+  },
+  "SE0019354226": {
+    "name": "Avanza Impact by Circulus",
+    "provider": "avanza",
+    "page_id": 1547259
+  },
+  "SE0021021417": {
+    "name": "Avanza Ränta Global",
+    "provider": "avanza",
+    "page_id": 1677250
+  },
+  "SE0021021425": {
+    "name": "Avanza Ränta Kort",
+    "provider": "avanza",
+    "page_id": 1684019
+  },
+  "SE0015194618": {
+    "name": "Avanza Småbolag by Skoglund",
+    "provider": "avanza",
+    "page_id": 1162060
+  },
+  "SE0014956850": {
+    "name": "Avanza Sweden All Cap A",
+    "provider": "avanza",
+    "page_id": 1270939
+  },
+  "SE0027742610": {
+    "name": "Avanza Sweden SEK A",
+    "provider": "avanza",
+    "page_id": 2480007
+  },
+  "SE0014453221": {
+    "name": "Avanza Tech Solutions by Barrett",
+    "provider": "avanza",
+    "page_id": 1102641
+  },
+  "SE0012741163": {
+    "name": "Avanza USA",
+    "provider": "avanza",
+    "page_id": 1025150
+  },
+  "SE0001718388": {
+    "name": "Avanza Zero",
+    "provider": "avanza",
+    "page_id": 41567
+  },
   "SE0007704804": {
     "name": "Carnegie All Cap A",
     "provider": "carnegie"
