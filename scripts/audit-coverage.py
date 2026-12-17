@@ -5,16 +5,21 @@ import csv
 import json
 import re
 import subprocess
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
 from datetime import datetime
 from html import unescape
 from io import BytesIO
 from pathlib import Path
 from urllib.parse import quote, urljoin
-from urllib.request import Request, urlopen
+from urllib.request import Request
 from xml.etree import ElementTree
 from zipfile import ZipFile
 from zoneinfo import ZoneInfo
+
+from fondarkivet.collector import fetch_with_retry
+from fondarkivet.providers.http import open_url
 
 ROOT = Path(__file__).resolve().parents[1]
 AVANZA = "https://www.avanza.se/_api/fund-guide/list"
@@ -25,6 +30,14 @@ PAGE_SIZE = 100
 ISIN = re.compile(r"[A-Z]{2}[A-Z0-9]{9}[0-9]")
 
 
+@dataclass(frozen=True)
+class BrokerFund:
+    isin: str
+    name: str
+    provider: str
+    buyable: bool
+
+
 def fetch(url, payload=None):
     headers = {"User-Agent": "Fondarkivet coverage audit"}
     body = None
@@ -32,8 +45,12 @@ def fetch(url, payload=None):
         headers["Content-Type"] = "application/json"
         body = json.dumps(payload).encode()
     request = Request(url, body, headers)
-    with urlopen(request, timeout=60) as response:
-        return response.read()
+
+    def read():
+        with open_url(request, timeout=60) as response:
+            return response.read()
+
+    return fetch_with_retry(read)
 
 
 def avanza_page(page):
@@ -51,7 +68,12 @@ def avanza_page(page):
     )
     if data["filteredFundsMetaData"]["numberOfEtfs"]:
         raise ValueError("Avanza's mutual fund list includes ETFs")
-    rows = [(row["isin"], row["name"], row["buyable"]) for row in data["fundListViews"]]
+    rows = [
+        BrokerFund(
+            row["isin"], row["name"], row.get("companyName") or "", row["buyable"]
+        )
+        for row in data["fundListViews"]
+    ]
     return data["totalNoFunds"], rows
 
 
@@ -68,25 +90,32 @@ def nordnet_page(page):
         instrument = row["instrument_info"]
         if instrument["instrument_group_type"] != "FND":
             raise ValueError(f"Unexpected Nordnet instrument type: {instrument}")
-        rows.append((instrument["isin"], instrument["name"], instrument["is_tradable"]))
+        rows.append(
+            BrokerFund(
+                instrument["isin"],
+                instrument["name"],
+                row["fund_info"].get("fund_branding_company") or "",
+                instrument["is_tradable"],
+            )
+        )
     return result["total_hits"], rows
 
 
 def broker_catalog(read_page):
     total, rows = read_page(1)
     last_page = (total + PAGE_SIZE - 1) // PAGE_SIZE
-    with ThreadPoolExecutor(max_workers=4) as executor:
-        for page_total, page_rows in executor.map(read_page, range(2, last_page + 1)):
-            if page_total != total:
-                raise ValueError(f"Catalog changed while fetching {read_page.__name__}")
-            rows.extend(page_rows)
-    if not total or len(rows) != total or len({row[0] for row in rows}) != total:
+    for page in range(2, last_page + 1):
+        page_total, page_rows = read_page(page)
+        if page_total != total:
+            raise ValueError(f"Catalog changed while fetching {read_page.__name__}")
+        rows.extend(page_rows)
+    if not total or len(rows) != total or len({row.isin for row in rows}) != total:
         raise ValueError(f"Missing or duplicate ISINs in {read_page.__name__}")
     if any(
-        not isinstance(isin, str) or not ISIN.fullmatch(isin) for isin, _, _ in rows
+        not isinstance(row.isin, str) or not ISIN.fullmatch(row.isin) for row in rows
     ):
         raise ValueError(f"Invalid ISIN in {read_page.__name__}")
-    return {isin: name for isin, name, buyable in rows if buyable}
+    return {row.isin: row for row in rows if row.buyable}
 
 
 def fi_funds():
@@ -127,23 +156,64 @@ def fi_funds():
     return quarter, funds
 
 
+def print_missing_by_provider(registry, avanza, nordnet):
+    counts = Counter()
+    labels = {}
+    missing = (avanza.keys() | nordnet.keys()) - registry.keys()
+    for isin in sorted(missing):
+        names = [
+            catalog[isin].provider.strip()
+            for catalog in (avanza, nordnet)
+            if isin in catalog
+        ]
+        provider = next((name for name in names if name), "Unknown fund company")
+        key = " ".join(provider.split()).casefold()
+        labels.setdefault(key, provider)
+        counts[key] += 1
+
+    print(
+        f"{len(missing):,} share classes missing from the registry across Avanza and Nordnet."
+    )
+    if counts:
+        print("\nTop fund companies by missing share classes")
+        for key in sorted(counts, key=lambda key: (-counts[key], key))[:5]:
+            print(f"{counts[key]:>5,}  {labels[key]}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "snapshot", type=Path, help="Path for the coverage summary JSON"
+        "snapshot", type=Path, nargs="?", help="Path for the coverage summary JSON"
     )
     parser.add_argument("--csv", type=Path, help="Path for the per-ISIN comparison")
+    parser.add_argument(
+        "--missing-by-provider",
+        action="store_true",
+        help="Print the top five fund companies",
+    )
     args = parser.parse_args()
+    if args.missing_by_provider:
+        if args.snapshot or args.csv:
+            parser.error("--missing-by-provider does not take output paths")
+    elif not args.snapshot:
+        parser.error("provide a snapshot path or use --missing-by-provider")
+
     registry = json.loads((ROOT / "src/fondarkivet/fund_registry.json").read_text())
-    published = {
-        row["isin"]: row["name"]
-        for row in json.loads(fetch(CATALOG))
-        if row.get("latest_date")
-    }
     with ThreadPoolExecutor(max_workers=3) as executor:
         avanza_result = executor.submit(broker_catalog, avanza_page)
         nordnet_result = executor.submit(broker_catalog, nordnet_page)
+        if args.missing_by_provider:
+            print_missing_by_provider(
+                registry, avanza_result.result(), nordnet_result.result()
+            )
+            return
+
         fi_result = executor.submit(fi_funds)
+        published = {
+            row["isin"]: row["name"]
+            for row in json.loads(fetch(CATALOG))
+            if row.get("latest_date")
+        }
         avanza = avanza_result.result()
         nordnet = nordnet_result.result()
         quarter, fi = fi_result.result()
@@ -169,7 +239,8 @@ def main():
 
     if args.csv:
         names = {isin: fund["name"] for isin, fund in registry.items()}
-        names = fi | nordnet | avanza | published | names
+        broker_names = {isin: fund.name for isin, fund in (nordnet | avanza).items()}
+        names = fi | broker_names | published | names
         with args.csv.open("w", encoding="utf-8", newline="") as output:
             writer = csv.writer(output)
             writer.writerow(

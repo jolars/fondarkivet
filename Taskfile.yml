@@ -1,6 +1,11 @@
 version: "3"
 
 tasks:
+  coverage:missing:
+    desc: Show the five fund companies with the most share classes missing from the registry.
+    cmds:
+      - uv run --locked python scripts/audit-coverage.py --missing-by-provider
+
   preview:
     desc: Serve the website and reload it when files change.
     cmds:

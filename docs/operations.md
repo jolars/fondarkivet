@@ -21,6 +21,11 @@ new quotes for that share class and keeps its archived NAVs available.
 
 ## Audit fund coverage
 
+Run `task coverage:missing` to see the five fund companies with the most share
+classes missing from the registry. The task fetches the Swedish Avanza and
+Nordnet fund lists, counts each ISIN once, and uses Avanza's company name when
+both brokers provide one.
+
 Run the audit from the repository root with Python and `curl` available.
 
 ```sh
