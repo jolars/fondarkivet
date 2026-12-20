@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: '0.13.15'
+          version: '0.14.0'
       - run: uv python install
       - name: Check collection without publishing
         if: env.PUBLISH_NAV != 'true' && github.event.schedule != '47 4 * * 0'
@@ -126,7 +126,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: '0.13.15'
+          version: '0.14.0'
       - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.BACKUP_AWS_ROLE_ARN }}
